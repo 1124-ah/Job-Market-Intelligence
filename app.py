@@ -251,6 +251,8 @@ if "language" not in st.session_state:
     st.session_state.language = "en"
 if "page" not in st.session_state:
     st.session_state.page = "overview"
+if "appearance" not in st.session_state:
+    st.session_state.appearance = "Light"
 
 is_ar = st.session_state.language == "ar"
 
@@ -790,18 +792,21 @@ def recommend_jobs(user, exp_years, top_n=5):
 # Chart helpers
 # ---------------------------------------------------------------------
 
-CHART_LAYOUT = dict(
-    paper_bgcolor="rgba(0,0,0,0)",
-    plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(color="#52636D", family="DM Sans, IBM Plex Sans Arabic, sans-serif"),
-    margin=dict(l=12, r=12, t=18, b=12),
-    hoverlabel=dict(bgcolor="#111D2B", font_color="#F7FAF8"),
-)
-
 def style_chart(fig, height=340):
-    fig.update_layout(**CHART_LAYOUT, height=height)
-    fig.update_xaxes(showgrid=True, gridcolor="rgba(32,140,126,.13)", zeroline=False)
-    fig.update_yaxes(showgrid=False, zeroline=False)
+    dark = st.session_state.get("appearance", "Light") == "Dark"
+    fg = "#F4F1FA" if dark else "#292536"
+    grid = "rgba(225,220,240,.16)" if dark else "rgba(41,37,54,.13)"
+    fig.update_layout(
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color=fg, family="DM Sans, IBM Plex Sans Arabic, sans-serif", size=12),
+        legend=dict(font=dict(color=fg)),
+        margin=dict(l=16, r=16, t=24, b=20),
+        hoverlabel=dict(bgcolor="#292337", font_color="#FFFFFF"),
+        height=height,
+    )
+    fig.update_xaxes(showgrid=True, gridcolor=grid, zeroline=False, tickfont=dict(color=fg, size=11), title_font=dict(color=fg))
+    fig.update_yaxes(showgrid=False, zeroline=False, tickfont=dict(color=fg, size=11), title_font=dict(color=fg))
     return fig
 
 
@@ -883,7 +888,43 @@ with st.sidebar:
         st.rerun()
 
     st.markdown("---")
+    st.markdown(f'<div class="side-caption">{"المظهر" if is_ar else "APPEARANCE"}</div>', unsafe_allow_html=True)
+    appearance_choice = st.radio(
+        "المظهر" if is_ar else "Theme",
+        ["Light", "Dark"],
+        format_func=lambda value: ("فاتح" if value == "Light" else "داكن") if is_ar else value,
+        index=0 if st.session_state.appearance == "Light" else 1,
+        horizontal=True,
+        label_visibility="collapsed",
+        key="appearance_radio",
+    )
+    if appearance_choice != st.session_state.appearance:
+        st.session_state.appearance = appearance_choice
+        st.rerun()
+
+    st.markdown("---")
     st.caption(tr("not_live"))
+
+# Apply the selected Light / Dark theme to the full Streamlit surface.
+is_dark = st.session_state.appearance == "Dark"
+if is_dark:
+    st.markdown("""
+    <style>
+    :root{--canvas:#171520;--paper:#211E2B;--ink:#F4F1FA;--muted:#B7B1C5;--line:#393445;--shadow:0 12px 34px rgba(0,0,0,.22);--shadow2:0 20px 44px rgba(0,0,0,.34)}
+    .stApp{background:#171520!important;color:#F4F1FA!important}
+    [data-testid="stHeader"]{background:rgba(23,21,32,.94)!important}
+    .section-title,h1,h2,h3{color:#F4F1FA!important}.section-desc,.metric-label{color:#B7B1C5!important}
+    .metric-card,.insight-card,.stPlotlyChart,[data-testid="stDataFrame"],[data-testid="stTable"]{background:#211E2B!important;border-color:#393445!important}
+    .metric-value,.jp-chart-heading{color:#F4F1FA!important}
+    .jp-masthead{border-color:#393445!important}.jp-masthead>div[style]{color:#F4F1FA!important}
+    .stTextInput input,.stTextArea textarea,div[data-baseweb="select"]>div{background:#211E2B!important;color:#F4F1FA!important;border-color:#494357!important}
+    [data-testid="stSelectbox"] label,[data-testid="stMultiSelect"] label,[data-testid="stRadio"] label{color:#E8E3F0!important}
+    .glass-card{background:#2C2840!important;border-color:#49405E!important;color:#EAE5F5!important}
+    .stButton>button{background:#292536!important;color:#F4F1FA!important;border-color:#494357!important}
+    </style>
+    """,unsafe_allow_html=True)
+else:
+    st.markdown('<style>.stApp{background:#F7F4EF!important;color:#292536!important}.metric-card,.insight-card,.stPlotlyChart{background:#FFFEFC!important}</style>',unsafe_allow_html=True)
 
 # Set page direction for Arabic mode.
 if is_ar:
@@ -897,6 +938,30 @@ st.markdown(
     f'<div class="jp-masthead"><div><span class="jp-overline">JOBPULSE <i>/</i> {"ذكاء سوق العمل" if is_ar else "CAREER INTELLIGENCE"}</span><div style="font-size:1.05rem;font-weight:850;color:#292536;margin-top:5px">{"منصة جوب بالس لاستكشاف سوق الوظائف والمهارات" if is_ar else "A clearer view of jobs, skills and career paths"}</div></div><div class="jp-mast-meta"><span class="jp-data-dot"></span> {"بيانات تاريخية · مصر" if is_ar else "HISTORICAL DATA · EGYPT"}</div></div>',
     unsafe_allow_html=True,
 )
+
+# AI-style market brief: deterministic insights derived from the historical skill trend table.
+rising = trend_map.dropna().sort_values(ascending=False)
+falling = trend_map.dropna().sort_values(ascending=True)
+if len(rising) and len(falling):
+    rising_names = ", ".join(safe_html(x) for x in rising.head(3).index.tolist())
+    falling_names = ", ".join(safe_html(x) for x in falling.head(2).index.tolist())
+    brief_bg = "#292337" if is_dark else "#FFFFFF"
+    brief_fg = "#F4F1FA" if is_dark else "#292536"
+    brief_muted = "#C9C2D5" if is_dark else "#777382"
+    brief_border = "#494357" if is_dark else "#E8E2DB"
+    brief_label = "موجز السوق الذكي" if is_ar else "AI MARKET BRIEF"
+    brief_title = "إشارة تستحق انتباهك" if is_ar else "A signal worth your attention"
+    brief_text = (f"المهارات الصاعدة في العينة: {rising_names}. فكّر في إضافة واحدة منها لمشروعك القادم، وراجع المهارات المتراجعة: {falling_names} قبل تخصيص وقت تعلم كبير لها."
+                  if is_ar else f"Rising signals in this historical sample: {rising_names}. Consider demonstrating one in your next portfolio project; review the declining signals ({falling_names}) before investing heavily in them.")
+    st.markdown(
+        f'<div style="display:flex;gap:16px;align-items:flex-start;background:{brief_bg};color:{brief_fg};border:1px solid {brief_border};border-radius:18px;padding:17px 20px;margin:14px 0 18px;box-shadow:0 10px 28px rgba(20,16,32,.07)">'
+        f'<div style="flex:0 0 38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#526CE0,#8B7DE0);display:grid;place-items:center;color:white;font-size:18px">✦</div>'
+        f'<div style="min-width:0"><div style="font-size:10px;letter-spacing:1.6px;font-weight:850;color:#8B9BFF">{brief_label} · HISTORICAL SIGNALS</div>'
+        f'<div style="font-size:16px;font-weight:850;margin:3px 0 4px">{brief_title}</div>'
+        f'<div style="font-size:13px;line-height:1.75;color:{brief_muted}">{brief_text}</div></div>'
+        f'<div style="margin-left:auto;white-space:nowrap;border:1px solid {brief_border};border-radius:99px;padding:6px 9px;font-size:10px;color:{brief_muted}">{"تحليل بيانات" if is_ar else "DATA-LED"}</div></div>',
+        unsafe_allow_html=True,
+    )
 
 components.html(
     """
