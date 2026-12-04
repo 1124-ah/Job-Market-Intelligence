@@ -1465,56 +1465,73 @@ elif st.session_state.page == "advisor":
         ) if advisor_options else None
 
         if selected_skill:
-            skill_frequency = sum(
-                1 for profile in ENGINE["profiles"].values()
-                if selected_skill in profile.index and float(profile.get(selected_skill, 0)) > 0
-            )
-            skill_coverage = max(
-                [float(profile.get(selected_skill, 0)) for profile in ENGINE["profiles"].values()
-                 if selected_skill in profile.index] or [0]
-            )
-            skill_trend = trend_map.get(selected_skill, float("nan"))
-            if pd.isna(skill_trend):
-                trend_label = "غير متاح في بيانات الاتجاه" if is_ar else "Trend data unavailable"
-                trend_color = "#9CA3AF"
-            elif skill_trend >= 0.5:
-                trend_label = "مهارة صاعدة في العينة" if is_ar else "Rising in this sample"
-                trend_color = "#32B58A"
-            elif skill_trend <= -0.5:
-                trend_label = "اتجاهها متراجع في العينة" if is_ar else "Declining in this sample"
-                trend_color = "#EF796A"
+            # Career Advisor is an educational tutor: do not read demand, trends,
+            # role counts, or course recommendations from the project dataset here.
+            skill_key = selected_skill.casefold()
+            if any(x in skill_key for x in ["a/b testing","ab testing","experimentation"]):
+                intro_ar = "A/B Testing أو اختبار A/B طريقة بنقارن بيها نسختين من صفحة أو منتج أو رسالة، عشان نعرف أي تغيير بيحقق نتيجة أفضل بناءً على تجربة عادلة."
+                intro_en = "A/B testing compares two versions of a page, product, or message through a controlled experiment to learn which change performs better."
+                uses_ar = "تحسين تجربة المستخدم، صفحات الهبوط، الحملات التسويقية، معدلات التسجيل والشراء."
+                uses_en = "Improving user experience, landing pages, marketing campaigns, sign-up rates, and conversions."
+                learn_ar = "حدد فرضية واضحة، اختار مقياس نجاح واحد، وزّع المستخدمين عشوائيًا، واجمع عينة كافية قبل استخلاص النتيجة."
+                learn_en = "Form a clear hypothesis, choose a success metric, randomly assign users, and collect enough data before drawing a conclusion."
+                next_ar = "Statistics • Hypothesis Testing • Experiment Design • SQL • Product Analytics"
+                next_en = "Statistics • Hypothesis Testing • Experiment Design • SQL • Product Analytics"
+                project_ar = "اختبر نسختين من صفحة تسجيل تجريبية، وقارن معدل إكمال التسجيل مع توضيح حجم العينة وحدود النتيجة."
+                project_en = "Test two versions of a sample sign-up page and compare completion rates, documenting sample size and limitations."
+            elif any(x in skill_key for x in ["python","sql","pandas","numpy","power bi","tableau","data","statistics","analytics"]):
+                intro_ar = f"{safe_html(selected_skill)} مهارة بتساعدك تتعامل مع البيانات أو تستخرج منها معنى. أهميتها بتظهر لما تستخدمها للإجابة عن سؤال واضح بدل جمع أرقام من غير هدف."
+                intro_en = f"{safe_html(selected_skill)} helps you work with data or extract meaning from it. Its value comes from using it to answer a clear question, not just collecting numbers."
+                uses_ar = "تحليل البيانات، التقارير، اكتشاف الأنماط، دعم القرارات وقياس الأداء."
+                uses_en = "Data analysis, reporting, pattern discovery, decision support, and performance measurement."
+                learn_ar = "ابدأ بالمفاهيم الأساسية، طبّق على بيانات صغيرة، اتعلم تنظيف البيانات والتحقق من النتائج، ثم اعرض استنتاجاتك."
+                learn_en = "Start with the fundamentals, practice on small datasets, learn data cleaning and validation, then communicate your findings."
+                next_ar = "SQL • Statistics • Data Cleaning • Visualization • Communication"
+                next_en = "SQL • Statistics • Data Cleaning • Visualization • Communication"
+                project_ar = "حلل بيانات عامة، اكتب 3 أسئلة، جاوب عنها برسوم واضحة، واكتب ملخصًا بالنتائج."
+                project_en = "Analyze a public dataset, define three questions, answer them with clear charts, and write a short findings summary."
+            elif any(x in skill_key for x in ["machine learning","deep learning","artificial intelligence","generative ai","llm","nlp","computer vision","tensorflow","pytorch","scikit"]):
+                intro_ar = f"{safe_html(selected_skill)} مجال من مجالات الذكاء الاصطناعي؛ فكرته بناء أنظمة تنفذ مهام تحتاج عادةً إلى تعلم أو استنتاج أو فهم."
+                intro_en = f"{safe_html(selected_skill)} is part of AI: building systems that perform tasks involving learning, inference, or understanding."
+                uses_ar = "التنبؤ، التصنيف، فهم النصوص، تحليل الصور، التوصيات والمساعدات الذكية."
+                uses_en = "Prediction, classification, language understanding, image analysis, recommendations, and intelligent assistants."
+                learn_ar = "ابدأ بالبرمجة والرياضيات المناسبة، افهم البيانات، جرّب نموذجًا بسيطًا، وتعلم تقييمه وتجنب التحيز."
+                learn_en = "Start with programming and relevant math, understand the data, try a simple model, and learn evaluation and bias checks."
+                next_ar = "Python • Probability & Statistics • Linear Algebra • Data Preparation • Model Evaluation"
+                next_en = "Python • Probability & Statistics • Linear Algebra • Data Preparation • Model Evaluation"
+                project_ar = "ابنِ نموذجًا صغيرًا لتصنيف بيانات أو نصوص، وقارن أداءه بخط أساس بسيط."
+                project_en = "Build a small model to classify data or text and compare it against a simple baseline."
+            elif any(x in skill_key for x in ["javascript","react","html","css","frontend","ui","ux","figma"]):
+                intro_ar = f"{safe_html(selected_skill)} بتساعدك تصمم أو تبني الجزء اللي المستخدم بيتعامل معاه في الموقع أو التطبيق."
+                intro_en = f"{safe_html(selected_skill)} helps you design or build the part of a website or app that users interact with."
+                uses_ar = "واجهات المواقع، لوحات التحكم، النماذج، سهولة الاستخدام والتصميم التفاعلي."
+                uses_en = "Website interfaces, dashboards, forms, usability, and interactive design."
+                learn_ar = "اتعلم الأساسيات، نفذ واجهات صغيرة، راعِ سهولة الوصول وتجربة الموبايل، واطلب ملاحظات مستخدمين."
+                learn_en = "Learn the fundamentals, build small interfaces, consider accessibility and mobile usability, and gather user feedback."
+                next_ar = "HTML • CSS • JavaScript • Responsive Design • Accessibility • Git"
+                next_en = "HTML • CSS • JavaScript • Responsive Design • Accessibility • Git"
+                project_ar = "صمم صفحة Portfolio متجاوبة واختبرها على الموبايل والكمبيوتر."
+                project_en = "Create a responsive portfolio page and test it on mobile and desktop."
             else:
-                trend_label = "اتجاه مستقر نسبيًا" if is_ar else "Relatively stable"
-                trend_color = "#D6A84F"
-
-            related_courses = courses_for(selected_skill, 2)
-            role_share = round(skill_coverage, 1)
-            question_line = (
-                f"بتسأل عن {safe_html(selected_skill)} ليه بقى؟ 😄"
-                if is_ar else f"Curious about {safe_html(selected_skill)}? Here's why it matters! 😄"
-            )
-            skill_is_in_dataset = selected_skill in ENGINE["idf"] or skill_frequency > 0
-            answer_line = (
-                (
-                    f"المهارة دي ظاهرة ضمن متطلبات {skill_frequency} من {len(ENGINE['profiles'])} مسارات وظيفية في بيانات المشروع. "
-                    f"أعلى نسبة احتياج مرصودة ليها داخل مسار واحد حوالي {role_share:.1f}%. واتجاهها: {trend_label}."
-                ) if skill_is_in_dataset else
-                "المهارة دي موجودة في مكتبة المهارات الموسعة، لكن مش موجود لها قياس مباشر في بيانات المشروع الحالية. أقدر أساعدك تفهم مجالها وتحدد إيه تتعلم بعد كده، لكن مش هخترع لها نسبة طلب."
-                if is_ar else
-                (
-                    f"This skill appears in {skill_frequency} of {len(ENGINE['profiles'])} role profiles in the project dataset. "
-                    f"Its highest observed share in one role profile is about {role_share:.1f}%. Trend: {trend_label}."
-                ) if skill_is_in_dataset else
-                "This skill is included in the expanded skills library, but the current project dataset does not measure its demand. I can help explain the field and suggest learning directions, but I won't invent a market-demand score."
-            )
-            course_line = (
-                "ابدأ بكورس مناسب من الترشيحات دي: " if is_ar else "A suggested place to start: "
-            )
-            if len(related_courses):
-                course_names = "، ".join(safe_html(x) for x in related_courses["title"].head(2).tolist())
-                course_line += course_names
-            else:
-                course_line = "ملقتش كورس مطابق للمهارة دي في بيانات الكورسات المتاحة." if is_ar else "No matching course was found in the available course data."
+                intro_ar = f"{safe_html(selected_skill)} مهارة متخصصة؛ بتفيدك لما تفهم المشكلة اللي بتحلها وتعرف تستخدمها في سياق عملي."
+                intro_en = f"{safe_html(selected_skill)} is a specialist skill. It becomes useful when you understand the problem it solves and apply it in a practical context."
+                uses_ar = "الاستخدامات بتختلف حسب المجال والدور الوظيفي؛ ركز على المشكلة وسياق التطبيق."
+                uses_en = "Use cases vary by field and role; focus on the problem and its application context."
+                learn_ar = "ابدأ بالمفاهيم الأساسية، راجع التوثيق الرسمي، نفذ تمارين صغيرة، ثم طبّقها في مشروع متكامل."
+                learn_en = "Start with the fundamentals, read the official documentation, complete small exercises, then apply them in an end-to-end project."
+                next_ar = "Fundamentals • Problem Solving • Related Tools • Communication • Portfolio"
+                next_en = "Fundamentals • Problem Solving • Related Tools • Communication • Portfolio"
+                project_ar = "نفذ مشروعًا صغيرًا يحل مشكلة حقيقية، ووثق خطواتك والقرارات اللي أخدتها."
+                project_en = "Build a small project that solves a real problem and document your process and decisions."
+            question_line = f"بتسأل عن {safe_html(selected_skill)} ليه بقى؟ 😄" if is_ar else f"Curious about {safe_html(selected_skill)}? Here's why it matters! 😄"
+            answer_line = intro_ar if is_ar else intro_en
+            uses_line = uses_ar if is_ar else uses_en
+            learn_line = learn_ar if is_ar else learn_en
+            next_line = next_ar if is_ar else next_en
+            project_line = project_ar if is_ar else project_en
+            course_line = (f"🧭 بتستخدم في: {uses_line}" if is_ar else f"🧭 Common uses: {uses_line}")
+            trend_label = "معلومة تعليمية عامة · بدون تحليل Dataset" if is_ar else "Educational guidance · Independent of project data"
+            trend_color = "#8ED6B5"
             advisor_direction = "rtl" if is_ar else "ltr"
             advisor_align = "right" if is_ar else "left"
             advisor_card = (
@@ -1526,6 +1543,9 @@ elif st.session_state.page == "advisor":
                 f'<div class="advisor-question">{question_line}</div>'
                 f'<div class="advisor-answer">{answer_line}</div>'
                 f'<div class="advisor-course">{course_line}</div>'
+                f'<div class="advisor-answer"><b>{"تتعلمها إزاي؟" if is_ar else "How to learn it:"}</b> {learn_line}</div>'
+                f'<div class="advisor-answer"><b>{"مهارات تكملها:" if is_ar else "Skills to learn alongside it:"}</b> {next_line}</div>'
+                f'<div class="advisor-course"><b>{"فكرة مشروع:" if is_ar else "Project idea:"}</b> {project_line}</div>'
                 f'<div class="advisor-trend" style="color:{trend_color}">● {safe_html(trend_label)}</div></div></div>'
             )
             st.markdown("""
