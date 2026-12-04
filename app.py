@@ -1426,15 +1426,42 @@ elif st.session_state.page == "advisor":
         )
         gap, coverage = skill_gap(user, role)
 
-        # Interactive Career Advisor: explain a selected skill using project data.
-        advisor_options = gap["skill"].tolist() if len(gap) else all_skills
-        advisor_default = advisor_options[0] if advisor_options else all_skills[0]
+        # Broad, searchable skills library across major technology and business domains.
+        # Dataset skills remain distinct: external catalog skills are not presented as measured market demand.
+        GLOBAL_SKILL_CATALOG = [
+            "Python","R","SQL","Java","JavaScript","TypeScript","C","C++","C#","Go","Rust","PHP","Ruby","Swift","Kotlin","Dart","Scala","Bash","PowerShell","MATLAB","Julia","VBA",
+            "HTML","CSS","Sass","Tailwind CSS","Bootstrap","React","Next.js","Angular","Vue.js","Svelte","jQuery","Astro","Redux","Webpack","Vite","Storybook","Accessibility (a11y)","Responsive Design","Figma","UI Design","UX Design","Design Systems",
+            "Node.js","Express.js","NestJS","Django","Flask","FastAPI","Spring Boot","ASP.NET Core","Laravel","Ruby on Rails","REST APIs","GraphQL","gRPC","WebSockets","Microservices","API Design","Authentication","OAuth","JWT",
+            "Pandas","NumPy","SciPy","Matplotlib","Seaborn","Plotly","Power BI","Tableau","Looker","Excel","Google Sheets","Statistics","Probability","Linear Algebra","Calculus","Exploratory Data Analysis","Data Cleaning","Data Visualization","Storytelling with Data","A/B Testing","Hypothesis Testing","Time Series Analysis",
+            "Scikit-learn","XGBoost","LightGBM","CatBoost","TensorFlow","PyTorch","Keras","OpenCV","Hugging Face","Transformers","Natural Language Processing","Computer Vision","Deep Learning","Machine Learning","Feature Engineering","Model Evaluation","MLOps","Reinforcement Learning","Recommendation Systems","Forecasting","Clustering","Classification","Regression","Anomaly Detection","Generative AI","Large Language Models","Prompt Engineering","Retrieval-Augmented Generation (RAG)","Vector Databases","LangChain","LlamaIndex","LangGraph","AI Agents","Fine-tuning","Embeddings","Speech Recognition","Multimodal AI",
+            "Apache Spark","PySpark","Hadoop","Kafka","Airflow"," dbt","Flink","Databricks","Snowflake","BigQuery","Redshift","Azure Synapse","ETL","ELT","Data Modeling","Data Warehousing","Data Lakes","Lakehouse","Delta Lake","Data Pipelines","Data Quality","Data Governance","Fivetran","SSIS","Informatica",
+            "PostgreSQL","MySQL","SQLite","SQL Server","Oracle Database","MongoDB","Redis","Elasticsearch","Cassandra","DynamoDB","Neo4j","Firebase","Supabase","Prisma","SQLAlchemy","Database Design","Query Optimization",
+            "AWS","Microsoft Azure","Google Cloud Platform","Docker","Kubernetes","Terraform","Ansible","Jenkins","GitHub Actions","GitLab CI/CD","CI/CD","Linux","Nginx","Apache","Serverless","Infrastructure as Code","Monitoring","Prometheus","Grafana","Datadog",
+            "Git","GitHub","GitLab","Bitbucket","Agile","Scrum","Kanban","Jira","Confluence","Unit Testing","Integration Testing","Pytest","Jest","Cypress","Playwright","Selenium","Postman","Software Architecture","System Design","Design Patterns","Object-Oriented Programming","Functional Programming","Clean Code","Debugging",
+            "Cybersecurity","Network Security","Application Security","Cloud Security","Penetration Testing","OWASP","Ethical Hacking","Cryptography","IAM","SIEM","Incident Response","Vulnerability Management","Wireshark","Burp Suite",
+            "Networking","TCP/IP","DNS","HTTP","Load Balancing","Linux Administration","Windows Server","Active Directory","Virtualization","VMware",
+            "Product Management","Business Analysis","Requirements Gathering","Project Management","Technical Writing","Communication","Leadership","Problem Solving","Critical Thinking","Stakeholder Management","Presentation Skills","Research","Market Research","SEO","Digital Marketing","Content Strategy","Customer Analytics","Financial Modeling","Business Intelligence",
+            "Embedded Systems","Arduino","Raspberry Pi","Microcontrollers","RTOS","FPGA","Verilog","VHDL","IoT","MQTT","Robotics","ROS",
+            "Android Development","iOS Development","Flutter","React Native","SwiftUI","Jetpack Compose","Mobile UI Design",
+            "Blockchain","Solidity","Smart Contracts","Web3","Unity","Unreal Engine","3D Modeling","Blender","Game Development"
+        ]
+        # Normalize accidental whitespace in catalog entries and combine with project vocabulary.
+        GLOBAL_SKILL_CATALOG = sorted(set(x.strip() for x in GLOBAL_SKILL_CATALOG if x.strip()) | set(all_skills), key=str.casefold)
+        gap_skills = gap["skill"].tolist() if len(gap) else []
+        advisor_search = st.text_input(
+            "ابحث عن أي مهارة في المجال" if is_ar else "Search the skills library",
+            placeholder="مثال: Python, Cloud, UX, Cybersecurity..." if is_ar else "e.g. Python, Cloud, UX, Cybersecurity...",
+            key="career_advisor_skill_search",
+        )
+        advisor_options = [x for x in GLOBAL_SKILL_CATALOG if advisor_search.strip().casefold() in x.casefold()] if advisor_search.strip() else GLOBAL_SKILL_CATALOG
+        if not advisor_options:
+            st.info("مش لاقي المهارة دي في المكتبة حاليًا." if is_ar else "No matching skill in the library yet.")
         selected_skill = st.selectbox(
             "اسألني عن مهارة" if is_ar else "Ask me about a skill",
             advisor_options,
             index=0,
             key="career_advisor_skill",
-            help="اختار مهارة من الفجوات المقترحة عشان أشرح أهميتها." if is_ar else "Choose a suggested skill to see why it matters.",
+            help="المكتبة موسعة وتشمل تخصصات تقنية وبيزنس؛ بيانات الطلب الفعلية متاحة لبعض المهارات فقط." if is_ar else "Browse a broad tech and business skills library; measured demand is available only for skills in the project dataset.",
         ) if advisor_options else None
 
         if selected_skill:
@@ -1466,14 +1493,19 @@ elif st.session_state.page == "advisor":
                 f"بتسأل عن {safe_html(selected_skill)} ليه بقى؟ 😄"
                 if is_ar else f"Curious about {safe_html(selected_skill)}? Here's why it matters! 😄"
             )
+            skill_is_in_dataset = selected_skill in ENGINE["idf"] or skill_frequency > 0
             answer_line = (
-                f"المهارة دي ظاهرة ضمن متطلبات {skill_frequency} من {len(ENGINE['profiles'])} مسارات وظيفية في بيانات المشروع. "
-                f"أعلى نسبة احتياج مرصودة ليها داخل مسار واحد حوالي {role_share:.1f}%. "
-                f"واتجاهها: {trend_label}."
+                (
+                    f"المهارة دي ظاهرة ضمن متطلبات {skill_frequency} من {len(ENGINE['profiles'])} مسارات وظيفية في بيانات المشروع. "
+                    f"أعلى نسبة احتياج مرصودة ليها داخل مسار واحد حوالي {role_share:.1f}%. واتجاهها: {trend_label}."
+                ) if skill_is_in_dataset else
+                "المهارة دي موجودة في مكتبة المهارات الموسعة، لكن مش موجود لها قياس مباشر في بيانات المشروع الحالية. أقدر أساعدك تفهم مجالها وتحدد إيه تتعلم بعد كده، لكن مش هخترع لها نسبة طلب."
                 if is_ar else
-                f"This skill appears in the profiles of {skill_frequency} out of {len(ENGINE['profiles'])} career paths in the project data. "
-                f"Its highest observed share in a single role profile is about {role_share:.1f}%. "
-                f"Trend: {trend_label}."
+                (
+                    f"This skill appears in {skill_frequency} of {len(ENGINE['profiles'])} role profiles in the project dataset. "
+                    f"Its highest observed share in one role profile is about {role_share:.1f}%. Trend: {trend_label}."
+                ) if skill_is_in_dataset else
+                "This skill is included in the expanded skills library, but the current project dataset does not measure its demand. I can help explain the field and suggest learning directions, but I won't invent a market-demand score."
             )
             course_line = (
                 "ابدأ بكورس مناسب من الترشيحات دي: " if is_ar else "A suggested place to start: "
