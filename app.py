@@ -811,6 +811,24 @@ def style_chart(fig, height=340):
     return fig
 
 
+# Shared layout defaults for legacy charts that call fig.update_layout directly.
+# Keep this palette synchronized with style_chart for both appearance modes.
+def current_chart_layout():
+    dark = st.session_state.get("appearance", "Light") == "Dark"
+    fg = "#F4F1FA" if dark else "#292536"
+    return {
+        "paper_bgcolor": "rgba(0,0,0,0)",
+        "plot_bgcolor": "rgba(0,0,0,0)",
+        "font": {"color": fg, "family": "DM Sans, IBM Plex Sans Arabic, sans-serif", "size": 12},
+        "legend": {"font": {"color": fg}},
+        "margin": {"l": 16, "r": 16, "t": 24, "b": 20},
+        "hoverlabel": {"bgcolor": "#292337", "font": {"color": "#FFFFFF"}},
+    }
+
+
+CHART_LAYOUT = current_chart_layout()
+
+
 def metric_card(label, value, icon):
     st.markdown(
         f'<div class="metric-card"><span class="metric-icon">{icon}</span>'
@@ -998,6 +1016,28 @@ st.markdown("""
 @media(prefers-reduced-motion:reduce){.buddy-character,.buddy-arm.two,.buddy-eye,.buddy-card{animation:none!important}}
 </style>
 """,unsafe_allow_html=True)
+st.markdown("""
+<style>
+/* A warmer, friendlier Career Buddy finish */
+.buddy-card{background:linear-gradient(112deg,#252039 0%,#302846 58%,#3B304B 100%)!important;border-color:#625477!important;box-shadow:0 15px 38px #17102438, inset 0 1px 0 #FFFFFF12!important}
+.buddy-character{filter:drop-shadow(0 7px 10px #100B1F25)}
+.buddy-head{background:linear-gradient(145deg,#FFF9E9 0%,#FFDDBD 100%)!important;border:3px solid #E9A77E!important;border-radius:31px 31px 27px 27px!important;box-shadow:0 9px 20px #E9A77E44!important}
+.buddy-antenna{background:#E9A77E!important}
+.buddy-antenna:after{background:#FFC86B!important;box-shadow:0 0 0 4px #FFC86B33}
+.buddy-eye{background:#453047!important;width:8px!important;height:11px!important}
+.buddy-cheek{background:#F28E83!important;width:14px!important;height:8px!important}
+.buddy-mouth{border-bottom-color:#C76E69!important;border-bottom-width:3px!important}
+.buddy-body{background:linear-gradient(120deg,#7A70D8,#A58BE5)!important;border:2px solid #C6B5FF;box-shadow:0 5px 14px #17102444}
+.buddy-arm{background:#FFDDBD!important}
+.buddy-aura{background:radial-gradient(circle,#FFC86B55 0%,#B39BFF33 45%,transparent 72%)!important}
+.buddy-kicker{color:#FFD28B!important}
+.buddy-heading{color:#FFF8EE!important}
+.buddy-subtitle{color:#E9DFF0!important;opacity:1!important}
+.buddy-speech{color:#FFF9F1!important;background:#FFFFFF12!important;border:1px solid #FFFFFF24!important}
+@media(prefers-reduced-motion:reduce){.buddy-character,.buddy-arm.two,.buddy-eye{animation:none!important}}
+</style>
+""",unsafe_allow_html=True)
+
 robot = '<div class="buddy-character"><div class="buddy-aura"></div><div class="buddy-antenna"></div><div class="buddy-head"><i class="buddy-eye one"></i><i class="buddy-eye two"></i><i class="buddy-cheek one"></i><i class="buddy-cheek two"></i><i class="buddy-mouth"></i></div><div class="buddy-body">J ✦</div><i class="buddy-arm one"></i><i class="buddy-arm two"></i></div>'
 buddy_html = f'<div class="buddy-card" style="direction:{buddy_direction};color:{buddy_fg};background:{buddy_bg};text-align:{buddy_align}">{robot}<div class="buddy-copy"><div class="buddy-kicker">{buddy_title} · 200 MESSAGES</div><div class="buddy-heading">{buddy_subtitle}</div><div class="buddy-speech">{safe_html(buddy_message)}</div></div></div>'
 st.markdown(buddy_html,unsafe_allow_html=True)
@@ -1392,13 +1432,13 @@ elif st.session_state.page == "advisor":
             fig = go.Figure(go.Indicator(
                 mode="gauge+number",
                 value=coverage,
-                number={"suffix": "%", "font": {"color": "#1b2924", "size": 38}},
+                number={"suffix": "%", "font": {"color": "#F4F1FA" if is_dark else "#292536", "size": 38}},
                 gauge={
                     "axis": {"range": [0, 100], "tickcolor": "#68766e"},
                     "bar": {"color": "#526CE0"},
-                    "bgcolor": "#fffefa",
+                    "bgcolor": "#211E2B" if is_dark else "#fffefa",
                     "borderwidth": 1,
-                    "bordercolor": "#dce2d9",
+                    "bordercolor": "#514A62" if is_dark else "#dce2d9",
                     "steps": [
                         {"range": [0, 50], "color": "#e9ede5"},
                         {"range": [50, 80], "color": "#dce9df"},
