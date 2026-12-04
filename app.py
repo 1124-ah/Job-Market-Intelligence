@@ -141,6 +141,293 @@ TEXT = {
         "clear": "Reset filters",
     },
     "ar": {
+        "brand": "جوب بالس",
+        "eyebrow": "الاقتصاد الرقمي في مصر",
+        "hero_title": "افهم سوق العمل.",
+        "hero_accent": "وخطوتك المهنية الجاية.",
+        "hero_desc": "اكتشف المهارات المطلوبة، واستكشف المسارات المهنية، واعثر على فرص تناسب خبراتك.",
+        "overview": "نظرة عامة",
+        "market": "استكشاف السوق",
+        "trends": "اتجاهات المهارات",
+        "advisor": "مستشارك المهني",
+        "method": "عن البيانات",
+        "navigation": "القائمة الرئيسية",
+        "language": "اللغة",
+        "overview_tag": "لمحة عن السوق",
+        "jobs": "إعلانات وظائف محللة",
+        "skills": "مهارات يتم تتبعها",
+        "roles": "مسارات وظيفية",
+        "courses": "دورات مرتبطة",
+        "insights": "أبرز مؤشرات السوق",
+        "top_tools": "أكثر التقنيات طلباً",
+        "top_skills": "أكثر المهارات العامة طلباً",
+        "distribution": "توزيع الفرص جغرافياً",
+        "cairo_share": "حصة القاهرة والجيزة",
+        "salary": "وسيط الرواتب المعلنة",
+        "salary_note": "رواتب تاريخية معلنة وليست تقديراً للرواتب الحالية.",
+        "explore": "استكشف سوق العمل",
+        "explore_desc": "صفِّ إعلانات الوظائف واكتشف المهارات والمواقع ومستويات الخبرة المرتبطة بها.",
+        "category": "مجال الوظيفة",
+        "city": "الموقع",
+        "career_level": "المستوى الوظيفي",
+        "all": "كل المواقع",
+        "other": "أماكن أخرى",
+        "jobs_found": "إعلانات تطابق اختياراتك",
+        "median_exp": "وسيط أقل سنوات الخبرة",
+        "tools": "الأدوات والتقنيات",
+        "general": "المهارات العامة",
+        "monthly": "إعلانات الوظائف شهرياً",
+        "trends_title": "المهارات المتغيرة",
+        "trends_desc": "قارن مدى ظهور المهارات في عينة إعلانات الوظائف التاريخية.",
+        "show": "اعرض",
+        "minimum": "الحد الأدنى للإعلانات التي تذكر المهارة",
+        "tool_option": "الأدوات والتقنيات",
+        "general_option": "المهارات العامة",
+        "change": "التغير في نسبة الإعلانات",
+        "rising": "صاعدة",
+        "falling": "متراجعة",
+        "then_now": "مقارنة العينة التاريخية باللقطة الأحدث",
+        "then_now_desc": "مقارنة في الترتيب بين نصوص الإعلانات التاريخية وبيانات مهارات أضافها أصحاب العمل لاحقاً. تختلف طريقة جمع المصدرين.",
+        "rank_gain": "تحسن الترتيب",
+        "advisor_title": "خطوتك المهنية القادمة",
+        "advisor_desc": "حدد المهارات التي تمتلكها، وسنقترح أدواراً مناسبة ونوضح المهارات التي يمكنك تطويرها والوظائف والدورات المرتبطة بها.",
+        "your_skills": "مهاراتك",
+        "experience": "سنوات الخبرة",
+        "roles_fit": "المسارات المناسبة لملفك",
+        "target_role": "المسار المستهدف",
+        "coverage": "مدى توافق مهاراتك الحالية",
+        "missing": "مهارات يُنصح بتطويرها",
+        "learning": "مسار التعلم المقترح",
+        "jobs_fit": "وظائف تناسب مهاراتك",
+        "institution": "المؤسسة",
+        "level": "المستوى",
+        "duration": "المدة",
+        "rating": "التقييم",
+        "match": "نوع التطابق",
+        "company": "الشركة",
+        "location": "الموقع",
+        "work_mode": "نظام العمل",
+        "match_pct": "توافق المهارات",
+        "missing_skills": "مهارات للتطوير",
+        "no_skills": "اختر مهارة واحدة على الأقل لبناء ترشيحاتك المهنية.",
+        "no_jobs": "لم نعثر على وظائف مطابقة. جرّب إضافة مهارات أو تعديل سنوات الخبرة.",
+        "no_courses": "لم يتم العثور على دورات مرتبطة بهذه المهارات.",
+        "no_data": "لا توجد نتائج لهذه الاختيارات. جرّب توسيع نطاق البحث.",
+        "few_data": "عدد النتائج قليل؛ تعامل مع المؤشرات باعتبارها استرشادية.",
+        "method_title": "كيف تقرأ هذه المؤشرات؟",
+        "data_title": "مصادر البيانات",
+        "methodology": "المنهجية",
+        "quality": "تقييم النماذج",
+        "limitations": "ملاحظات مهمة",
+        "about": "رؤية أوضح لسوق الوظائف الرقمية",
+        "about_desc": "يجمع JobPulse بين مؤشرات إعلانات الوظائف وتحليل المهارات وتوصيات التعلم في مكان واحد.",
+        "footer": "مشروع استكشافي لتحليل سوق الوظائف",
+        "historical": "عينة تاريخية",
+        "snapshot": "لقطة بيانات بلا تواريخ",
+        "not_live": "هذه قاعدة بيانات تحليلية وليست بثاً مباشراً للوظائف الحالية.",
+        "view_method": "راجع ملاحظات البيانات",
+        "search": "ابحث عن مهارة",
+        "jobs_label": "وظيفة",
+        "salary_unit": "جنيه / شهر",
+        "role": "المسار",
+        "fit": "توافق الملف",
+        "you_have": "المهارات المتوفرة",
+        "needed": "نسبة إعلانات المسار التي تطلب المهارة",
+        "trend": "الإشارة",
+        "exact": "مطابقة مباشرة",
+        "related": "مرتبطة",
+        "clear": "إعادة ضبط الفلاتر",
+    },
+}
+
+def tr(key):
+    return TEXT[st.session_state.get("language", "en")].get(key, key)
+
+def safe_html(value):
+    """Escape dynamic text before embedding it in custom HTML."""
+    return html.escape(str(value), quote=True)
+
+if "language" not in st.session_state:
+    st.session_state.language = "en"
+if "page" not in st.session_state:
+    st.session_state.page = "overview"
+
+is_ar = st.session_state.language == "ar"
+
+# ---------------------------------------------------------------------
+# Visual styling
+# ---------------------------------------------------------------------
+
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+    :root{--canvas:#F7F4EF;--paper:#FFFEFC;--ink:#292536;--muted:#777382;--plum:#292337;--plum2:#39314A;--blue:#526CE0;--blue-soft:#E8ECFF;--coral:#EF796A;--gold:#E7B65C;--line:#E8E2DB;--shadow:0 12px 34px rgba(41,35,55,.07);--shadow2:0 20px 44px rgba(41,35,55,.12)}
+    html,body,[class*="css"]{font-family:'DM Sans','IBM Plex Sans Arabic',sans-serif}
+    .stApp{background:var(--canvas);color:var(--ink)}[data-testid="stHeader"]{background:rgba(247,244,239,.94);backdrop-filter:blur(12px)}
+    .block-container{max-width:1460px;padding:1.15rem 2.2rem 4rem}h1,h2,h3{color:var(--ink)!important;letter-spacing:-.035em}
+    [data-testid="stSidebar"]{background:linear-gradient(165deg,#292337 0%,#342D45 100%);border:0}[data-testid="stSidebar"]>div{padding:1.6rem 1rem}[data-testid="stSidebar"] *{color:#F8F5F1}[data-testid="stSidebar"] .side-caption{color:#AAA4B8}
+    .brand{font-size:1.65rem;font-weight:850;letter-spacing:-.07em;color:#fff}.brand-dot{color:var(--coral)}.side-caption{font-size:.64rem;letter-spacing:.16em;font-weight:800;margin:1.6rem 0 .75rem;text-transform:uppercase}
+    .jp-side-intro{padding:13px 14px;margin:15px 0 24px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.06);color:#F4EDE7;font-size:.72rem;line-height:1.8;font-weight:750}.jp-side-intro small{color:#BDB6C8;font-weight:500;font-size:.7rem}.jp-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#E7B65C;margin-right:8px;box-shadow:0 0 0 4px rgba(231,182,92,.13)}
+    [data-testid="stSidebar"] .stButton>button{width:100%;min-height:48px;text-align:left!important;justify-content:flex-start;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#E8E3ED!important;font-weight:650!important;transition:all .2s ease}[data-testid="stSidebar"] .stButton>button:hover{background:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.1)!important;transform:translateX(3px)}[data-testid="stSidebar"] .stButton>button[kind="primary"]{background:#526CE0!important;color:#fff!important;border-color:#7185E8!important;box-shadow:0 8px 20px rgba(15,12,30,.2)}
+    .jp-masthead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:5px 2px 18px;margin-bottom:2px;border-bottom:1px solid var(--line)}.jp-overline{font-size:10px;letter-spacing:2px;font-weight:850;color:#526CE0}.jp-overline i{font-style:normal;color:#EF796A;padding:0 5px}.jp-mast-meta{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:999px;color:#777382;font-size:9px;font-weight:800;letter-spacing:.08em}.jp-mast-meta b{color:#292536}.jp-data-dot{width:7px;height:7px;border-radius:50%;background:#EF796A;display:inline-block;box-shadow:0 0 0 4px rgba(239,121,106,.13)}
+    .hero-shell{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center;overflow:hidden;border-radius:25px;padding:2.5rem 2.8rem;margin:1.1rem 0 2rem;background:linear-gradient(115deg,#292337 0%,#39314A 65%,#4B4260 100%);box-shadow:0 22px 52px rgba(41,35,55,.17)}.hero-shell:before{content:"";position:absolute;right:-100px;top:-180px;width:390px;height:390px;border-radius:50%;border:1px solid rgba(214,222,255,.22);box-shadow:0 0 0 35px rgba(214,222,255,.04),0 0 0 75px rgba(214,222,255,.025)}
+    .hero-copy{position:relative;z-index:2;max-width:620px;padding:1rem 0}.hero-kicker{display:inline-flex;gap:9px;align-items:center;color:#F2C878;font-size:.67rem;font-weight:850;letter-spacing:.17em;margin-bottom:1.1rem}.hero-kicker:before{content:"";width:20px;height:2px;background:#EF796A}.hero-title{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.08;font-weight:850;letter-spacing:-.065em;color:#fff!important;margin:0}.hero-title span{background:linear-gradient(90deg,#C8D1FF,#F2C878);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-desc{font-size:.95rem;line-height:1.9;color:#D0CAD9;max-width:560px;margin:1.1rem 0 0}.hero-foot{display:flex;gap:9px;align-items:center;color:#BEB8C8;font-size:.73rem;margin-top:1.35rem}.hero-pulse{width:7px;height:7px;border-radius:50%;background:#F2C878;box-shadow:0 0 0 4px rgba(242,200,120,.13)}.hero-stage{height:300px;min-width:0;position:relative;z-index:1}
+    .section-kicker{color:#526CE0;font-size:.66rem;font-weight:850;letter-spacing:.15em;margin:1.7rem 0 .4rem;text-transform:uppercase}.section-title{font-size:1.65rem;font-weight:850;letter-spacing:-.045em;color:var(--ink);margin:0 0 .4rem}.section-desc{color:var(--muted);font-size:.92rem;line-height:1.75;margin:0 0 1.25rem}
+    .metric-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:17px;padding:1.25rem 1.35rem;min-height:136px;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease}.metric-card:before{content:"";position:absolute;width:94px;height:94px;right:-35px;top:-48px;border-radius:50%;background:#F0EDFF}.metric-card:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,#526CE0,#EF796A,#E7B65C)}.metric-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}.metric-label{color:#777382;font-size:.76rem;font-weight:650;margin-bottom:.65rem}.metric-value{color:#292536;font-size:2rem;font-weight:850;letter-spacing:-.06em}.metric-icon{float:right;color:#526CE0;font-size:1.2rem}
+    .insight-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.25rem;min-height:120px;box-shadow:var(--shadow);transition:transform .2s ease}.insight-card:hover{transform:translateY(-3px)}.insight-label{color:#777382;font-size:.74rem;margin-bottom:.45rem}.insight-value{color:#526CE0;font-size:1.2rem;font-weight:850;overflow-wrap:anywhere}.glass-card{background:#F0EDFF;border:1px solid #DDD8F7;border-radius:15px;padding:1.1rem 1.3rem;color:#39314A}
+    .stPlotlyChart{background:#fff;border:1px solid var(--line);border-radius:16px;padding:7px;box-shadow:var(--shadow);transition:box-shadow .2s ease}.stPlotlyChart:hover{box-shadow:var(--shadow2)}[data-testid="stDataFrame"],[data-testid="stTable"]{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+    .stButton>button{min-height:43px;border-radius:11px;border:1px solid #DDD7CF;background:#fff;color:#39314A;font-weight:750;transition:all .2s ease}.stButton>button:hover{border-color:#526CE0;color:#526CE0;background:#F7F7FF;transform:translateY(-1px)}.stButton>button[kind="primary"]{background:#526CE0;color:#fff;border-color:#526CE0}
+    div[data-baseweb="select"]>div,.stTextInput input,.stTextArea textarea{border-radius:10px!important;border-color:#DED8D1!important;background:#fff!important}[data-testid="stSlider"] [role="slider"]{border-color:#526CE0}.stAlert{border-radius:12px}.footer{color:#85808D;font-size:.75rem;text-align:center;padding:2rem 0 .5rem;border-top:1px solid var(--line);margin-top:3rem}
+    .jp-control-title{font-size:.72rem;font-weight:850;letter-spacing:.13em;color:#526CE0;margin:.2rem 0 .7rem}.jp-chart-heading{font-size:1rem;font-weight:800;color:#292536;margin:.3rem 0 .7rem}
+    @keyframes jpEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.metric-card,.insight-card,.stPlotlyChart{animation:jpEnter .45s ease both}
+    @media(max-width:900px){.block-container{padding-left:1rem;padding-right:1rem}.hero-shell{grid-template-columns:1fr;padding:1.8rem}.hero-stage{height:235px}.jp-masthead{align-items:flex-start;flex-direction:column}}@media(max-width:650px){.metric-card{min-height:110px;padding:1rem}.metric-value{font-size:1.55rem}.section-title{font-size:1.4rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)import html
+import math
+import os
+import re
+
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+import streamlit.components.v1 as components
+
+# ---------------------------------------------------------------------
+# Egypt Digital Jobs Intelligence — redesigned Streamlit application
+# Keeps the original data files and recommendation logic.
+# ---------------------------------------------------------------------
+
+st.set_page_config(
+    page_title="JobPulse | Egypt Digital Jobs Intelligence",
+    page_icon="✦",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+DATA_DIR = "data/processed/" if os.path.exists("data/processed/job_pool.csv") else ""
+N_RECENT = 1390
+
+CATEGORIES = [
+    "IT/Software Development",
+    "Marketing",
+    "Creative/Design",
+    "Customer Service/Support",
+    "Sales/Retail/Business Development",
+    "Engineering",
+    "Project/Program Management",
+]
+
+LEVEL_RANK = {"Beginner": 0, "Mixed": 1, "Intermediate": 2, "Advanced": 3}
+
+# ---------------------------------------------------------------------
+# Theme and language
+# ---------------------------------------------------------------------
+
+TEXT = {
+    "en": {
+        "brand": "JobPulse",
+        "eyebrow": "EGYPT DIGITAL ECONOMY",
+        "hero_title": "Understand the market.",
+        "hero_accent": "Shape your next move.",
+        "hero_desc": "Explore in-demand skills, discover career paths, and find opportunities that match your strengths.",
+        "overview": "Overview",
+        "market": "Market Explorer",
+        "trends": "Skill Trends",
+        "advisor": "Career Advisor",
+        "method": "About the Data",
+        "navigation": "WORKSPACE",
+        "language": "Language",
+        "overview_tag": "MARKET SNAPSHOT",
+        "jobs": "Job ads analysed",
+        "skills": "Skills tracked",
+        "roles": "Role profiles",
+        "courses": "Courses linked",
+        "insights": "Market highlights",
+        "top_tools": "Most requested technologies",
+        "top_skills": "Most requested general skills",
+        "distribution": "Where opportunities are concentrated",
+        "cairo_share": "Cairo & Giza share",
+        "salary": "Median advertised salary",
+        "salary_note": "Historical advertised salary; not a current salary estimate.",
+        "explore": "Explore the market",
+        "explore_desc": "Filter job ads and uncover the skills, locations, and experience levels behind them.",
+        "category": "Job category",
+        "city": "Location",
+        "career_level": "Career level",
+        "all": "All locations",
+        "other": "Other",
+        "jobs_found": "Matching job ads",
+        "median_exp": "Median minimum experience",
+        "tools": "Tools & technologies",
+        "general": "General skills",
+        "monthly": "Job ads by month",
+        "trends_title": "Skills on the move",
+        "trends_desc": "Compare how often skills appeared across the historical job-ad sample.",
+        "show": "Show",
+        "minimum": "Minimum ads mentioning a skill",
+        "tool_option": "Tools",
+        "general_option": "General skills",
+        "change": "Change in share of ads",
+        "rising": "Rising",
+        "falling": "Falling",
+        "then_now": "Then vs. recent snapshot",
+        "then_now_desc": "A ranking comparison between historical ad text and a later employer-tag snapshot. The sources use different collection methods.",
+        "rank_gain": "Ranking gain",
+        "advisor_title": "Your next career move",
+        "advisor_desc": "Tell us what you know. We’ll map suitable roles, identify skill gaps, and surface matching jobs and courses.",
+        "your_skills": "Your skills",
+        "experience": "Years of experience",
+        "roles_fit": "Roles that fit your profile",
+        "target_role": "Target role",
+        "coverage": "Your current skill coverage",
+        "missing": "Skills to strengthen",
+        "learning": "Suggested learning path",
+        "jobs_fit": "Jobs that match your skills",
+        "institution": "Institution",
+        "level": "Level",
+        "duration": "Duration",
+        "rating": "Rating",
+        "match": "Match type",
+        "company": "Company",
+        "location": "Location",
+        "work_mode": "Work mode",
+        "match_pct": "Skill match",
+        "missing_skills": "Skills to develop",
+        "no_skills": "Choose at least one skill to build your career recommendations.",
+        "no_jobs": "No matching jobs found. Try adding more skills or adjusting your experience.",
+        "no_courses": "No matching courses were found for these skills.",
+        "no_data": "No results for these filters. Try broadening your selection.",
+        "few_data": "A small sample matches these filters, so treat the results as indicative.",
+        "method_title": "How to read this intelligence",
+        "data_title": "Data sources",
+        "methodology": "Methodology",
+        "quality": "Model evaluation",
+        "limitations": "Important context",
+        "about": "A clearer view of the digital job market",
+        "about_desc": "JobPulse brings job-ad signals, skill intelligence, and learning recommendations into one place.",
+        "footer": "An exploratory job-market intelligence project",
+        "historical": "Historical sample",
+        "snapshot": "Undated snapshot",
+        "not_live": "This is an analytical dataset, not a live feed of current vacancies.",
+        "view_method": "View data notes",
+        "search": "Search skills",
+        "jobs_label": "jobs",
+        "salary_unit": "EGP / month",
+        "role": "Role",
+        "fit": "Profile fit",
+        "you_have": "Skills you have",
+        "needed": "Share of role ads requiring skill",
+        "trend": "Signal",
+        "exact": "Exact",
+        "related": "Related",
+        "clear": "Reset filters",
+    },
+    "ar": {
         "brand": "جوب بلس",
         "eyebrow": "الاقتصاد الرقمي في مصر",
         "hero_title": "افهم سوق العمل.",
@@ -264,8 +551,8 @@ st.markdown(
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
     :root{
       --canvas:#F5F4F0;--paper:#FFFFFF;--ink:#17212B;--muted:#6E7B87;
-      --navy:#111D2B;--navy-2:#1A2C3D;--teal:#36B6A3;--mint:#A9E4D6;
-      --amber:#F2B66D;--rose:#E58E80;--line:#E4E8E8;
+      --navy:#111D2B;--navy-2:#1A2C3D;--teal:#526CE0;--mint:#D6DEFF;
+      --amber:#E7B65C;--rose:#EF796A;--line:#E4E8E8;
       --shadow:0 14px 38px rgba(24,39,54,.065);--shadow-hover:0 22px 48px rgba(24,39,54,.12);
     }
     html,body,[class*="css"]{font-family:'DM Sans','IBM Plex Sans Arabic',sans-serif}
@@ -286,7 +573,7 @@ st.markdown(
     .hero-kicker{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font-size:.67rem;font-weight:800;letter-spacing:.19em;margin-bottom:1.15rem;text-transform:uppercase}
     .hero-kicker:before{content:"";width:22px;height:2px;background:var(--teal);border-radius:4px}
     .hero-title{color:#F7FAF8!important;font-size:clamp(2.3rem,4.5vw,4.05rem);line-height:1.04;font-weight:800;letter-spacing:-.07em;margin:0}
-    .hero-title span{background:linear-gradient(95deg,#A9E4D6 0%,#67CCBA 58%,#F2B66D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-title span{background:linear-gradient(95deg,#D6DEFF 0%,#A9B8FF 58%,#E7B65C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
     .hero-desc{color:#B9C8CD;font-size:.98rem;max-width:570px;line-height:1.9;margin:1.2rem 0 0}
     .hero-foot{display:flex;align-items:center;gap:.7rem;margin-top:1.7rem;color:#9EB1B9;font-size:.73rem;font-weight:600}
     .hero-pulse{width:7px;height:7px;border-radius:50%;background:#65D6C1;box-shadow:0 0 0 5px rgba(101,214,193,.12)}
@@ -301,22 +588,22 @@ st.markdown(
     .metric-card:hover:before{transform:scale(1.8)}.metric-card:hover:after{transform:scaleX(1)}
     .metric-label{color:#71808A;font-size:.77rem;font-weight:650;margin-bottom:.7rem}
     .metric-value{color:#172B37;font-size:2.08rem;font-weight:800;letter-spacing:-.065em}
-    .metric-icon{float:right;color:#269C8C;font-size:1.15rem}
+    .metric-icon{float:right;color:#526CE0;font-size:1.15rem}
     .glass-card{background:linear-gradient(110deg,#E5F2EE,#F1F4EC);border:1px solid #D5E8E0;border-radius:17px;padding:1.3rem 1.45rem;color:#1B3B3A}
     .insight-card{position:relative;overflow:hidden;background:#fff;border:1px solid #E5EAE7;border-radius:18px;padding:1.25rem 1.3rem;height:100%;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease}
     .insight-card:before{content:"";position:absolute;width:76px;height:76px;right:-35px;bottom:-38px;border:1px solid rgba(54,182,163,.2);border-radius:50%;box-shadow:0 0 0 12px rgba(54,182,163,.035)}
     .insight-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
-    .insight-label{color:#71808A;font-size:.75rem;margin-bottom:.48rem}.insight-value{color:#208C7E;font-size:1.23rem;font-weight:800;overflow-wrap:anywhere}
+    .insight-label{color:#71808A;font-size:.75rem;margin-bottom:.48rem}.insight-value{color:#526CE0;font-size:1.23rem;font-weight:800;overflow-wrap:anywhere}
     .stButton>button{border-radius:11px;border:1px solid #DCE5E1;background:#fff;color:#23453F;font-weight:700;min-height:44px;transition:all .2s ease}
     .stButton>button:hover{border-color:#73C8B7;color:#176F64;background:#F3FBF8;transform:translateY(-1px);box-shadow:0 7px 18px rgba(32,140,126,.1)}
-    .stButton>button[kind="primary"]{background:linear-gradient(110deg,#1F8F82,#277E79);color:#fff;border-color:#278E81;box-shadow:0 7px 18px rgba(32,140,126,.2)}
+    .stButton>button[kind="primary"]{background:linear-gradient(110deg,#526CE0,#526CE0);color:#fff;border-color:#526CE0;box-shadow:0 7px 18px rgba(32,140,126,.2)}
     div[data-baseweb="select"]>div,.stTextInput input,.stMultiSelect div[data-baseweb="select"]{background:#fff!important;border-color:#DCE5E1!important;border-radius:10px}
     [data-testid="stDataFrame"],[data-testid="stTable"]{border:1px solid #E3EAE6;border-radius:15px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
     .stAlert{border-radius:13px}.footer{color:#7A8990;font-size:.77rem;text-align:center;padding:2.2rem 0 .5rem;border-top:1px solid #E1E7E3;margin-top:3rem}
     .stPlotlyChart{animation:chartIn .55s ease both}.stPlotlyChart>div{border-radius:16px}
     [data-testid="stSidebar"] .stButton>button{min-height:46px;text-align:left;padding:.68rem .9rem;border-radius:12px;justify-content:flex-start;background:transparent;border-color:transparent;color:#D2DEE0}
     [data-testid="stSidebar"] .stButton>button:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.08);color:#fff;transform:translateX(2px)}
-    [data-testid="stSidebar"] .stButton>button[kind="primary"]{background:linear-gradient(110deg,#238F83,#286F73)!important;color:#fff!important;border-color:rgba(169,228,214,.3)!important;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+    [data-testid="stSidebar"] .stButton>button[kind="primary"]{background:linear-gradient(110deg,#526CE0,#286F73)!important;color:#fff!important;border-color:rgba(169,228,214,.3)!important;box-shadow:0 8px 20px rgba(0,0,0,.16)}
     .stButton>button:focus-visible,input:focus-visible,textarea:focus-visible,[data-baseweb="select"]:focus-within{outline:3px solid rgba(54,182,163,.28)!important;outline-offset:2px}
     [data-testid="stAppViewContainer"] .hero-copy{text-align:right}[data-testid="stAppViewContainer"] .metric-icon{float:left}
     [data-testid="stAppViewContainer"] .brand{letter-spacing:0}[data-testid="stSidebar"] .stButton>button{text-align:right}
@@ -347,7 +634,7 @@ st.markdown(
     .jp-mast-meta{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #DDE7E8;background:#fff;border-radius:999px;padding:9px 13px;color:#6C7D86;font-size:9px;font-weight:800;letter-spacing:1px;box-shadow:0 5px 16px rgba(16,37,54,.035)}
     .jp-mast-meta b{color:#142B3B;border-left:1px solid #E2E9EB;padding-left:9px}
     .jp-data-dot,.jp-live-dot{width:7px;height:7px;border-radius:50%;background:#168C82;display:inline-block;box-shadow:0 0 0 4px rgba(22,140,130,.12)}
-    .jp-side-intro{margin:14px 2px 25px;padding:14px 13px;border:1px solid rgba(188,233,221,.17);border-radius:13px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));color:#DDF3EC;font-size:9px;font-weight:850;letter-spacing:1.25px;line-height:2}
+    .jp-side-intro{margin:14px 2px 25px;padding:14px 13px;border:1px solid rgba(188,233,221,.17);border-radius:13px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));color:#E8ECFF;font-size:9px;font-weight:850;letter-spacing:1.25px;line-height:2}
     .jp-side-intro small{font-size:11px;letter-spacing:0;color:#9FB8BE;font-weight:500}
     .jp-side-intro .jp-live-dot{margin-right:8px;background:#71D3B7}
     [data-testid="stSidebar"] .stButton>button{border:1px solid transparent!important;background:rgba(255,255,255,.035)!important;color:#D6E2E4!important;text-align:left!important;transition:all .22s ease!important}
@@ -619,7 +906,7 @@ if is_ar:
 # ---------------------------------------------------------------------
 
 st.markdown(
-    '<div class="jp-masthead"><div><span class="jp-overline">JOBPULSE <i>/</i> MARKET INTELLIGENCE</span><div class="jp-mast-title">Understand the market. <em>Own your next move.</em></div></div><div class="jp-mast-meta"><span class="jp-data-dot"></span> HISTORICAL DATASET <b>EGYPT</b></div></div>',
+    f'<div class="jp-masthead"><div><span class="jp-overline">JOBPULSE <i>/</i> {"ذكاء سوق العمل" if is_ar else "CAREER INTELLIGENCE"}</span><div style="font-size:1.05rem;font-weight:850;color:#292536;margin-top:5px">{"منصة جوب بالس لاستكشاف سوق الوظائف والمهارات" if is_ar else "A clearer view of jobs, skills and career paths"}</div></div><div class="jp-mast-meta"><span class="jp-data-dot"></span> {"بيانات تاريخية · مصر" if is_ar else "HISTORICAL DATA · EGYPT"}</div></div>',
     unsafe_allow_html=True,
 )
 
@@ -628,8 +915,8 @@ components.html(
     <div id="jp-hero" style="position:relative;isolation:isolate;overflow:hidden;height:360px;border-radius:26px;background:radial-gradient(ellipse at 76% 48%,rgba(54,182,163,.19),transparent 33%),radial-gradient(ellipse at 12% 110%,rgba(229,142,128,.16),transparent 35%),linear-gradient(120deg,#101C2A 0%,#192E40 58%,#1D3B4A 100%);font-family:'DM Sans','IBM Plex Sans Arabic',sans-serif;color:#F7FAF8">
       <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)"></div>
       <div style="position:absolute;z-index:2;left:5.5%;top:50%;transform:translateY(-50%);width:48%;max-width:590px;text-align:__HERO_ALIGN__;direction:__HERO_DIR__">
-        <div style="display:inline-flex;align-items:center;gap:9px;color:#A9E4D6;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:19px"><span style="width:22px;height:2px;background:#36B6A3;display:inline-block"></span>__HERO_EYEBROW__</div>
-        <div style="font-size:clamp(31px,4vw,53px);line-height:1.06;font-weight:800;letter-spacing:-2.8px;color:#F7FAF8">__HERO_TITLE__<br><span style="background:linear-gradient(95deg,#A9E4D6,#67CCBA 58%,#F2B66D);-webkit-background-clip:text;background-clip:text;color:transparent">__HERO_ACCENT__</span></div>
+        <div style="display:inline-flex;align-items:center;gap:9px;color:#D6DEFF;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:19px"><span style="width:22px;height:2px;background:#526CE0;display:inline-block"></span>__HERO_EYEBROW__</div>
+        <div style="font-size:clamp(31px,4vw,53px);line-height:1.06;font-weight:800;letter-spacing:-2.8px;color:#F7FAF8">__HERO_TITLE__<br><span style="background:linear-gradient(95deg,#D6DEFF,#A9B8FF 58%,#E7B65C);-webkit-background-clip:text;background-clip:text;color:transparent">__HERO_ACCENT__</span></div>
         <div style="margin-top:18px;max-width:500px;color:#B9C8CD;font-size:14px;line-height:1.9">__HERO_DESC__</div>
         <div style="display:flex;align-items:center;gap:9px;margin-top:24px;color:#9EB1B9;font-size:11px;font-weight:600"><span style="width:7px;height:7px;border-radius:50%;background:#65D6C1;box-shadow:0 0 0 5px rgba(101,214,193,.12)"></span>__HERO_NOTE__</div>
       </div>
@@ -651,19 +938,19 @@ components.html(
       renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;outline:none';
       const rig=new THREE.Group();scene.add(rig);
       // Translucent sculptural core with a luminous inner shell.
-      const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.12,4),new THREE.MeshPhysicalMaterial({color:0x54BDAA,metalness:.28,roughness:.2,transmission:.35,thickness:.8,transparent:true,opacity:.48,clearcoat:1,clearcoatRoughness:.12}));
+      const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.12,4),new THREE.MeshPhysicalMaterial({color:0x526CE0,metalness:.28,roughness:.2,transmission:.35,thickness:.8,transparent:true,opacity:.48,clearcoat:1,clearcoatRoughness:.12}));
       rig.add(shell);
-      const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.22,2),new THREE.MeshBasicMaterial({color:0xA9E4D6,wireframe:true,transparent:true,opacity:.27}));
+      const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.22,2),new THREE.MeshBasicMaterial({color:0xD6DEFF,wireframe:true,transparent:true,opacity:.27}));
       rig.add(wire);
       // Sculptural orbit rings at different inclinations.
-      const ringColors=[0xA9E4D6,0xF2B66D,0xE58E80,0x57C5B1];
+      const ringColors=[0xD6DEFF,0xE7B65C,0xEF796A,0xA9B8FF];
       for(let i=0;i<4;i++){
         const ring=new THREE.Mesh(new THREE.TorusGeometry(1.58+i*.105,.012,10,180),new THREE.MeshStandardMaterial({color:ringColors[i],metalness:.55,roughness:.24,transparent:true,opacity:.8}));
         ring.rotation.set(.65+i*.43,.25+i*.35,.35+i*.57);
         rig.add(ring);
       }
       // Floating satellites with soft halos.
-      const satelliteData=[[-1.72,.55,.18,.11,0xF2B66D],[1.68,.78,-.15,.085,0xA9E4D6],[1.5,-.92,.22,.12,0xE58E80],[-1.35,-1.05,-.25,.075,0x72D4C1]];
+      const satelliteData=[[-1.72,.55,.18,.11,0xE7B65C],[1.68,.78,-.15,.085,0xD6DEFF],[1.5,-.92,.22,.12,0xEF796A],[-1.35,-1.05,-.25,.075,0xA9B8FF]];
       for(const [x,y,z,r,c] of satelliteData){
         const node=new THREE.Mesh(new THREE.SphereGeometry(r,24,24),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.28,metalness:.45,roughness:.22}));
         node.position.set(x,y,z);rig.add(node);
@@ -678,8 +965,8 @@ components.html(
       const stars=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xB9DCD5,size:.018,transparent:true,opacity:.55,sizeAttenuation:true}));
       scene.add(stars);
       scene.add(new THREE.AmbientLight(0xffffff,.8));
-      const key=new THREE.PointLight(0x66D8C2,3.2,9);key.position.set(2,2,4);scene.add(key);
-      const warm=new THREE.PointLight(0xF2B66D,1.6,8);warm.position.set(-3,-1,2);scene.add(warm);
+      const key=new THREE.PointLight(0x526CE0,3.2,9);key.position.set(2,2,4);scene.add(key);
+      const warm=new THREE.PointLight(0xE7B65C,1.6,8);warm.position.set(-3,-1,2);scene.add(warm);
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let px=0,py=0,visible=true;
       root.addEventListener('pointermove',e=>{const r=root.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*.35;py=((e.clientY-r.top)/r.height-.5)*.25;},{passive:true});
@@ -731,97 +1018,74 @@ with action_right:
 # ---------------------------------------------------------------------
 
 if st.session_state.page == "overview":
-    section_heading(tr("overview_tag"), tr("about"), tr("about_desc"))
-
-    tools_old = stats[stats["kind"] == "tool"].sort_values("jobs_old", ascending=False)
-    tracked = stats[(stats["kind"] == "tool") & stats["trend_pp_2014_2016"].notna()]
-    rising = tracked.sort_values("trend_pp_2014_2016", ascending=False).iloc[0] if not tracked.empty else None
-    top_tool = tools_old.iloc[0] if not tools_old.empty else None
-    greater_cairo = jobs["city"].isin(["Cairo", "Giza"]).mean() * 100
-    salary_values = jobs.loc[jobs["salary_valid"], "salary_mid"]
-    median_salary = salary_values.median() if len(salary_values) else np.nan
-
-    metric_cols = st.columns(4)
-    with metric_cols[0]:
-        metric_card(tr("jobs"), f"{len(jobs) + N_RECENT:,}", "▤")
-    with metric_cols[1]:
-        metric_card(tr("skills"), f"{len(stats):,}", "✧")
-    with metric_cols[2]:
-        metric_card(tr("roles"), f"{len(ENGINE['profiles']):,}", "◎")
-    with metric_cols[3]:
-        metric_card(tr("courses"), f"{len(ENGINE['courses']):,}", "⌁")
-
-    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
-    section_heading(tr("overview_tag"), tr("insights"))
-
-    insight_cols = st.columns(3)
-    with insight_cols[0]:
-        st.markdown(
-            f'<div class="insight-card"><div class="insight-label">{tr("top_tools")}</div>'
-            f'<div class="insight-value">{safe_html(top_tool["skill"] if top_tool is not None else "N/A")}</div>'
-            f'<div class="insight-label">{top_tool["share_old_%"]:.0f}% · historical job ads</div></div>' if top_tool is not None else
-            f'<div class="insight-card"><div class="insight-label">{tr("top_tools")}</div><div class="insight-value">N/A</div></div>',
-            unsafe_allow_html=True,
-        )
-    with insight_cols[1]:
-        st.markdown(
-            f'<div class="insight-card"><div class="insight-label">{tr("trends_title")}</div>'
-            f'<div class="insight-value">{safe_html(rising["skill"])}</div>'
-            f'<div class="insight-label">{rising["trend_pp_2014_2016"]:+.1f} percentage points</div></div>' if rising is not None else
-            f'<div class="insight-card"><div class="insight-label">{tr("trends_title")}</div><div class="insight-value">N/A</div></div>',
-            unsafe_allow_html=True,
-        )
-    with insight_cols[2]:
-        salary_text = f"{median_salary:,.0f} {tr('salary_unit')}" if pd.notna(median_salary) else "N/A"
-        st.markdown(
-            f'<div class="insight-card"><div class="insight-label">{tr("salary")}</div>'
-            f'<div class="insight-value">{salary_text}</div>'
-            f'<div class="insight-label">{tr("salary_note")}</div></div>',
-            unsafe_allow_html=True,
-        )
-
-    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
-    st.markdown('<div class="hero-topline"><span>INTELLIGENCE EXPLORER</span><span>Interactive market signals</span></div>', unsafe_allow_html=True)
-    control_a, control_b, control_space = st.columns([1.25, 1, 2.2])
-    available_kinds = sorted(stats["kind"].dropna().unique().tolist())
-    default_kind = "tool" if "tool" in available_kinds else available_kinds[0]
-    kind_choice = control_a.selectbox(
-        tr("tools") + " / " + tr("general"),
-        available_kinds,
-        index=available_kinds.index(default_kind),
-        format_func=lambda value: tr("tools") if value == "tool" else tr("general"),
-        key="overview_skill_kind",
+    section_heading(
+        tr("overview_tag"),
+        "لوحة قيادة سوق الوظائف" if is_ar else "The job market, at a glance",
+        "غيّر الفلاتر وشاهد كيف تتغير مؤشرات السوق والمهارات أمامك." if is_ar else "Use the controls to explore how demand shifts across locations and job families.",
     )
-    top_n = control_b.select_slider(
-        "Top skills / أعلى المهارات",
-        options=[5, 8, 10, 15, 20],
-        value=10,
-        key="overview_skill_depth",
-    )
-    left, right = st.columns([1.35, 1])
-    with left:
-        chart_title = tr("top_tools") if kind_choice == "tool" else tr("top_skills")
-        st.markdown(f"**{chart_title}**")
-        selected_skills = stats[stats["kind"] == kind_choice].sort_values("jobs_old", ascending=False)
-        top_tools = selected_skills.head(top_n).sort_values("share_old_%")
-        fig = px.bar(top_tools, x="share_old_%", y="skill", orientation="h", color="share_old_%",
-                     color_continuous_scale=["#DDF3EC", "#258F82"], labels={"share_old_%": "%", "skill": ""})
-        fig.update_layout(coloraxis_showscale=False)
-        show_chart(style_chart(fig, 360), "overview_tools")
-    with right:
-        st.markdown(f"**{tr('distribution')}**")
-        city_counts = jobs["city"].fillna("Unknown").value_counts().head(7).reset_index()
-        city_counts.columns = ["city", "jobs"]
-        fig = px.pie(city_counts, names="city", values="jobs", hole=.66,
-                     color_discrete_sequence=["#258F82", "#E58E80", "#F2B66D", "#76B9AD", "#B9C9C3", "#C19A83", "#5F7D85"])
-        fig.update_traces(textposition="outside", textinfo="percent+label")
-        show_chart(style_chart(fig, 360), "overview_cities")
-
-    st.markdown(
-        f'<div class="glass-card"><b>{tr("cairo_share")}: {greater_cairo:.0f}%</b>'
-        f'<p style="color:#91a0b8;margin:.35rem 0 0">{tr("not_live")}</p></div>',
-        unsafe_allow_html=True,
-    )
+    st.markdown(f'<div class="jp-control-title">{"تحكّم في استكشاف البيانات" if is_ar else "CUSTOMISE YOUR MARKET VIEW"}</div>', unsafe_allow_html=True)
+    fc1, fc2, fc3, fc4 = st.columns([1.45, 1.0, 1.0, .85])
+    overview_categories = fc1.multiselect("مجالات الوظائف" if is_ar else "Job families", CATEGORIES, default=CATEGORIES, key="ov_categories")
+    ov_city_options = ["All", "Cairo", "Giza", "Alexandria", "Other"]
+    ov_city_labels = {"All":"كل المواقع" if is_ar else "All locations","Cairo":"القاهرة" if is_ar else "Cairo","Giza":"الجيزة" if is_ar else "Giza","Alexandria":"الإسكندرية" if is_ar else "Alexandria","Other":"أماكن أخرى" if is_ar else "Other locations"}
+    overview_city = fc2.selectbox("الموقع" if is_ar else "Location", ov_city_options, format_func=lambda value: ov_city_labels[value], key="ov_city")
+    overview_kind_label = fc3.selectbox("نوع المهارة" if is_ar else "Skill type", ["تقنيات وأدوات" if is_ar else "Tools & tech", "مهارات عامة" if is_ar else "General skills"], key="ov_skill_type")
+    overview_top_n = fc4.selectbox("عدد النتائج" if is_ar else "Show top", [5,8,10,15,20], index=2, key="ov_top_n")
+    overview_jobs = jobs.copy()
+    if overview_categories:
+        overview_jobs = overview_jobs[overview_jobs["job_category1"].isin(overview_categories)]
+    else:
+        overview_jobs = overview_jobs.iloc[0:0]
+    if overview_city == "Other":
+        overview_jobs = overview_jobs[~overview_jobs["city"].isin(["Cairo","Giza","Alexandria"])]
+    elif overview_city != "All":
+        overview_jobs = overview_jobs[overview_jobs["city"] == overview_city]
+    if overview_jobs.empty:
+        st.warning(tr("no_data"))
+    else:
+        selected_ids = set(overview_jobs["job_id"].astype(str))
+        overview_skills = js[js["job_id"].astype(str).isin(selected_ids)].copy()
+        skill_kind = "tool" if overview_kind_label in ["Tools & tech","تقنيات وأدوات"] else "concept"
+        skill_counts = overview_skills[overview_skills["kind"] == skill_kind].groupby("skill")["job_id"].nunique().reset_index(name="ads")
+        skill_counts["share"] = (skill_counts["ads"] / len(overview_jobs) * 100).round(1)
+        skill_counts = skill_counts.sort_values("ads", ascending=False)
+        salary_values = overview_jobs.loc[overview_jobs["salary_valid"],"salary_mid"].dropna()
+        exp_values = overview_jobs["exp_min"].dropna()
+        st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+        metric_cols = st.columns(4)
+        with metric_cols[0]:
+            metric_card("إعلانات ضمن الاختيار" if is_ar else "Ads in this view", f"{len(overview_jobs):,}", "▤")
+        with metric_cols[1]:
+            metric_card("مهارات مرصودة" if is_ar else "Skills detected", f"{overview_skills['skill'].nunique():,}", "✦")
+        with metric_cols[2]:
+            metric_card("وسيط سنوات الخبرة" if is_ar else "Median experience", f"{exp_values.median():.0f}" if len(exp_values) else "—", "◷")
+        with metric_cols[3]:
+            metric_card("وسيط الراتب التاريخي" if is_ar else "Historical median salary", f"{salary_values.median():,.0f}" if len(salary_values) else "—", "¤")
+        st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
+        chart_left, chart_right = st.columns([1.25,1])
+        with chart_left:
+            st.markdown(f'<div class="jp-chart-heading">{"المهارات الأكثر طلباً في اختيارك" if is_ar else "Most requested skills in your selection"}</div>', unsafe_allow_html=True)
+            top_skills = skill_counts.head(overview_top_n).sort_values("share")
+            if len(top_skills):
+                fig = px.bar(top_skills,x="share",y="skill",orientation="h",color="share",color_continuous_scale=["#E8ECFF","#526CE0"],labels={"share":"% of ads","skill":""},hover_data={"ads":True,"share":":.1f"})
+                fig.update_layout(coloraxis_showscale=False)
+                show_chart(style_chart(fig,max(360,31*len(top_skills))),"overview_filtered_skills")
+            else:
+                st.info(tr("no_data"))
+        with chart_right:
+            st.markdown(f'<div class="jp-chart-heading">{"توزيع الإعلانات حسب المجال" if is_ar else "Job ads by category"}</div>', unsafe_allow_html=True)
+            category_counts = overview_jobs["job_category1"].value_counts().head(7).reset_index()
+            category_counts.columns = ["category","ads"]
+            fig = px.pie(category_counts,names="category",values="ads",hole=.62,color_discrete_sequence=["#526CE0","#EF796A","#E7B65C","#A9B8FF","#8D83A6","#78B6A8","#D99B83"])
+            fig.update_traces(textposition="inside",textinfo="percent")
+            show_chart(style_chart(fig,360),"overview_filtered_categories")
+        st.markdown(f'<div class="jp-chart-heading" style="margin-top:20px">{"حركة الإعلانات عبر الزمن" if is_ar else "Job-ad activity over time"}</div>',unsafe_allow_html=True)
+        monthly = overview_jobs.groupby("month").size().reset_index(name="ads").sort_values("month")
+        if len(monthly):
+            fig = px.area(monthly,x="month",y="ads",markers=True,color_discrete_sequence=["#526CE0"],labels={"month":"","ads":"إعلانات" if is_ar else "Job ads"})
+            fig.update_traces(line_width=3,fillcolor="rgba(82,108,224,.13)")
+            show_chart(style_chart(fig,300),"overview_filtered_monthly")
+        st.markdown(f'<div class="glass-card"><b>{"معلومة عن البيانات" if is_ar else "Data note"} · </b>{tr("not_live")} {"العينة الأساسية تاريخية (2014–2016)، وليست إعلانات مباشرة." if is_ar else "The core job-ad sample is historical (2014–2016), not a live vacancy feed."}</div>',unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------
 # Market explorer
@@ -879,7 +1143,7 @@ elif st.session_state.page == "market":
             top = counts[counts["kind"] == "tool"].nlargest(12, "jobs").sort_values("share_%")
             if len(top):
                 fig = px.bar(top, x="share_%", y="skill", orientation="h", color="share_%",
-                             color_continuous_scale=["#DDF3EC", "#258F82"], labels={"share_%": "%", "skill": ""})
+                             color_continuous_scale=["#E8ECFF", "#526CE0"], labels={"share_%": "%", "skill": ""})
                 fig.update_layout(coloraxis_showscale=False)
                 show_chart(style_chart(fig, max(300, 27 * len(top))), "market_tools")
         with right:
@@ -887,14 +1151,14 @@ elif st.session_state.page == "market":
             top = counts[counts["kind"] == "concept"].nlargest(10, "jobs").sort_values("share_%")
             if len(top):
                 fig = px.bar(top, x="share_%", y="skill", orientation="h", color="share_%",
-                             color_continuous_scale=["#f2dfc9", "#E58E80"], labels={"share_%": "%", "skill": ""})
+                             color_continuous_scale=["#FCEBD5", "#EF796A"], labels={"share_%": "%", "skill": ""})
                 fig.update_layout(coloraxis_showscale=False)
                 show_chart(style_chart(fig, max(300, 27 * len(top))), "market_general")
 
         st.markdown(f"**{tr('monthly')}**")
         monthly = selected.groupby("month").size().reset_index(name="ads")
         fig = px.area(monthly, x="month", y="ads", markers=True,
-                      color_discrete_sequence=["#258F82"], labels={"month": "", "ads": tr("jobs_label")})
+                      color_discrete_sequence=["#526CE0"], labels={"month": "", "ads": tr("jobs_label")})
         fig.update_traces(line_width=3, fillcolor="rgba(49,95,76,.13)")
         show_chart(style_chart(fig, 300), "market_monthly")
 
@@ -929,7 +1193,7 @@ elif st.session_state.page == "trends":
             y="skill",
             orientation="h",
             color="direction",
-            color_discrete_map={tr("rising"): "#258F82", tr("falling"): "#E58E80"},
+            color_discrete_map={tr("rising"): "#526CE0", tr("falling"): "#EF796A"},
             labels={"trend_pp_2014_2016": tr("change"), "skill": "", "direction": ""},
         )
         show_chart(style_chart(fig, max(420, 27 * len(pick))), "skill_trends")
@@ -951,8 +1215,8 @@ elif st.session_state.page == "trends":
                 x=[row["rank_old"], row["rank_recent"]],
                 y=[row["skill"], row["skill"]],
                 mode="lines+markers",
-                line=dict(color="#258F82", width=3),
-                marker=dict(size=10, color=["#F2B66D", "#258F82"]),
+                line=dict(color="#526CE0", width=3),
+                marker=dict(size=10, color=["#E7B65C", "#526CE0"]),
                 showlegend=False,
                 hovertemplate=f"{row['skill']}<br>Rank: %{{x}}<extra></extra>",
             ))
@@ -1008,7 +1272,7 @@ elif st.session_state.page == "advisor":
                 number={"suffix": "%", "font": {"color": "#1b2924", "size": 38}},
                 gauge={
                     "axis": {"range": [0, 100], "tickcolor": "#68766e"},
-                    "bar": {"color": "#258F82"},
+                    "bar": {"color": "#526CE0"},
                     "bgcolor": "#fffefa",
                     "borderwidth": 1,
                     "bordercolor": "#dce2d9",
@@ -1027,7 +1291,7 @@ elif st.session_state.page == "advisor":
                 gap_plot = gap.sort_values("needed_in_%_of_jobs")
                 fig = px.bar(
                     gap_plot, x="needed_in_%_of_jobs", y="skill", orientation="h",
-                    color="needed_in_%_of_jobs", color_continuous_scale=["#f2dfc9", "#258F82"],
+                    color="needed_in_%_of_jobs", color_continuous_scale=["#FCEBD5", "#526CE0"],
                     labels={"needed_in_%_of_jobs": "%", "skill": ""},
                 )
                 fig.update_layout(coloraxis_showscale=False)
