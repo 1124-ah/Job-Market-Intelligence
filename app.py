@@ -8,6 +8,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+import streamlit.components.v1 as components
 
 # ---------------------------------------------------------------------
 # Egypt Digital Jobs Intelligence — redesigned Streamlit application
@@ -260,59 +261,52 @@ is_ar = st.session_state.language == "ar"
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
-    :root{--paper:#f3f6fb;--surface:#fff;--ink:#152238;--muted:#64748b;--primary:#3157d5;--accent:#f07855;--line:#e1e7f0;--shadow:0 14px 36px rgba(27,45,78,.08)}
-    html,body,[class*="css"]{font-family:'DM Sans','Cairo',sans-serif}
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+    :root{--paper:#F3F1E8;--surface:#FFFEFA;--ink:#17231F;--muted:#69766E;--forest:#244C3D;--forest-2:#315F4C;--lime:#D2E66E;--coral:#D66E4B;--line:#DDE2D7;--shadow:0 12px 34px rgba(23,35,31,.07)}
+    html,body,[class*="css"]{font-family:'DM Sans','IBM Plex Sans Arabic',sans-serif}
     .stApp{background:var(--paper);color:var(--ink)}
-    [data-testid="stHeader"]{background:rgba(243,246,251,.93)}
-    [data-testid="stSidebar"]{background:#101d35;border-right:0;border-left:1px solid #263653}
-    [data-testid="stSidebar"]>div{padding:1.6rem 1rem}
-    [data-testid="stSidebar"] *{color:#e8eefb}
-    [data-testid="stSidebar"] .side-caption{color:#8fa4c7}
-    .block-container{padding-top:1.6rem;padding-bottom:3.5rem;max-width:1500px}
+    [data-testid="stHeader"]{background:rgba(243,241,232,.94)}
+    [data-testid="stSidebar"]{background:#17231F;border-right:0;border-left:1px solid #33463C}
+    [data-testid="stSidebar"]>div{padding:1.55rem 1rem}
+    [data-testid="stSidebar"] *{color:#EDF0E8}
+    [data-testid="stSidebar"] .side-caption{color:#A7B5A9}
+    .block-container{padding-top:1.35rem;padding-bottom:3rem;max-width:1500px}
     h1,h2,h3{color:var(--ink)!important;letter-spacing:-.035em}
-    .brand{font-size:1.4rem;font-weight:800;letter-spacing:-.045em;color:#fff}
-    .brand-dot{color:#ff9877}
-    .side-caption{color:#8fa4c7;font-size:.66rem;letter-spacing:.17em;font-weight:800;margin:1.8rem 0 .7rem;text-transform:uppercase}
-    .hero{position:relative;isolation:isolate;overflow:hidden;padding:3rem 3.2rem;border-radius:24px;background:linear-gradient(118deg,#142440 0%,#203e78 58%,#3157d5 100%);box-shadow:0 24px 55px rgba(28,53,107,.19);margin-bottom:2rem;animation:heroIn .7s cubic-bezier(.2,.8,.2,1) both}
-    .hero:before{content:"";position:absolute;z-index:-1;width:390px;height:390px;right:-105px;top:-245px;border:1px solid rgba(255,255,255,.23);border-radius:50%;box-shadow:0 0 0 38px rgba(255,255,255,.045),0 0 0 78px rgba(255,255,255,.03);animation:orbit 28s linear infinite}
-    .hero:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:14%;bottom:-165px;border-radius:50%;background:rgba(240,120,85,.2);filter:blur(2px)}
-    .hero-kicker{color:#ffb39b;font-size:.7rem;font-weight:800;letter-spacing:.2em;margin-bottom:1rem;text-transform:uppercase}
-    .hero h1{color:#fff!important;font-size:clamp(2.1rem,4.2vw,3.8rem);line-height:1.08;font-weight:800;margin:0;letter-spacing:-.06em}
-    .hero h1 span{color:#ffad91}.hero p{color:#d9e5fb;font-size:1rem;max-width:700px;line-height:1.85;margin:1.15rem 0 0}
-    .section-kicker{color:var(--primary);font-size:.68rem;font-weight:800;letter-spacing:.17em;margin:1.8rem 0 .4rem;text-transform:uppercase}
-    .section-title{font-size:1.65rem;font-weight:800;margin:0 0 .4rem;color:var(--ink)}
-    .section-desc{color:var(--muted);margin:0 0 1.35rem;font-size:.94rem;line-height:1.7}
-    .metric-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.35rem;min-height:138px;box-shadow:var(--shadow);animation:cardIn .6s both;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-    .metric-card:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--primary);transform:scaleX(.18);transform-origin:left;transition:transform .25s ease}
-    .metric-card:hover{transform:translateY(-5px);border-color:#b7c8f7;box-shadow:0 20px 42px rgba(27,45,78,.13)}.metric-card:hover:after{transform:scaleX(1)}
-    .metric-label{color:var(--muted);font-size:.78rem;font-weight:650;margin-bottom:.7rem}.metric-value{color:var(--ink);font-size:2rem;font-weight:800;letter-spacing:-.06em}.metric-icon{float:right;color:var(--primary);font-size:1.15rem}
-    .glass-card{background:#e8efff;border:1px solid #d4e0fb;border-radius:18px;padding:1.25rem 1.4rem;color:var(--ink)}
-    .insight-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.15rem 1.2rem;height:100%;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease}
-    .insight-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(27,45,78,.12)}
-    .insight-label{color:var(--muted);font-size:.76rem;margin-bottom:.45rem}.insight-value{color:var(--primary);font-size:1.2rem;font-weight:800;overflow-wrap:anywhere}
-    .stButton>button{border-radius:11px;border:1px solid #d5deed;background:#fff;color:#263b62;font-weight:700;min-height:42px;transition:all .2s ease}
-    .stButton>button:hover{border-color:var(--primary);color:var(--primary);background:#f1f5ff;transform:translateY(-1px);box-shadow:0 7px 18px rgba(49,87,213,.10)}
-    .stButton>button[kind="primary"]{background:var(--primary);color:white;border-color:var(--primary);box-shadow:0 7px 18px rgba(49,87,213,.2)}
-    div[data-baseweb="select"]>div,.stTextInput input,.stMultiSelect div[data-baseweb="select"]{background:#fff!important;border-color:#d8e0ed!important;border-radius:10px}
-    [data-testid="stDataFrame"],[data-testid="stTable"]{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
-    .stAlert{border-radius:12px}.footer{color:#8290a5;font-size:.78rem;text-align:center;padding:2.2rem 0 .5rem;border-top:1px solid var(--line);margin-top:3rem}
-    .stPlotlyChart{animation:chartIn .65s ease both}.stPlotlyChart>div{border-radius:16px}
-    [data-testid="stSidebar"] .stButton>button{min-height:46px;text-align:left;padding:.65rem .85rem;border-radius:12px;justify-content:flex-start;background:transparent;border-color:transparent;color:#cbd8ef}
-    [data-testid="stSidebar"] .stButton>button:hover{background:#1c2d4c;border-color:#2c4165;color:#fff;transform:translateX(3px)}
-    [data-testid="stSidebar"] .stButton>button[kind="primary"]{background:#3157d5!important;color:#fff!important;border-color:#5275e8!important;box-shadow:0 8px 22px rgba(0,0,0,.18)}
-    .stButton>button:focus-visible,input:focus-visible,textarea:focus-visible,[data-baseweb="select"]:focus-within{outline:3px solid rgba(49,87,213,.28)!important;outline-offset:2px}
-    @keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes chartIn{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes orbit{to{transform:rotate(360deg)}}
-    [data-testid="stAppViewContainer"] .hero,[data-testid="stAppViewContainer"] .metric-card,[data-testid="stAppViewContainer"] .glass-card,[data-testid="stAppViewContainer"] .insight-card{text-align:right}
-    [data-testid="stAppViewContainer"] .hero:before{right:auto;left:-105px}
-    [data-testid="stAppViewContainer"] .metric-icon{float:left}
-    [data-testid="stAppViewContainer"] .brand{letter-spacing:0}
-    [data-testid="stSidebar"] .stButton>button{text-align:right}
+    .brand{font-size:1.45rem;font-weight:800;letter-spacing:-.055em;color:#F7F5EC}.brand-dot{color:var(--lime)}
+    .side-caption{color:#A7B5A9;font-size:.66rem;letter-spacing:.16em;font-weight:800;margin:1.65rem 0 .7rem;text-transform:uppercase}
+    .hero-copy{position:relative;z-index:2;max-width:650px;padding:1.2rem 0}
+    .hero-kicker{color:var(--lime);font-size:.68rem;font-weight:800;letter-spacing:.19em;margin-bottom:1.1rem;text-transform:uppercase}
+    .hero-title{color:#F7F5EC!important;font-size:clamp(2.25rem,4.4vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-.065em;margin:0}
+    .hero-title span{color:var(--lime)}.hero-desc{color:#C1CBC0;font-size:1rem;max-width:590px;line-height:1.85;margin:1.15rem 0 0}
+    .hero-foot{display:flex;align-items:center;gap:.7rem;margin-top:1.6rem;color:#AEBBAF;font-size:.75rem;font-weight:600}
+    .hero-pulse{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(210,230,110,.12)}
+    .section-kicker{color:var(--forest-2);font-size:.67rem;font-weight:800;letter-spacing:.17em;margin:1.7rem 0 .38rem;text-transform:uppercase}
+    .section-title{font-size:1.62rem;font-weight:800;margin:0 0 .4rem;color:var(--ink)}.section-desc{color:var(--muted);margin:0 0 1.25rem;font-size:.93rem;line-height:1.7}
+    .metric-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.25rem 1.3rem;min-height:132px;box-shadow:var(--shadow);animation:riseIn .55s both;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+    .metric-card:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--lime);transform:scaleX(.12);transform-origin:left;transition:transform .28s ease}
+    .metric-card:hover{transform:translateY(-4px);border-color:#AEBE9B;box-shadow:0 18px 38px rgba(23,35,31,.11)}.metric-card:hover:after{transform:scaleX(1)}
+    .metric-label{color:var(--muted);font-size:.77rem;font-weight:650;margin-bottom:.65rem}.metric-value{color:var(--ink);font-size:2rem;font-weight:800;letter-spacing:-.06em}.metric-icon{float:right;color:var(--forest-2);font-size:1.05rem}
+    .glass-card{background:#E8EBDD;border:1px solid #D5DDCB;border-radius:16px;padding:1.2rem 1.35rem;color:var(--ink)}
+    .insight-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.2rem;height:100%;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+    .insight-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(23,35,31,.1)}.insight-label{color:var(--muted);font-size:.75rem;margin-bottom:.42rem}.insight-value{color:var(--forest);font-size:1.2rem;font-weight:800;overflow-wrap:anywhere}
+    .stButton>button{border-radius:10px;border:1px solid #D3DACE;background:#FFFEFA;color:#244437;font-weight:700;min-height:43px;transition:all .2s ease}
+    .stButton>button:hover{border-color:var(--forest-2);color:var(--forest);background:#F2F5EA;transform:translateY(-1px);box-shadow:0 6px 16px rgba(36,76,61,.1)}
+    .stButton>button[kind="primary"]{background:var(--forest);color:#fff;border-color:var(--forest);box-shadow:0 6px 16px rgba(36,76,61,.18)}
+    div[data-baseweb="select"]>div,.stTextInput input,.stMultiSelect div[data-baseweb="select"]{background:#FFFEFA!important;border-color:#D3DACE!important;border-radius:9px}
+    [data-testid="stDataFrame"],[data-testid="stTable"]{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#FFFEFA;box-shadow:var(--shadow)}
+    .stAlert{border-radius:11px}.footer{color:#78847A;font-size:.77rem;text-align:center;padding:2rem 0 .4rem;border-top:1px solid var(--line);margin-top:2.6rem}
+    .stPlotlyChart{animation:chartReveal .5s ease both}.stPlotlyChart>div{border-radius:13px}
+    [data-testid="stSidebar"] .stButton>button{min-height:45px;text-align:left;padding:.62rem .82rem;border-radius:10px;justify-content:flex-start;background:transparent;border-color:transparent;color:#D6DED4}
+    [data-testid="stSidebar"] .stButton>button:hover{background:#26382F;border-color:#3D5747;color:#fff;transform:translateX(2px)}
+    [data-testid="stSidebar"] .stButton>button[kind="primary"]{background:#315F4C!important;color:#fff!important;border-color:#527461!important;box-shadow:0 7px 18px rgba(0,0,0,.16)}
+    .stButton>button:focus-visible,input:focus-visible,textarea:focus-visible,[data-baseweb="select"]:focus-within{outline:3px solid rgba(49,95,76,.28)!important;outline-offset:2px}
+    [data-testid="stAppViewContainer"] .hero-copy{text-align:right}[data-testid="stAppViewContainer"] .metric-icon{float:left}
+    [data-testid="stAppViewContainer"] .brand{letter-spacing:0}[data-testid="stSidebar"] .stButton>button{text-align:right}
+    @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes chartReveal{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-    @media(max-width:700px){.hero{padding:1.8rem 1.35rem;border-radius:18px}.metric-value{font-size:1.55rem}.block-container{padding-left:1rem;padding-right:1rem}}
+    @media(max-width:900px){.hero-title{font-size:2.5rem}}
+    @media(max-width:700px){.hero-copy{padding:.6rem 0}.metric-value{font-size:1.55rem}.block-container{padding-left:1rem;padding-right:1rem}}
     </style>
     """,
     unsafe_allow_html=True,
@@ -465,14 +459,14 @@ def recommend_jobs(user, exp_years, top_n=5):
 CHART_LAYOUT = dict(
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(color="#53645a", family="DM Sans, Cairo, sans-serif"),
+    font=dict(color="#46534B", family="DM Sans, IBM Plex Sans Arabic, sans-serif"),
     margin=dict(l=12, r=12, t=18, b=12),
-    hoverlabel=dict(bgcolor="#1c4f3d", font_color="#ffffff"),
+    hoverlabel=dict(bgcolor="#17231F", font_color="#F7F5EC"),
 )
 
 def style_chart(fig, height=340):
     fig.update_layout(**CHART_LAYOUT, height=height)
-    fig.update_xaxes(showgrid=True, gridcolor="rgba(49,91,68,.12)", zeroline=False)
+    fig.update_xaxes(showgrid=True, gridcolor="rgba(36,76,61,.12)", zeroline=False)
     fig.update_yaxes(showgrid=False, zeroline=False)
     return fig
 
@@ -564,16 +558,66 @@ if is_ar:
 # Hero
 # ---------------------------------------------------------------------
 
-st.markdown(
-    f"""
-    <div class="hero">
-      <div class="hero-kicker">{tr("eyebrow")}</div>
-      <h1>{tr("hero_title")}<br><span>{tr("hero_accent")}</span></h1>
-      <p>{tr("hero_desc")}</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+hero_text, hero_scene = st.columns([1.08, 0.92], gap="large")
+with hero_text:
+    st.markdown(
+        f"""
+        <div class="hero-copy">
+          <div class="hero-kicker">{tr("eyebrow")}</div>
+          <h1 class="hero-title">{tr("hero_title")}<br><span>{tr("hero_accent")}</span></h1>
+          <p class="hero-desc">{tr("hero_desc")}</p>
+          <div class="hero-foot"><span class="hero-pulse"></span>{tr("not_live")}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+with hero_scene:
+    components.html(
+        """
+        <div id="jp-scene" style="width:100%;height:310px;position:relative;overflow:hidden;background:transparent">
+          <div id="jp-fallback" style="position:absolute;inset:0;display:grid;place-items:center">
+            <div style="width:190px;height:190px;border-radius:50%;border:1px solid rgba(210,230,110,.35);box-shadow:0 0 0 22px rgba(210,230,110,.035),0 0 0 50px rgba(210,230,110,.025)"></div>
+          </div>
+          <div style="position:absolute;left:5%;top:12%;padding:8px 11px;border:1px solid rgba(210,230,110,.25);border-radius:8px;background:rgba(23,35,31,.58);color:#E8EBDD;font:600 11px DM Sans,sans-serif;letter-spacing:.04em">SKILL SIGNALS</div>
+          <div style="position:absolute;right:4%;bottom:13%;padding:8px 11px;border:1px solid rgba(214,110,75,.35);border-radius:8px;background:rgba(23,35,31,.62);color:#F0C4B4;font:600 11px DM Sans,sans-serif;letter-spacing:.04em">CAREER PATHS</div>
+        </div>
+        <script type="module">
+        import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+        const root=document.getElementById('jp-scene'),fallback=document.getElementById('jp-fallback');
+        try{
+          const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,root.clientWidth/root.clientHeight,.1,100);
+          camera.position.set(0,0,6.5);
+          const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(root.clientWidth,root.clientHeight);
+          root.appendChild(renderer.domElement);renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+          const group=new THREE.Group();scene.add(group);
+          group.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.27,3),new THREE.MeshBasicMaterial({color:0x315F4C,wireframe:true,transparent:true,opacity:.38})));
+          const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(1.17,2),new THREE.MeshPhongMaterial({color:0x244C3D,emissive:0x17231F,shininess:75,transparent:true,opacity:.23}));
+          group.add(inner);
+          for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.57+i*.13,.006,8,160),new THREE.MeshBasicMaterial({color:0xD2E66E,transparent:true,opacity:.5}));ring.rotation.set(.55+i*.46,.3+i*.28,.2+i*.57);group.add(ring);}
+          const pos=[],count=72;
+          for(let i=0;i<count;i++){const y=1-(i/(count-1))*2,r=Math.sqrt(1-y*y),a=Math.PI*(3-Math.sqrt(5))*i;pos.push(Math.cos(a)*r*1.3,y*1.3,Math.sin(a)*r*1.3);}
+          const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+          group.add(new THREE.Points(ng,new THREE.PointsMaterial({color:0xD2E66E,size:.045,transparent:true,opacity:.92,sizeAttenuation:true})));
+          const lp=[];for(let i=0;i<count;i++)for(let j=i+1;j<count;j++){const dx=pos[i*3]-pos[j*3],dy=pos[i*3+1]-pos[j*3+1],dz=pos[i*3+2]-pos[j*3+2];if(dx*dx+dy*dy+dz*dz<.22)lp.push(...pos.slice(i*3,i*3+3),...pos.slice(j*3,j*3+3));}
+          const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+          group.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x799486,transparent:true,opacity:.24})));
+          scene.add(new THREE.AmbientLight(0xffffff,.8));const light=new THREE.PointLight(0xD2E66E,2.1,8);light.position.set(2,2,3);scene.add(light);
+          const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let px=0,py=0,visible=true,first=true;
+          root.addEventListener('pointermove',e=>{const r=root.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*.28;py=((e.clientY-r.top)/r.height-.5)*.2;},{passive:true});
+          new ResizeObserver(()=>{const w=root.clientWidth,h=root.clientHeight;if(w&&h){camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}}).observe(root);
+          new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;}).observe(root);
+          fallback.style.display='none';
+          function draw(){if(visible){if(!reduced){group.rotation.y+=.0025;group.rotation.x+=(py-group.rotation.x)*.02;group.rotation.z+=(px-group.rotation.z)*.02;inner.rotation.y-=.0012;}renderer.render(scene,camera);}if(!reduced)requestAnimationFrame(draw);}
+          draw();
+        }catch(e){fallback.style.display='grid';}
+        </script>
+        """,
+        height=320,
+        scrolling=False,
+    )
+
+
 
 # ---------------------------------------------------------------------
 # Overview
@@ -635,7 +679,7 @@ if st.session_state.page == "overview":
         st.markdown(f"**{tr('top_tools')}**")
         top_tools = tools_old.head(10).sort_values("share_old_%")
         fig = px.bar(top_tools, x="share_old_%", y="skill", orientation="h", color="share_old_%",
-                     color_continuous_scale=["#d9e7dc", "#176b52"], labels={"share_old_%": "%", "skill": ""})
+                     color_continuous_scale=["#E5EBD9", "#315F4C"], labels={"share_old_%": "%", "skill": ""})
         fig.update_layout(coloraxis_showscale=False)
         show_chart(style_chart(fig, 360), "overview_tools")
     with right:
@@ -643,7 +687,7 @@ if st.session_state.page == "overview":
         city_counts = jobs["city"].fillna("Unknown").value_counts().head(7).reset_index()
         city_counts.columns = ["city", "jobs"]
         fig = px.pie(city_counts, names="city", values="jobs", hole=.66,
-                     color_discrete_sequence=["#176b52", "#d8754d", "#d5a64a", "#4f8272", "#9baf9b", "#8c7660", "#78918a"])
+                     color_discrete_sequence=["#315F4C", "#D66E4B", "#C6AD62", "#799486", "#AAB7A4", "#A38B73", "#60776B"])
         fig.update_traces(textposition="outside", textinfo="percent+label")
         show_chart(style_chart(fig, 360), "overview_cities")
 
@@ -709,7 +753,7 @@ elif st.session_state.page == "market":
             top = counts[counts["kind"] == "tool"].nlargest(12, "jobs").sort_values("share_%")
             if len(top):
                 fig = px.bar(top, x="share_%", y="skill", orientation="h", color="share_%",
-                             color_continuous_scale=["#d9e7dc", "#176b52"], labels={"share_%": "%", "skill": ""})
+                             color_continuous_scale=["#E5EBD9", "#315F4C"], labels={"share_%": "%", "skill": ""})
                 fig.update_layout(coloraxis_showscale=False)
                 show_chart(style_chart(fig, max(300, 27 * len(top))), "market_tools")
         with right:
@@ -717,15 +761,15 @@ elif st.session_state.page == "market":
             top = counts[counts["kind"] == "concept"].nlargest(10, "jobs").sort_values("share_%")
             if len(top):
                 fig = px.bar(top, x="share_%", y="skill", orientation="h", color="share_%",
-                             color_continuous_scale=["#f2dfc9", "#d8754d"], labels={"share_%": "%", "skill": ""})
+                             color_continuous_scale=["#f2dfc9", "#D66E4B"], labels={"share_%": "%", "skill": ""})
                 fig.update_layout(coloraxis_showscale=False)
                 show_chart(style_chart(fig, max(300, 27 * len(top))), "market_general")
 
         st.markdown(f"**{tr('monthly')}**")
         monthly = selected.groupby("month").size().reset_index(name="ads")
         fig = px.area(monthly, x="month", y="ads", markers=True,
-                      color_discrete_sequence=["#176b52"], labels={"month": "", "ads": tr("jobs_label")})
-        fig.update_traces(line_width=3, fillcolor="rgba(23,107,82,.12)")
+                      color_discrete_sequence=["#315F4C"], labels={"month": "", "ads": tr("jobs_label")})
+        fig.update_traces(line_width=3, fillcolor="rgba(49,95,76,.13)")
         show_chart(style_chart(fig, 300), "market_monthly")
 
 # ---------------------------------------------------------------------
@@ -759,7 +803,7 @@ elif st.session_state.page == "trends":
             y="skill",
             orientation="h",
             color="direction",
-            color_discrete_map={tr("rising"): "#2d9471", tr("falling"): "#d8754d"},
+            color_discrete_map={tr("rising"): "#315F4C", tr("falling"): "#D66E4B"},
             labels={"trend_pp_2014_2016": tr("change"), "skill": "", "direction": ""},
         )
         show_chart(style_chart(fig, max(420, 27 * len(pick))), "skill_trends")
@@ -781,8 +825,8 @@ elif st.session_state.page == "trends":
                 x=[row["rank_old"], row["rank_recent"]],
                 y=[row["skill"], row["skill"]],
                 mode="lines+markers",
-                line=dict(color="#2d9471", width=3),
-                marker=dict(size=10, color=["#d5a64a", "#176b52"]),
+                line=dict(color="#315F4C", width=3),
+                marker=dict(size=10, color=["#C6AD62", "#315F4C"]),
                 showlegend=False,
                 hovertemplate=f"{row['skill']}<br>Rank: %{{x}}<extra></extra>",
             ))
@@ -838,7 +882,7 @@ elif st.session_state.page == "advisor":
                 number={"suffix": "%", "font": {"color": "#1b2924", "size": 38}},
                 gauge={
                     "axis": {"range": [0, 100], "tickcolor": "#68766e"},
-                    "bar": {"color": "#176b52"},
+                    "bar": {"color": "#315F4C"},
                     "bgcolor": "#fffefa",
                     "borderwidth": 1,
                     "bordercolor": "#dce2d9",
@@ -857,7 +901,7 @@ elif st.session_state.page == "advisor":
                 gap_plot = gap.sort_values("needed_in_%_of_jobs")
                 fig = px.bar(
                     gap_plot, x="needed_in_%_of_jobs", y="skill", orientation="h",
-                    color="needed_in_%_of_jobs", color_continuous_scale=["#f2dfc9", "#176b52"],
+                    color="needed_in_%_of_jobs", color_continuous_scale=["#f2dfc9", "#315F4C"],
                     labels={"needed_in_%_of_jobs": "%", "skill": ""},
                 )
                 fig.update_layout(coloraxis_showscale=False)
