@@ -1,5 +1,6 @@
 import html
 import math
+import random
 import os
 import re
 
@@ -920,7 +921,14 @@ if is_dark:
     .stTextInput input,.stTextArea textarea,div[data-baseweb="select"]>div{background:#211E2B!important;color:#F4F1FA!important;border-color:#494357!important}
     [data-testid="stSelectbox"] label,[data-testid="stMultiSelect"] label,[data-testid="stRadio"] label{color:#E8E3F0!important}
     .glass-card{background:#2C2840!important;border-color:#49405E!important;color:#EAE5F5!important}
-    .stButton>button{background:#292536!important;color:#F4F1FA!important;border-color:#494357!important}
+    .stButton>button{background:#292536!important;color:#FFFFFF!important;border-color:#625B72!important}
+    [data-testid="stAppViewContainer"] .stMarkdown,[data-testid="stAppViewContainer"] .stMarkdown p,[data-testid="stAppViewContainer"] .stMarkdown li,[data-testid="stAppViewContainer"] label,[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"],[data-testid="stAppViewContainer"] [data-testid="stMetricLabel"],[data-testid="stAppViewContainer"] [data-testid="stMetricValue"]{color:#F4F1FA!important}
+    [data-testid="stAppViewContainer"] small{color:#D2CCDF!important}
+    [data-testid="stAppViewContainer"] [data-testid="stTabs"] button,[data-testid="stAppViewContainer"] [data-testid="stExpander"] summary{color:#FFFFFF!important}
+    [data-testid="stAppViewContainer"] input,[data-testid="stAppViewContainer"] textarea,[data-testid="stAppViewContainer"] [data-baseweb="select"] *{color:#FFFFFF!important}
+    [data-testid="stAppViewContainer"] [data-testid="stMetric"]{background:#211E2B;border:1px solid #514A62;border-radius:14px;padding:12px}
+    [data-testid="stAppViewContainer"] [data-testid="stPlotlyChart"]{background:#211E2B!important;border:1px solid #514A62!important}
+    .jp-masthead .jp-overline{color:#B8C4FF!important}
     </style>
     """,unsafe_allow_html=True)
 else:
@@ -938,6 +946,68 @@ st.markdown(
     f'<div class="jp-masthead"><div><span class="jp-overline">JOBPULSE <i>/</i> {"ذكاء سوق العمل" if is_ar else "CAREER INTELLIGENCE"}</span><div style="font-size:1.05rem;font-weight:850;color:#292536;margin-top:5px">{"منصة جوب بالس لاستكشاف سوق الوظائف والمهارات" if is_ar else "A clearer view of jobs, skills and career paths"}</div></div><div class="jp-mast-meta"><span class="jp-data-dot"></span> {"بيانات تاريخية · مصر" if is_ar else "HISTORICAL DATA · EGYPT"}</div></div>',
     unsafe_allow_html=True,
 )
+
+
+# Career Buddy: 100 Arabic + 100 English encouragement messages.
+BUDDY_TOPICS = [
+    ("خطوتك الجاية","your next step"),("السيرة الذاتية","your CV"),
+    ("مشروع البورتفوليو","your portfolio project"),("تعلم مهارة جديدة","learning a new skill"),
+    ("التقديم على وظيفة","your next application"),("رحلة البحث عن شغل","your job search"),
+    ("تطوير نفسك","your growth"),("مقابلة العمل","your interview"),
+    ("إنجازك الصغير النهارده","today's small win"),("حلمك المهني","your career dream"),
+]
+BUDDY_TEMPLATES = [
+    ("مش لازم تنجز كل حاجة مرة واحدة؛ {ar} تستاهل خطوة صغيرة النهارده. 💪","You don't have to do it all at once; {en} deserves one small step today. 💪"),
+    ("التقدم مش سباق؛ ادّي {ar} وقتها وخدها واحدة واحدة. 🌱","Progress isn't a race; give {en} time and take it one step at a time. 🌱"),
+    ("عشر دقايق مع {ar} أحسن من انتظار اللحظة المثالية. ☀️","Ten minutes on {en} beats waiting for the perfect moment. ☀️"),
+    ("أنت بتتعلم وبتتحسن؛ {ar} محطة في الطريق مش حكم عليك. ✨","You're learning and improving; {en} is a stop along the way, not a verdict on you. ✨"),
+    ("خد نفس واشرب مية وارجع لـ{ar} بعقل أهدى. بطلك محتاج شحن! 🧃","Breathe, drink some water, and return to {en} with a calmer mind. Your hero needs a recharge! 🧃"),
+    ("لو النهارده مش أفضل يوم، عادي؛ {ar} مستنياك بكرة. 🌈","If today isn't your best day, that's okay; {en} will be waiting tomorrow. 🌈"),
+    ("احتفل بأي تقدم في {ar}، حتى لو محدش شافه غيرك. 🎉","Celebrate every bit of progress on {en}, even if nobody sees it but you. 🎉"),
+    ("مش مطلوب تبقى خبير من أول محاولة؛ جرّب واتعلم في {ar}. 🚀","You're not expected to be an expert on the first try; experiment and learn through {en}. 🚀"),
+    ("اقفل باب المقارنة وافتح باب الفضول؛ {ar} رحلتك أنت. 🧭","Close the comparison tab and open curiosity; {en} is your own journey. 🧭"),
+    ("يا بطل، خليك لطيف مع نفسك وخلي {ar} خطوة ممتعة مش عقوبة. 😄","Hey champ, be kind to yourself and make {en} enjoyable, not a punishment. 😄"),
+]
+BUDDY_MESSAGES = [(a.format(ar=ta),e.format(en=te)) for a,e in BUDDY_TEMPLATES for ta,te in BUDDY_TOPICS]
+if "buddy_message_index" not in st.session_state:
+    st.session_state.buddy_message_index = random.randrange(100)
+buddy_ar, buddy_en = BUDDY_MESSAGES[st.session_state.buddy_message_index]
+buddy_message = buddy_ar if is_ar else buddy_en
+buddy_bg = "#211E2B" if is_dark else "#FFFFFF"
+buddy_fg = "#FFFFFF" if is_dark else "#292536"
+buddy_muted = "#D8D2E2" if is_dark else "#777382"
+buddy_direction = "rtl" if is_ar else "ltr"
+buddy_align = "right" if is_ar else "left"
+buddy_title = "صاحبك في الرحلة" if is_ar else "YOUR CAREER BUDDY"
+buddy_subtitle = "تشجيع صغير.. ودفعة تكمل بيها" if is_ar else "A little encouragement for your next step"
+st.markdown("""
+<style>
+.buddy-card{display:flex;align-items:center;gap:20px;border:1px solid #514A62;border-radius:22px;padding:18px 22px;margin:15px 0;background:#211E2B;box-shadow:0 12px 30px #09071133;animation:buddyIn .5s ease both}
+.buddy-character{position:relative;flex:0 0 112px;height:128px;animation:buddyFloat 3s ease-in-out infinite}
+.buddy-aura{position:absolute;inset:7px 0 0;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,#8798FF55,transparent 70%)}
+.buddy-antenna{position:absolute;left:53px;top:8px;width:4px;height:23px;background:#8798FF;border-radius:5px}.buddy-antenna:after{content:"";position:absolute;top:-6px;left:-4px;width:12px;height:12px;background:#EF796A;border-radius:50%}
+.buddy-head{position:absolute;left:13px;top:27px;width:86px;height:67px;border:3px solid #7185F0;border-radius:25px;background:linear-gradient(145deg,#FFF,#C9D4FF);box-shadow:0 8px 18px #526CE044}
+.buddy-eye{position:absolute;top:23px;width:9px;height:12px;border-radius:50%;background:#292337;animation:buddyBlink 4s infinite}.buddy-eye.one{left:22px}.buddy-eye.two{right:22px}
+.buddy-mouth{position:absolute;left:33px;top:43px;width:18px;height:9px;border-bottom:3px solid #526CE0;border-radius:50%}
+.buddy-cheek{position:absolute;top:41px;width:12px;height:6px;border-radius:50%;background:#EF9B91}.buddy-cheek.one{left:8px}.buddy-cheek.two{right:8px}
+.buddy-body{position:absolute;left:28px;top:98px;width:59px;height:29px;border-radius:14px;background:linear-gradient(120deg,#526CE0,#8878D8);color:white;text-align:center;font-weight:900;padding-top:4px}
+.buddy-arm{position:absolute;top:104px;width:20px;height:8px;border-radius:8px;background:#AEBBFF}.buddy-arm.one{left:9px;transform:rotate(30deg)}.buddy-arm.two{right:4px;transform:rotate(-30deg);animation:buddyWave 1.6s infinite}
+.buddy-copy{flex:1;min-width:0}.buddy-kicker{font-size:10px;letter-spacing:1.6px;font-weight:900;color:#AEBBFF;margin-bottom:5px}.buddy-heading{font-size:18px;font-weight:900;margin-bottom:4px}.buddy-subtitle{font-size:12px;opacity:.8;margin-bottom:12px}.buddy-speech{font-size:14px;line-height:1.85;font-weight:650;background:#7185F022;border:1px solid #7185F055;border-radius:14px;padding:12px 15px}
+@keyframes buddyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes buddyWave{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(-58deg)}}@keyframes buddyBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}@keyframes buddyIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){.buddy-card{gap:9px;padding:13px}.buddy-character{transform:scale(.82);transform-origin:center;width:91px;flex-basis:91px;margin:0 -8px}.buddy-heading{font-size:15px}.buddy-speech{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.buddy-character,.buddy-arm.two,.buddy-eye,.buddy-card{animation:none!important}}
+</style>
+""",unsafe_allow_html=True)
+robot = '<div class="buddy-character"><div class="buddy-aura"></div><div class="buddy-antenna"></div><div class="buddy-head"><i class="buddy-eye one"></i><i class="buddy-eye two"></i><i class="buddy-cheek one"></i><i class="buddy-cheek two"></i><i class="buddy-mouth"></i></div><div class="buddy-body">J ✦</div><i class="buddy-arm one"></i><i class="buddy-arm two"></i></div>'
+buddy_html = f'<div class="buddy-card" style="direction:{buddy_direction};color:{buddy_fg};background:{buddy_bg};text-align:{buddy_align}">{robot}<div class="buddy-copy"><div class="buddy-kicker">{buddy_title} · 200 MESSAGES</div><div class="buddy-heading">{buddy_subtitle}</div><div class="buddy-speech">{safe_html(buddy_message)}</div></div></div>'
+st.markdown(buddy_html,unsafe_allow_html=True)
+bcol, ncol = st.columns([1,4])
+with bcol:
+    if st.button("رسالة تانية ✨" if is_ar else "Another boost ✨",key="buddy_next"):
+        st.session_state.buddy_message_index = (st.session_state.buddy_message_index + 1) % 100
+        st.rerun()
+with ncol:
+    st.caption("رسائل تشجيعية خفيفة، مش بديل عن الدعم المتخصص." if is_ar else "Light-hearted encouragement, not a substitute for professional support.")
 
 # AI-style market brief: deterministic insights derived from the historical skill trend table.
 rising = trend_map.dropna().sort_values(ascending=False)
