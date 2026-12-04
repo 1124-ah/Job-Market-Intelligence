@@ -285,21 +285,9 @@ st.markdown(
     </style>
     """,
     unsafe_allow_html=True,
-)import html
-import math
-import os
-import re
-
-import numpy as np
-import pandas as pd
-import plotly.express as px
-import plotly.graph_objects as go
-import streamlit as st
-import streamlit.components.v1 as components
-
+) 
 # ---------------------------------------------------------------------
-# Egypt Digital Jobs Intelligence — redesigned Streamlit application
-# Keeps the original data files and recommendation logic.
+# Theme and layout styles
 # ---------------------------------------------------------------------
 
 st.set_page_config(
