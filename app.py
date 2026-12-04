@@ -681,6 +681,16 @@ components.html(
     scrolling=False,
 )
 
+action_left, action_right, action_space = st.columns([1.05, 1.05, 3.2])
+with action_left:
+    if st.button(tr("explore"), key="hero_go_market", use_container_width=True, type="primary"):
+        st.session_state.page = "market"
+        st.rerun()
+with action_right:
+    if st.button(tr("advisor"), key="hero_go_advisor", use_container_width=True):
+        st.session_state.page = "advisor"
+        st.rerun()
+
 # ---------------------------------------------------------------------
 # Overview
 # ---------------------------------------------------------------------
