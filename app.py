@@ -577,14 +577,14 @@ if is_ar:
 # ---------------------------------------------------------------------
 
 components.html(
-    f"""
+    """
     <div id="jp-hero" style="position:relative;isolation:isolate;overflow:hidden;height:360px;border-radius:26px;background:radial-gradient(ellipse at 76% 48%,rgba(54,182,163,.19),transparent 33%),radial-gradient(ellipse at 12% 110%,rgba(229,142,128,.16),transparent 35%),linear-gradient(120deg,#101C2A 0%,#192E40 58%,#1D3B4A 100%);font-family:'DM Sans','IBM Plex Sans Arabic',sans-serif;color:#F7FAF8">
       <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)"></div>
-      <div style="position:absolute;z-index:2;left:5.5%;top:50%;transform:translateY(-50%);width:48%;max-width:590px;text-align:{'right' if is_ar else 'left'};direction:{'rtl' if is_ar else 'ltr'}">
-        <div style="display:inline-flex;align-items:center;gap:9px;color:#A9E4D6;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:19px"><span style="width:22px;height:2px;background:#36B6A3;display:inline-block"></span>{safe_html(tr("eyebrow"))}</div>
-        <div style="font-size:clamp(31px,4vw,53px);line-height:1.06;font-weight:800;letter-spacing:-2.8px;color:#F7FAF8">{safe_html(tr("hero_title"))}<br><span style="background:linear-gradient(95deg,#A9E4D6,#67CCBA 58%,#F2B66D);-webkit-background-clip:text;background-clip:text;color:transparent">{safe_html(tr("hero_accent"))}</span></div>
-        <div style="margin-top:18px;max-width:500px;color:#B9C8CD;font-size:14px;line-height:1.9">{safe_html(tr("hero_desc"))}</div>
-        <div style="display:flex;align-items:center;gap:9px;margin-top:24px;color:#9EB1B9;font-size:11px;font-weight:600"><span style="width:7px;height:7px;border-radius:50%;background:#65D6C1;box-shadow:0 0 0 5px rgba(101,214,193,.12)"></span>{safe_html(tr("not_live"))}</div>
+      <div style="position:absolute;z-index:2;left:5.5%;top:50%;transform:translateY(-50%);width:48%;max-width:590px;text-align:__HERO_ALIGN__;direction:__HERO_DIR__">
+        <div style="display:inline-flex;align-items:center;gap:9px;color:#A9E4D6;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:19px"><span style="width:22px;height:2px;background:#36B6A3;display:inline-block"></span>__HERO_EYEBROW__</div>
+        <div style="font-size:clamp(31px,4vw,53px);line-height:1.06;font-weight:800;letter-spacing:-2.8px;color:#F7FAF8">__HERO_TITLE__<br><span style="background:linear-gradient(95deg,#A9E4D6,#67CCBA 58%,#F2B66D);-webkit-background-clip:text;background-clip:text;color:transparent">__HERO_ACCENT__</span></div>
+        <div style="margin-top:18px;max-width:500px;color:#B9C8CD;font-size:14px;line-height:1.9">__HERO_DESC__</div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:24px;color:#9EB1B9;font-size:11px;font-weight:600"><span style="width:7px;height:7px;border-radius:50%;background:#65D6C1;box-shadow:0 0 0 5px rgba(101,214,193,.12)"></span>__HERO_NOTE__</div>
       </div>
       <div id="jp-visual" style="position:absolute;right:0;top:0;width:53%;height:100%;overflow:hidden"></div>
       <div style="position:absolute;right:5%;top:13%;z-index:3;padding:8px 11px;border:1px solid rgba(169,228,214,.2);border-radius:9px;background:rgba(255,255,255,.055);backdrop-filter:blur(10px);color:#C5E8DF;font-size:9px;letter-spacing:1.4px;font-weight:800">SKILL INTELLIGENCE</div>
@@ -661,6 +661,13 @@ components.html(
     """,
     height=380,
     scrolling=False,
+.replace("__HERO_ALIGN__", "right" if is_ar else "left")
+    .replace("__HERO_DIR__", "rtl" if is_ar else "ltr")
+    .replace("__HERO_EYEBROW__", safe_html(tr("eyebrow")))
+    .replace("__HERO_TITLE__", safe_html(tr("hero_title")))
+    .replace("__HERO_ACCENT__", safe_html(tr("hero_accent")))
+    .replace("__HERO_DESC__", safe_html(tr("hero_desc")))
+    .replace("__HERO_NOTE__", safe_html(tr("not_live")))
 )
 
 # ---------------------------------------------------------------------
