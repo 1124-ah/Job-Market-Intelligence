@@ -1499,6 +1499,7 @@ elif st.session_state.page == "advisor":
 elif st.session_state.page == 'tutor':
     section_heading('AI Career Tutor' if not is_ar else 'المستشار التعليمي الذكي', 'Explore any skill. Understand it. Build your next project.' if not is_ar else 'اكتشف أي مهارة وافهمها وابدأ مشروعك القادم', 'A standalone learning companion, independent from job-market dataset metrics.' if not is_ar else 'رفيق تعليمي مستقل عن مؤشرات بيانات سوق العمل.')
     st.markdown('## ' + ('استكشف مكتبة المهارات' if is_ar else 'Explore the skills library'))
+    st.caption("اختار مهارة من أي مجال، والمستشار هيشرحها لك بشكل مستقل عن بيانات سوق العمل." if is_ar else "Choose a skill from any field. The tutor explains it independently of the job-market dataset.")
     # Broad, searchable skills library across major technology and business domains.
     # Dataset skills remain distinct: external catalog skills are not presented as measured market demand.
     GLOBAL_SKILL_CATALOG = [
@@ -1519,8 +1520,7 @@ elif st.session_state.page == 'tutor':
         "Blockchain","Solidity","Smart Contracts","Web3","Unity","Unreal Engine","3D Modeling","Blender","Game Development"
     ]
     # Normalize accidental whitespace in catalog entries and combine with project vocabulary.
-    GLOBAL_SKILL_CATALOG = sorted(set(x.strip() for x in GLOBAL_SKILL_CATALOG if x.strip()) | set(all_skills), key=str.casefold)
-    gap_skills = gap["skill"].tolist() if len(gap) else []
+    GLOBAL_SKILL_CATALOG = sorted(set(x.strip() for x in GLOBAL_SKILL_CATALOG if x.strip()), key=str.casefold)
     advisor_search = st.text_input(
         "ابحث عن أي مهارة في المجال" if is_ar else "Search the skills library",
         placeholder="مثال: Python, Cloud, UX, Cybersecurity..." if is_ar else "e.g. Python, Cloud, UX, Cybersecurity...",
