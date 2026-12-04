@@ -658,16 +658,15 @@ components.html(
       root.innerHTML='<div style="position:absolute;inset:12%;border:1px solid rgba(169,228,214,.2);border-radius:50%;box-shadow:0 0 0 24px rgba(169,228,214,.035),0 0 0 60px rgba(169,228,214,.025)"></div>';
     }
     </script>
-    """,
-    height=380,
-    scrolling=False,
-.replace("__HERO_ALIGN__", "right" if is_ar else "left")
+    """.replace("__HERO_ALIGN__", "right" if is_ar else "left")
     .replace("__HERO_DIR__", "rtl" if is_ar else "ltr")
     .replace("__HERO_EYEBROW__", safe_html(tr("eyebrow")))
     .replace("__HERO_TITLE__", safe_html(tr("hero_title")))
     .replace("__HERO_ACCENT__", safe_html(tr("hero_accent")))
     .replace("__HERO_DESC__", safe_html(tr("hero_desc")))
-    .replace("__HERO_NOTE__", safe_html(tr("not_live")))
+    .replace("__HERO_NOTE__", safe_html(tr("not_live"))),
+    height=380,
+    scrolling=False,
 )
 
 # ---------------------------------------------------------------------
