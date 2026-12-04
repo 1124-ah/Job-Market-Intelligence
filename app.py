@@ -1,3 +1,4 @@
+import html
 import math
 import os
 import re
@@ -241,6 +242,10 @@ TEXT = {
 def tr(key):
     return TEXT[st.session_state.get("language", "en")].get(key, key)
 
+def safe_html(value):
+    """Escape dynamic text before embedding it in custom HTML."""
+    return html.escape(str(value), quote=True)
+
 if "language" not in st.session_state:
     st.session_state.language = "en"
 if "page" not in st.session_state:
@@ -425,7 +430,8 @@ def learning_path(skills):
 
 def recommend_jobs(user, exp_years, top_n=5):
     idf = ENGINE["idf"]
-    user_norm_sq = sum(idf[skill] ** 2 for skill in user)
+    user_weights = {skill: idf.get(skill, 0.0) for skill in user}
+    user_norm_sq = sum(weight ** 2 for weight in user_weights.values())
     rows = []
     for _, row in ENGINE["pool"].iterrows():
         skill_set = set(row["skill_list"])
@@ -434,10 +440,13 @@ def recommend_jobs(user, exp_years, top_n=5):
             continue
         if pd.notna(row["exp_min"]) and row["exp_min"] > exp_years + 1:
             continue
-        total = sum(idf[skill] for skill in skill_set)
-        coverage = sum(idf[skill] for skill in matched) / total
-        cosine = sum(idf[skill] ** 2 for skill in matched) / (
-            math.sqrt(sum(idf[skill] ** 2 for skill in skill_set)) * math.sqrt(user_norm_sq) + 1e-9
+        weights = {skill: idf.get(skill, 0.0) for skill in skill_set}
+        total = sum(weights.values())
+        if total <= 0 or user_norm_sq <= 0:
+            continue
+        coverage = sum(weights[skill] for skill in matched) / total
+        cosine = sum(weights[skill] ** 2 for skill in matched) / (
+            math.sqrt(sum(weight ** 2 for weight in weights.values())) * math.sqrt(user_norm_sq) + 1e-9
         )
         rows.append({
             "job_title": row["job_title"],
@@ -777,8 +786,8 @@ elif st.session_state.page == "trends":
                 x=[row["rank_old"], row["rank_recent"]],
                 y=[row["skill"], row["skill"]],
                 mode="lines+markers",
-                line=dict(color="#59d5e8", width=3),
-                marker=dict(size=10, color=["#9b8cff", "#59d5e8"]),
+                line=dict(color="#2d9471", width=3),
+                marker=dict(size=10, color=["#d5a64a", "#176b52"]),
                 showlegend=False,
                 hovertemplate=f"{row['skill']}<br>Rank: %{{x}}<extra></extra>",
             ))
@@ -831,16 +840,17 @@ elif st.session_state.page == "advisor":
             fig = go.Figure(go.Indicator(
                 mode="gauge+number",
                 value=coverage,
-                number={"suffix": "%", "font": {"color": "#f4f7ff", "size": 38}},
+                number={"suffix": "%", "font": {"color": "#1b2924", "size": 38}},
                 gauge={
-                    "axis": {"range": [0, 100], "tickcolor": "#91a0b8"},
-                    "bar": {"color": "#59d5e8"},
-                    "bgcolor": "#17243a",
-                    "borderwidth": 0,
+                    "axis": {"range": [0, 100], "tickcolor": "#68766e"},
+                    "bar": {"color": "#176b52"},
+                    "bgcolor": "#fffefa",
+                    "borderwidth": 1,
+                    "bordercolor": "#dce2d9",
                     "steps": [
-                        {"range": [0, 50], "color": "#26324a"},
-                        {"range": [50, 80], "color": "#263e52"},
-                        {"range": [80, 100], "color": "#28515c"},
+                        {"range": [0, 50], "color": "#e9ede5"},
+                        {"range": [50, 80], "color": "#dce9df"},
+                        {"range": [80, 100], "color": "#c5dfce"},
                     ],
                 },
             ))
@@ -852,7 +862,7 @@ elif st.session_state.page == "advisor":
                 gap_plot = gap.sort_values("needed_in_%_of_jobs")
                 fig = px.bar(
                     gap_plot, x="needed_in_%_of_jobs", y="skill", orientation="h",
-                    color="needed_in_%_of_jobs", color_continuous_scale=["#4c568f", "#59d5e8"],
+                    color="needed_in_%_of_jobs", color_continuous_scale=["#f2dfc9", "#176b52"],
                     labels={"needed_in_%_of_jobs": "%", "skill": ""},
                 )
                 fig.update_layout(coloraxis_showscale=False)
