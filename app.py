@@ -580,7 +580,8 @@ if st.session_state.page == "overview":
 
     tools_old = stats[stats["kind"] == "tool"].sort_values("jobs_old", ascending=False)
     tracked = stats[(stats["kind"] == "tool") & stats["trend_pp_2014_2016"].notna()]
-    rising = tracked.sort_values("trend_pp_2014_2016", ascending=False).iloc[0]
+    rising = tracked.sort_values("trend_pp_2014_2016", ascending=False).iloc[0] if not tracked.empty else None
+    top_tool = tools_old.iloc[0] if not tools_old.empty else None
     greater_cairo = jobs["city"].isin(["Cairo", "Giza"]).mean() * 100
     salary_values = jobs.loc[jobs["salary_valid"], "salary_mid"]
     median_salary = salary_values.median() if len(salary_values) else np.nan
@@ -602,15 +603,17 @@ if st.session_state.page == "overview":
     with insight_cols[0]:
         st.markdown(
             f'<div class="insight-card"><div class="insight-label">{tr("top_tools")}</div>'
-            f'<div class="insight-value">{tools_old.iloc[0]["skill"]}</div>'
-            f'<div class="insight-label">{tools_old.iloc[0]["share_old_%"]:.0f}% · historical job ads</div></div>',
+            f'<div class="insight-value">{safe_html(top_tool["skill"] if top_tool is not None else "N/A")}</div>'
+            f'<div class="insight-label">{top_tool["share_old_%"]:.0f}% · historical job ads</div></div>' if top_tool is not None else
+            f'<div class="insight-card"><div class="insight-label">{tr("top_tools")}</div><div class="insight-value">N/A</div></div>',
             unsafe_allow_html=True,
         )
     with insight_cols[1]:
         st.markdown(
             f'<div class="insight-card"><div class="insight-label">{tr("trends_title")}</div>'
-            f'<div class="insight-value">{rising["skill"]}</div>'
-            f'<div class="insight-label">{rising["trend_pp_2014_2016"]:+.1f} percentage points</div></div>',
+            f'<div class="insight-value">{safe_html(rising["skill"])}</div>'
+            f'<div class="insight-label">{rising["trend_pp_2014_2016"]:+.1f} percentage points</div></div>' if rising is not None else
+            f'<div class="insight-card"><div class="insight-label">{tr("trends_title")}</div><div class="insight-value">N/A</div></div>',
             unsafe_allow_html=True,
         )
     with insight_cols[2]:
@@ -652,6 +655,11 @@ if st.session_state.page == "overview":
 
 elif st.session_state.page == "market":
     section_heading(tr("market"), tr("explore"), tr("explore_desc"))
+
+    if st.button(tr("clear"), key="reset_market_filters"):
+        st.session_state["m_cats"] = CATEGORIES[:4]
+        st.session_state["m_city"] = "All"
+        st.session_state["m_levels"] = []
 
     f1, f2, f3 = st.columns(3)
     categories = f1.multiselect(tr("category"), CATEGORIES, default=CATEGORIES[:4], key="m_cats")
