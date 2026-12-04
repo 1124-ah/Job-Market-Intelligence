@@ -1426,6 +1426,97 @@ elif st.session_state.page == "advisor":
         )
         gap, coverage = skill_gap(user, role)
 
+        # Interactive Career Advisor: explain a selected skill using project data.
+        advisor_options = gap["skill"].tolist() if len(gap) else all_skills
+        advisor_default = advisor_options[0] if advisor_options else all_skills[0]
+        selected_skill = st.selectbox(
+            "اسألني عن مهارة" if is_ar else "Ask me about a skill",
+            advisor_options,
+            index=0,
+            key="career_advisor_skill",
+            help="اختار مهارة من الفجوات المقترحة عشان أشرح أهميتها." if is_ar else "Choose a suggested skill to see why it matters.",
+        ) if advisor_options else None
+
+        if selected_skill:
+            skill_frequency = sum(
+                1 for profile in ENGINE["profiles"].values()
+                if selected_skill in profile.index and float(profile.get(selected_skill, 0)) > 0
+            )
+            skill_coverage = max(
+                [float(profile.get(selected_skill, 0)) for profile in ENGINE["profiles"].values()
+                 if selected_skill in profile.index] or [0]
+            )
+            skill_trend = trend_map.get(selected_skill, float("nan"))
+            if pd.isna(skill_trend):
+                trend_label = "غير متاح في بيانات الاتجاه" if is_ar else "Trend data unavailable"
+                trend_color = "#9CA3AF"
+            elif skill_trend >= 0.5:
+                trend_label = "مهارة صاعدة في العينة" if is_ar else "Rising in this sample"
+                trend_color = "#32B58A"
+            elif skill_trend <= -0.5:
+                trend_label = "اتجاهها متراجع في العينة" if is_ar else "Declining in this sample"
+                trend_color = "#EF796A"
+            else:
+                trend_label = "اتجاه مستقر نسبيًا" if is_ar else "Relatively stable"
+                trend_color = "#D6A84F"
+
+            related_courses = courses_for(selected_skill, 2)
+            role_share = round(skill_coverage, 1)
+            question_line = (
+                f"بتسأل عن {safe_html(selected_skill)} ليه بقى؟ 😄"
+                if is_ar else f"Curious about {safe_html(selected_skill)}? Here's why it matters! 😄"
+            )
+            answer_line = (
+                f"المهارة دي ظاهرة ضمن متطلبات {skill_frequency} من {len(ENGINE['profiles'])} مسارات وظيفية في بيانات المشروع. "
+                f"أعلى نسبة احتياج مرصودة ليها داخل مسار واحد حوالي {role_share:.1f}%. "
+                f"واتجاهها: {trend_label}."
+                if is_ar else
+                f"This skill appears in the profiles of {skill_frequency} out of {len(ENGINE['profiles'])} career paths in the project data. "
+                f"Its highest observed share in a single role profile is about {role_share:.1f}%. "
+                f"Trend: {trend_label}."
+            )
+            course_line = (
+                "ابدأ بكورس مناسب من الترشيحات دي: " if is_ar else "A suggested place to start: "
+            )
+            if len(related_courses):
+                course_names = "، ".join(safe_html(x) for x in related_courses["title"].head(2).tolist())
+                course_line += course_names
+            else:
+                course_line = "ملقتش كورس مطابق للمهارة دي في بيانات الكورسات المتاحة." if is_ar else "No matching course was found in the available course data."
+            advisor_direction = "rtl" if is_ar else "ltr"
+            advisor_align = "right" if is_ar else "left"
+            advisor_card = (
+                f'<div class="career-advisor-card" style="direction:{advisor_direction};text-align:{advisor_align}">'
+                f'<div class="advisor-mascot-wrap"><div class="advisor-spark s1">✦</div><div class="advisor-spark s2">✧</div>'
+                f'<div class="advisor-mascot"><div class="advisor-hat"></div><div class="advisor-face"><i class="advisor-eye e1"></i><i class="advisor-eye e2"></i><i class="advisor-blush b1"></i><i class="advisor-blush b2"></i><i class="advisor-mouth"></i></div>'
+                f'<div class="advisor-tie"></div><div class="advisor-hand"></div></div></div>'
+                f'<div class="advisor-dialogue"><div class="advisor-kicker">{"مستشارك المهني" if is_ar else "CAREER ADVISOR"} · ✨</div>'
+                f'<div class="advisor-question">{question_line}</div>'
+                f'<div class="advisor-answer">{answer_line}</div>'
+                f'<div class="advisor-course">{course_line}</div>'
+                f'<div class="advisor-trend" style="color:{trend_color}">● {safe_html(trend_label)}</div></div></div>'
+            )
+            st.markdown("""
+            <style>
+            .career-advisor-card{display:flex;align-items:center;gap:18px;padding:20px 22px;margin:12px 0 22px;border:1px solid #65577A;border-radius:22px;background:linear-gradient(115deg,#29233C,#3C3150 65%,#51405A);color:#FFF8F0;box-shadow:0 16px 38px #17102435;animation:advisorEnter .55s ease both;overflow:hidden}
+            .advisor-mascot-wrap{position:relative;flex:0 0 116px;height:130px}
+            .advisor-mascot{position:absolute;left:12px;top:23px;width:90px;height:98px;animation:advisorBob 2.7s ease-in-out infinite}
+            .advisor-face{position:absolute;left:4px;top:5px;width:82px;height:69px;border:3px solid #DDA77F;border-radius:29px 29px 24px 24px;background:linear-gradient(145deg,#FFF7E8,#F4CDAF);box-shadow:0 8px 18px #110A1F55}
+            .advisor-hat{position:absolute;z-index:2;left:25px;top:-1px;width:43px;height:18px;border-radius:9px 9px 3px 3px;background:#8877D6;transform:rotate(-7deg);border-bottom:4px solid #BBAAF4}
+            .advisor-eye{position:absolute;top:27px;width:8px;height:11px;border-radius:50%;background:#453047;animation:advisorBlink 4.2s infinite}.advisor-eye.e1{left:21px}.advisor-eye.e2{right:21px}
+            .advisor-blush{position:absolute;top:42px;width:12px;height:7px;border-radius:50%;background:#E98E86}.advisor-blush.b1{left:7px}.advisor-blush.b2{right:7px}
+            .advisor-mouth{position:absolute;left:33px;top:44px;width:15px;height:8px;border-bottom:3px solid #B76B68;border-radius:50%}
+            .advisor-tie{position:absolute;left:39px;top:75px;width:18px;height:23px;background:#7E70CF;clip-path:polygon(50% 0,100% 25%,65% 100%,35% 100%,0 25%)}
+            .advisor-hand{position:absolute;right:-3px;top:58px;width:23px;height:10px;border-radius:10px;background:#F4CDAF;transform:rotate(-38deg);transform-origin:left;animation:advisorWave 1.5s ease-in-out infinite}
+            .advisor-spark{position:absolute;color:#FFD58B;font-size:21px;animation:advisorTwinkle 1.8s ease-in-out infinite}.advisor-spark.s1{left:0;top:13px}.advisor-spark.s2{right:0;top:57px;animation-delay:.7s}
+            .advisor-dialogue{flex:1;min-width:0}.advisor-kicker{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#FFD58B;margin-bottom:5px}.advisor-question{font-size:19px;font-weight:900;color:#FFF9F1;margin-bottom:8px}.advisor-answer{font-size:13px;line-height:1.8;color:#F0EAF5;margin-bottom:8px}.advisor-course{font-size:12px;line-height:1.7;color:#FFE2B7;background:#FFFFFF12;border:1px solid #FFFFFF22;border-radius:12px;padding:9px 12px}.advisor-trend{font-size:11px;font-weight:800;margin-top:9px}
+            @keyframes advisorBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}@keyframes advisorWave{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(-68deg)}}@keyframes advisorBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}@keyframes advisorTwinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}@keyframes advisorEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+            @media(max-width:620px){.career-advisor-card{gap:8px;padding:13px}.advisor-mascot-wrap{flex-basis:91px;transform:scale(.85);transform-origin:center;margin:0 -8px}.advisor-question{font-size:15px}.advisor-answer{font-size:12px}}
+            @media(prefers-reduced-motion:reduce){.advisor-mascot,.advisor-hand,.advisor-eye,.advisor-spark,.career-advisor-card{animation:none!important}}
+            </style>
+            """,unsafe_allow_html=True)
+            st.markdown(advisor_card,unsafe_allow_html=True)
+
         coverage_col, gap_col = st.columns([1, 2])
         with coverage_col:
             st.markdown(f"**{tr('coverage')}**")
