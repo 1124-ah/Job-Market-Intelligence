@@ -331,14 +331,14 @@ st.markdown(
     @keyframes cardIn { from {opacity:0; transform:translateY(16px)} to {opacity:1; transform:translateY(0)} }
     @keyframes chartIn { from {opacity:.25; transform:translateY(10px)} to {opacity:1; transform:translateY(0)} }
     @keyframes orbit { to {transform:rotate(360deg)} }
-    [dir="rtl"] .hero, [dir="rtl"] .metric-card, [dir="rtl"] .glass-card, [dir="rtl"] .insight-card { text-align:right; }
-    [dir="rtl"] .hero:before { right:auto; left:-95px; }
-    [dir="rtl"] .metric-icon { float:left; }
-    [dir="rtl"] .brand { letter-spacing:0; }
-    [dir="rtl"] html, [dir="rtl"] body, [dir="rtl"] [class*="css"] { font-family:'Cairo','DM Sans',sans-serif; }
-    [dir="rtl"] [data-testid="stSidebar"] { border-right:0; border-left:1px solid #d5ddd3; }
-    [dir="rtl"] [data-testid="stSidebar"] .stButton > button { text-align:right; justify-content:flex-start; }
-    [dir="rtl"] .stButton > button:hover { transform:translateX(-3px); }
+    [data-testid="stAppViewContainer"] .hero, [data-testid="stAppViewContainer"] .metric-card, [data-testid="stAppViewContainer"] .glass-card, [data-testid="stAppViewContainer"] .insight-card { text-align:right; }
+    [data-testid="stAppViewContainer"] .hero:before { right:auto; left:-95px; }
+    [data-testid="stAppViewContainer"] .metric-icon { float:left; }
+    [data-testid="stAppViewContainer"] .brand { letter-spacing:0; }
+    [data-testid="stAppViewContainer"] [class*="css"] { font-family:'Cairo','DM Sans',sans-serif; }
+    [data-testid="stSidebar"] { border-right:0; border-left:1px solid #d5ddd3; }
+    [data-testid="stSidebar"] .stButton > button { text-align:right; justify-content:flex-start; }
+    [data-testid="stAppViewContainer"] .stButton > button:hover { transform:translateX(-3px); }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
     @media (max-width:700px) { .hero {padding:1.7rem 1.35rem;} .metric-value {font-size:1.45rem;} }
     </style>
