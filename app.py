@@ -337,6 +337,35 @@ st.markdown(
     .stButton>button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(22,140,130,.1)}
     [data-testid="stSidebar"] .stButton>button{border-radius:13px;min-height:48px}
     @media(prefers-reduced-motion:reduce){.metric-card,.insight-card,.stPlotlyChart{animation:none!important;transition:none!important}}
+
+    /* JobPulse structural redesign */
+    .jp-masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:12px 3px 20px;margin-bottom:3px}
+    .jp-overline{font-size:10px;font-weight:850;letter-spacing:2.2px;color:#168C82}
+    .jp-overline i{font-style:normal;color:#D9A45B;padding:0 5px}
+    .jp-mast-title{font-size:clamp(22px,2.5vw,34px);font-weight:800;letter-spacing:-1.35px;line-height:1.18;color:#142B3B;margin-top:8px}
+    .jp-mast-title em{font-style:normal;color:#168C82}
+    .jp-mast-meta{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #DDE7E8;background:#fff;border-radius:999px;padding:9px 13px;color:#6C7D86;font-size:9px;font-weight:800;letter-spacing:1px;box-shadow:0 5px 16px rgba(16,37,54,.035)}
+    .jp-mast-meta b{color:#142B3B;border-left:1px solid #E2E9EB;padding-left:9px}
+    .jp-data-dot,.jp-live-dot{width:7px;height:7px;border-radius:50%;background:#168C82;display:inline-block;box-shadow:0 0 0 4px rgba(22,140,130,.12)}
+    .jp-side-intro{margin:14px 2px 25px;padding:14px 13px;border:1px solid rgba(188,233,221,.17);border-radius:13px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));color:#DDF3EC;font-size:9px;font-weight:850;letter-spacing:1.25px;line-height:2}
+    .jp-side-intro small{font-size:11px;letter-spacing:0;color:#9FB8BE;font-weight:500}
+    .jp-side-intro .jp-live-dot{margin-right:8px;background:#71D3B7}
+    [data-testid="stSidebar"] .stButton>button{border:1px solid transparent!important;background:rgba(255,255,255,.035)!important;color:#D6E2E4!important;text-align:left!important;transition:all .22s ease!important}
+    [data-testid="stSidebar"] .stButton>button:hover{background:rgba(255,255,255,.10)!important;border-color:rgba(188,233,221,.2)!important;transform:translateX(3px)}
+    [data-testid="stSidebar"] .stButton>button[kind="primary"]{background:linear-gradient(100deg,#168C82,#226D70)!important;color:white!important;border-color:rgba(188,233,221,.2)!important}
+    .metric-card{position:relative;overflow:hidden;min-height:142px;padding:20px 21px!important;border:1px solid #E2E9EB!important;border-radius:17px!important;background:linear-gradient(145deg,#fff 0%,#F9FCFB 100%)!important;box-shadow:0 8px 25px rgba(16,37,54,.045)!important;transition:transform .22s ease,box-shadow .22s ease!important}
+    .metric-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,37,54,.10)!important}
+    .metric-card:before{content:"";position:absolute;right:-22px;top:-28px;width:92px;height:92px;border-radius:50%;background:rgba(22,140,130,.055)}
+    .metric-card:after{height:3px!important;background:linear-gradient(90deg,#168C82,#9ADBCB,#D9A45B)!important}
+    .metric-value{font-size:clamp(25px,2.2vw,34px)!important;letter-spacing:-1px}
+    .insight-card{transition:transform .2s ease,box-shadow .2s ease!important}
+    .insight-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(16,37,54,.09)!important}
+    .stPlotlyChart{transition:box-shadow .2s ease,border-color .2s ease}
+    .stPlotlyChart:hover{border-color:#C4DCD7;box-shadow:0 14px 30px rgba(16,37,54,.075)}
+    @keyframes jpFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .metric-card,.insight-card{animation:jpFadeUp .55s ease both}
+    @media(max-width:700px){.jp-masthead{align-items:flex-start;flex-direction:column}.jp-mast-meta{font-size:8px}.jp-mast-title{font-size:24px}}
+    @media(prefers-reduced-motion:reduce){.metric-card,.insight-card{animation:none!important;transition:none!important}}
     </style>
     """,
     unsafe_allow_html=True,
@@ -543,6 +572,7 @@ except Exception as exc:
 
 with st.sidebar:
     st.markdown(f'<div class="brand">{tr("brand")}<span class="brand-dot">.</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="jp-side-intro"><span class="jp-live-dot"></span> EGYPT LABOUR MARKET<br><small>Skills intelligence platform</small></div>', unsafe_allow_html=True)
     st.markdown(f'<div class="side-caption">{tr("navigation")}</div>', unsafe_allow_html=True)
 
     pages = [
@@ -587,6 +617,11 @@ if is_ar:
 # ---------------------------------------------------------------------
 # Hero
 # ---------------------------------------------------------------------
+
+st.markdown(
+    '<div class="jp-masthead"><div><span class="jp-overline">JOBPULSE <i>/</i> MARKET INTELLIGENCE</span><div class="jp-mast-title">Understand the market. <em>Own your next move.</em></div></div><div class="jp-mast-meta"><span class="jp-data-dot"></span> HISTORICAL DATASET <b>EGYPT</b></div></div>',
+    unsafe_allow_html=True,
+)
 
 components.html(
     """
