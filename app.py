@@ -308,6 +308,25 @@ st.markdown(
     .footer { color:#77847b; font-size:.78rem; text-align:center; padding:2rem 0 .5rem; border-top:1px solid var(--line); margin-top:2.5rem; }
     .stPlotlyChart { animation:chartIn .8s ease both; }
     [data-testid="stSidebar"] [data-testid="stRadio"] label { font-weight:650; }
+        /* Accessible, consistent interaction states */
+    .stButton > button:focus-visible, input:focus-visible, textarea:focus-visible,
+    [data-baseweb="select"]:focus-within {
+      outline:3px solid rgba(45,148,113,.28) !important;
+      outline-offset:2px;
+    }
+    [data-testid="stSidebar"] .stButton > button {
+      min-height:44px; text-align:left; padding:.55rem .8rem;
+      border-radius:10px; justify-content:flex-start;
+    }
+    [data-testid="stSidebar"] .stButton > button[kind="primary"] {
+      background:#1c624a !important; color:#fff !important;
+      border-color:#1c624a !important; box-shadow:0 8px 18px rgba(28,98,74,.16);
+    }
+    [data-testid="stSidebar"] .stButton > button:not([kind="primary"]):hover {
+      background:#f8faf6 !important; transform:translateX(3px);
+    }
+    [data-testid="stDataFrame"] { box-shadow:var(--shadow); }
+    .stPlotlyChart > div { border-radius:14px; }
     @keyframes heroIn { from {opacity:0; transform:translateY(18px); clip-path:inset(0 0 18% 0)} to {opacity:1; transform:translateY(0); clip-path:inset(0)} }
     @keyframes cardIn { from {opacity:0; transform:translateY(16px)} to {opacity:1; transform:translateY(0)} }
     @keyframes chartIn { from {opacity:.25; transform:translateY(10px)} to {opacity:1; transform:translateY(0)} }
@@ -316,6 +335,10 @@ st.markdown(
     [dir="rtl"] .hero:before { right:auto; left:-95px; }
     [dir="rtl"] .metric-icon { float:left; }
     [dir="rtl"] .brand { letter-spacing:0; }
+    [dir="rtl"] html, [dir="rtl"] body, [dir="rtl"] [class*="css"] { font-family:'Cairo','DM Sans',sans-serif; }
+    [dir="rtl"] [data-testid="stSidebar"] { border-right:0; border-left:1px solid #d5ddd3; }
+    [dir="rtl"] [data-testid="stSidebar"] .stButton > button { text-align:right; justify-content:flex-start; }
+    [dir="rtl"] .stButton > button:hover { transform:translateX(-3px); }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
     @media (max-width:700px) { .hero {padding:1.7rem 1.35rem;} .metric-value {font-size:1.45rem;} }
     </style>
