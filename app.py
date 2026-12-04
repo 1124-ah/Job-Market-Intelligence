@@ -878,7 +878,8 @@ with st.sidebar:
         ("overview", "◈", tr("overview")),
         ("market", "⌕", tr("market")),
         ("trends", "↗", tr("trends")),
-        ("advisor", "✧", tr("advisor")),
+        ("advisor", "◉", "Career Intelligence" if not is_ar else "تحليل المسار المهني"),
+        ("tutor", "✦", "AI Career Tutor" if not is_ar else "المستشار التعليمي الذكي"),
         ("method", "ⓘ", tr("method")),
     ]
     for page_id, symbol, label in pages:
@@ -1392,7 +1393,7 @@ elif st.session_state.page == "trends":
 # ---------------------------------------------------------------------
 
 elif st.session_state.page == "advisor":
-    section_heading(tr("advisor"), tr("advisor_title"), tr("advisor_desc"))
+    section_heading("Career Intelligence" if not is_ar else "تحليل المسار المهني", "Dataset-based career matching and skill-gap analysis" if not is_ar else "مطابقة الوظائف وتحليل فجوات المهارات اعتمادًا على بيانات المشروع", "Uses project data to compare roles, skill gaps, learning resources, and job matches." if not is_ar else "يقارن الأدوار الوظيفية وفجوات المهارات والدورات والوظائف اعتمادًا على بيانات المشروع.")
 
     a1, a2 = st.columns([3, 1])
     all_skills = sorted(ENGINE["idf"])
@@ -1425,149 +1426,6 @@ elif st.session_state.page == "advisor":
             key="a_role",
         )
         gap, coverage = skill_gap(user, role)
-
-        # Broad, searchable skills library across major technology and business domains.
-        # Dataset skills remain distinct: external catalog skills are not presented as measured market demand.
-        GLOBAL_SKILL_CATALOG = [
-            "Python","R","SQL","Java","JavaScript","TypeScript","C","C++","C#","Go","Rust","PHP","Ruby","Swift","Kotlin","Dart","Scala","Bash","PowerShell","MATLAB","Julia","VBA",
-            "HTML","CSS","Sass","Tailwind CSS","Bootstrap","React","Next.js","Angular","Vue.js","Svelte","jQuery","Astro","Redux","Webpack","Vite","Storybook","Accessibility (a11y)","Responsive Design","Figma","UI Design","UX Design","Design Systems",
-            "Node.js","Express.js","NestJS","Django","Flask","FastAPI","Spring Boot","ASP.NET Core","Laravel","Ruby on Rails","REST APIs","GraphQL","gRPC","WebSockets","Microservices","API Design","Authentication","OAuth","JWT",
-            "Pandas","NumPy","SciPy","Matplotlib","Seaborn","Plotly","Power BI","Tableau","Looker","Excel","Google Sheets","Statistics","Probability","Linear Algebra","Calculus","Exploratory Data Analysis","Data Cleaning","Data Visualization","Storytelling with Data","A/B Testing","Hypothesis Testing","Time Series Analysis",
-            "Scikit-learn","XGBoost","LightGBM","CatBoost","TensorFlow","PyTorch","Keras","OpenCV","Hugging Face","Transformers","Natural Language Processing","Computer Vision","Deep Learning","Machine Learning","Feature Engineering","Model Evaluation","MLOps","Reinforcement Learning","Recommendation Systems","Forecasting","Clustering","Classification","Regression","Anomaly Detection","Generative AI","Large Language Models","Prompt Engineering","Retrieval-Augmented Generation (RAG)","Vector Databases","LangChain","LlamaIndex","LangGraph","AI Agents","Fine-tuning","Embeddings","Speech Recognition","Multimodal AI",
-            "Apache Spark","PySpark","Hadoop","Kafka","Airflow"," dbt","Flink","Databricks","Snowflake","BigQuery","Redshift","Azure Synapse","ETL","ELT","Data Modeling","Data Warehousing","Data Lakes","Lakehouse","Delta Lake","Data Pipelines","Data Quality","Data Governance","Fivetran","SSIS","Informatica",
-            "PostgreSQL","MySQL","SQLite","SQL Server","Oracle Database","MongoDB","Redis","Elasticsearch","Cassandra","DynamoDB","Neo4j","Firebase","Supabase","Prisma","SQLAlchemy","Database Design","Query Optimization",
-            "AWS","Microsoft Azure","Google Cloud Platform","Docker","Kubernetes","Terraform","Ansible","Jenkins","GitHub Actions","GitLab CI/CD","CI/CD","Linux","Nginx","Apache","Serverless","Infrastructure as Code","Monitoring","Prometheus","Grafana","Datadog",
-            "Git","GitHub","GitLab","Bitbucket","Agile","Scrum","Kanban","Jira","Confluence","Unit Testing","Integration Testing","Pytest","Jest","Cypress","Playwright","Selenium","Postman","Software Architecture","System Design","Design Patterns","Object-Oriented Programming","Functional Programming","Clean Code","Debugging",
-            "Cybersecurity","Network Security","Application Security","Cloud Security","Penetration Testing","OWASP","Ethical Hacking","Cryptography","IAM","SIEM","Incident Response","Vulnerability Management","Wireshark","Burp Suite",
-            "Networking","TCP/IP","DNS","HTTP","Load Balancing","Linux Administration","Windows Server","Active Directory","Virtualization","VMware",
-            "Product Management","Business Analysis","Requirements Gathering","Project Management","Technical Writing","Communication","Leadership","Problem Solving","Critical Thinking","Stakeholder Management","Presentation Skills","Research","Market Research","SEO","Digital Marketing","Content Strategy","Customer Analytics","Financial Modeling","Business Intelligence",
-            "Embedded Systems","Arduino","Raspberry Pi","Microcontrollers","RTOS","FPGA","Verilog","VHDL","IoT","MQTT","Robotics","ROS",
-            "Android Development","iOS Development","Flutter","React Native","SwiftUI","Jetpack Compose","Mobile UI Design",
-            "Blockchain","Solidity","Smart Contracts","Web3","Unity","Unreal Engine","3D Modeling","Blender","Game Development"
-        ]
-        # Normalize accidental whitespace in catalog entries and combine with project vocabulary.
-        GLOBAL_SKILL_CATALOG = sorted(set(x.strip() for x in GLOBAL_SKILL_CATALOG if x.strip()) | set(all_skills), key=str.casefold)
-        gap_skills = gap["skill"].tolist() if len(gap) else []
-        advisor_search = st.text_input(
-            "ابحث عن أي مهارة في المجال" if is_ar else "Search the skills library",
-            placeholder="مثال: Python, Cloud, UX, Cybersecurity..." if is_ar else "e.g. Python, Cloud, UX, Cybersecurity...",
-            key="career_advisor_skill_search",
-        )
-        advisor_options = [x for x in GLOBAL_SKILL_CATALOG if advisor_search.strip().casefold() in x.casefold()] if advisor_search.strip() else GLOBAL_SKILL_CATALOG
-        if not advisor_options:
-            st.info("مش لاقي المهارة دي في المكتبة حاليًا." if is_ar else "No matching skill in the library yet.")
-        selected_skill = st.selectbox(
-            "اسألني عن مهارة" if is_ar else "Ask me about a skill",
-            advisor_options,
-            index=0,
-            key="career_advisor_skill",
-            help="المكتبة موسعة وتشمل تخصصات تقنية وبيزنس؛ بيانات الطلب الفعلية متاحة لبعض المهارات فقط." if is_ar else "Browse a broad tech and business skills library; measured demand is available only for skills in the project dataset.",
-        ) if advisor_options else None
-
-        if selected_skill:
-            # Career Advisor is an educational tutor: do not read demand, trends,
-            # role counts, or course recommendations from the project dataset here.
-            skill_key = selected_skill.casefold()
-            if any(x in skill_key for x in ["a/b testing","ab testing","experimentation"]):
-                intro_ar = "A/B Testing أو اختبار A/B طريقة بنقارن بيها نسختين من صفحة أو منتج أو رسالة، عشان نعرف أي تغيير بيحقق نتيجة أفضل بناءً على تجربة عادلة."
-                intro_en = "A/B testing compares two versions of a page, product, or message through a controlled experiment to learn which change performs better."
-                uses_ar = "تحسين تجربة المستخدم، صفحات الهبوط، الحملات التسويقية، معدلات التسجيل والشراء."
-                uses_en = "Improving user experience, landing pages, marketing campaigns, sign-up rates, and conversions."
-                learn_ar = "حدد فرضية واضحة، اختار مقياس نجاح واحد، وزّع المستخدمين عشوائيًا، واجمع عينة كافية قبل استخلاص النتيجة."
-                learn_en = "Form a clear hypothesis, choose a success metric, randomly assign users, and collect enough data before drawing a conclusion."
-                next_ar = "Statistics • Hypothesis Testing • Experiment Design • SQL • Product Analytics"
-                next_en = "Statistics • Hypothesis Testing • Experiment Design • SQL • Product Analytics"
-                project_ar = "اختبر نسختين من صفحة تسجيل تجريبية، وقارن معدل إكمال التسجيل مع توضيح حجم العينة وحدود النتيجة."
-                project_en = "Test two versions of a sample sign-up page and compare completion rates, documenting sample size and limitations."
-            elif any(x in skill_key for x in ["python","sql","pandas","numpy","power bi","tableau","data","statistics","analytics"]):
-                intro_ar = f"{safe_html(selected_skill)} مهارة بتساعدك تتعامل مع البيانات أو تستخرج منها معنى. أهميتها بتظهر لما تستخدمها للإجابة عن سؤال واضح بدل جمع أرقام من غير هدف."
-                intro_en = f"{safe_html(selected_skill)} helps you work with data or extract meaning from it. Its value comes from using it to answer a clear question, not just collecting numbers."
-                uses_ar = "تحليل البيانات، التقارير، اكتشاف الأنماط، دعم القرارات وقياس الأداء."
-                uses_en = "Data analysis, reporting, pattern discovery, decision support, and performance measurement."
-                learn_ar = "ابدأ بالمفاهيم الأساسية، طبّق على بيانات صغيرة، اتعلم تنظيف البيانات والتحقق من النتائج، ثم اعرض استنتاجاتك."
-                learn_en = "Start with the fundamentals, practice on small datasets, learn data cleaning and validation, then communicate your findings."
-                next_ar = "SQL • Statistics • Data Cleaning • Visualization • Communication"
-                next_en = "SQL • Statistics • Data Cleaning • Visualization • Communication"
-                project_ar = "حلل بيانات عامة، اكتب 3 أسئلة، جاوب عنها برسوم واضحة، واكتب ملخصًا بالنتائج."
-                project_en = "Analyze a public dataset, define three questions, answer them with clear charts, and write a short findings summary."
-            elif any(x in skill_key for x in ["machine learning","deep learning","artificial intelligence","generative ai","llm","nlp","computer vision","tensorflow","pytorch","scikit"]):
-                intro_ar = f"{safe_html(selected_skill)} مجال من مجالات الذكاء الاصطناعي؛ فكرته بناء أنظمة تنفذ مهام تحتاج عادةً إلى تعلم أو استنتاج أو فهم."
-                intro_en = f"{safe_html(selected_skill)} is part of AI: building systems that perform tasks involving learning, inference, or understanding."
-                uses_ar = "التنبؤ، التصنيف، فهم النصوص، تحليل الصور، التوصيات والمساعدات الذكية."
-                uses_en = "Prediction, classification, language understanding, image analysis, recommendations, and intelligent assistants."
-                learn_ar = "ابدأ بالبرمجة والرياضيات المناسبة، افهم البيانات، جرّب نموذجًا بسيطًا، وتعلم تقييمه وتجنب التحيز."
-                learn_en = "Start with programming and relevant math, understand the data, try a simple model, and learn evaluation and bias checks."
-                next_ar = "Python • Probability & Statistics • Linear Algebra • Data Preparation • Model Evaluation"
-                next_en = "Python • Probability & Statistics • Linear Algebra • Data Preparation • Model Evaluation"
-                project_ar = "ابنِ نموذجًا صغيرًا لتصنيف بيانات أو نصوص، وقارن أداءه بخط أساس بسيط."
-                project_en = "Build a small model to classify data or text and compare it against a simple baseline."
-            elif any(x in skill_key for x in ["javascript","react","html","css","frontend","ui","ux","figma"]):
-                intro_ar = f"{safe_html(selected_skill)} بتساعدك تصمم أو تبني الجزء اللي المستخدم بيتعامل معاه في الموقع أو التطبيق."
-                intro_en = f"{safe_html(selected_skill)} helps you design or build the part of a website or app that users interact with."
-                uses_ar = "واجهات المواقع، لوحات التحكم، النماذج، سهولة الاستخدام والتصميم التفاعلي."
-                uses_en = "Website interfaces, dashboards, forms, usability, and interactive design."
-                learn_ar = "اتعلم الأساسيات، نفذ واجهات صغيرة، راعِ سهولة الوصول وتجربة الموبايل، واطلب ملاحظات مستخدمين."
-                learn_en = "Learn the fundamentals, build small interfaces, consider accessibility and mobile usability, and gather user feedback."
-                next_ar = "HTML • CSS • JavaScript • Responsive Design • Accessibility • Git"
-                next_en = "HTML • CSS • JavaScript • Responsive Design • Accessibility • Git"
-                project_ar = "صمم صفحة Portfolio متجاوبة واختبرها على الموبايل والكمبيوتر."
-                project_en = "Create a responsive portfolio page and test it on mobile and desktop."
-            else:
-                intro_ar = f"{safe_html(selected_skill)} مهارة متخصصة؛ بتفيدك لما تفهم المشكلة اللي بتحلها وتعرف تستخدمها في سياق عملي."
-                intro_en = f"{safe_html(selected_skill)} is a specialist skill. It becomes useful when you understand the problem it solves and apply it in a practical context."
-                uses_ar = "الاستخدامات بتختلف حسب المجال والدور الوظيفي؛ ركز على المشكلة وسياق التطبيق."
-                uses_en = "Use cases vary by field and role; focus on the problem and its application context."
-                learn_ar = "ابدأ بالمفاهيم الأساسية، راجع التوثيق الرسمي، نفذ تمارين صغيرة، ثم طبّقها في مشروع متكامل."
-                learn_en = "Start with the fundamentals, read the official documentation, complete small exercises, then apply them in an end-to-end project."
-                next_ar = "Fundamentals • Problem Solving • Related Tools • Communication • Portfolio"
-                next_en = "Fundamentals • Problem Solving • Related Tools • Communication • Portfolio"
-                project_ar = "نفذ مشروعًا صغيرًا يحل مشكلة حقيقية، ووثق خطواتك والقرارات اللي أخدتها."
-                project_en = "Build a small project that solves a real problem and document your process and decisions."
-            question_line = f"بتسأل عن {safe_html(selected_skill)} ليه بقى؟ 😄" if is_ar else f"Curious about {safe_html(selected_skill)}? Here's why it matters! 😄"
-            answer_line = intro_ar if is_ar else intro_en
-            uses_line = uses_ar if is_ar else uses_en
-            learn_line = learn_ar if is_ar else learn_en
-            next_line = next_ar if is_ar else next_en
-            project_line = project_ar if is_ar else project_en
-            course_line = (f"🧭 بتستخدم في: {uses_line}" if is_ar else f"🧭 Common uses: {uses_line}")
-            trend_label = "معلومة تعليمية عامة · بدون تحليل Dataset" if is_ar else "Educational guidance · Independent of project data"
-            trend_color = "#8ED6B5"
-            advisor_direction = "rtl" if is_ar else "ltr"
-            advisor_align = "right" if is_ar else "left"
-            advisor_card = (
-                f'<div class="career-advisor-card" style="direction:{advisor_direction};text-align:{advisor_align}">'
-                f'<div class="advisor-mascot-wrap"><div class="advisor-spark s1">✦</div><div class="advisor-spark s2">✧</div>'
-                f'<div class="advisor-mascot"><div class="advisor-hat"></div><div class="advisor-face"><i class="advisor-eye e1"></i><i class="advisor-eye e2"></i><i class="advisor-blush b1"></i><i class="advisor-blush b2"></i><i class="advisor-mouth"></i></div>'
-                f'<div class="advisor-tie"></div><div class="advisor-hand"></div></div></div>'
-                f'<div class="advisor-dialogue"><div class="advisor-kicker">{"مستشارك المهني" if is_ar else "CAREER ADVISOR"} · ✨</div>'
-                f'<div class="advisor-question">{question_line}</div>'
-                f'<div class="advisor-answer">{answer_line}</div>'
-                f'<div class="advisor-course">{course_line}</div>'
-                f'<div class="advisor-answer"><b>{"تتعلمها إزاي؟" if is_ar else "How to learn it:"}</b> {learn_line}</div>'
-                f'<div class="advisor-answer"><b>{"مهارات تكملها:" if is_ar else "Skills to learn alongside it:"}</b> {next_line}</div>'
-                f'<div class="advisor-course"><b>{"فكرة مشروع:" if is_ar else "Project idea:"}</b> {project_line}</div>'
-                f'<div class="advisor-trend" style="color:{trend_color}">● {safe_html(trend_label)}</div></div></div>'
-            )
-            st.markdown("""
-            <style>
-            .career-advisor-card{display:flex;align-items:center;gap:18px;padding:20px 22px;margin:12px 0 22px;border:1px solid #65577A;border-radius:22px;background:linear-gradient(115deg,#29233C,#3C3150 65%,#51405A);color:#FFF8F0;box-shadow:0 16px 38px #17102435;animation:advisorEnter .55s ease both;overflow:hidden}
-            .advisor-mascot-wrap{position:relative;flex:0 0 116px;height:130px}
-            .advisor-mascot{position:absolute;left:12px;top:23px;width:90px;height:98px;animation:advisorBob 2.7s ease-in-out infinite}
-            .advisor-face{position:absolute;left:4px;top:5px;width:82px;height:69px;border:3px solid #DDA77F;border-radius:29px 29px 24px 24px;background:linear-gradient(145deg,#FFF7E8,#F4CDAF);box-shadow:0 8px 18px #110A1F55}
-            .advisor-hat{position:absolute;z-index:2;left:25px;top:-1px;width:43px;height:18px;border-radius:9px 9px 3px 3px;background:#8877D6;transform:rotate(-7deg);border-bottom:4px solid #BBAAF4}
-            .advisor-eye{position:absolute;top:27px;width:8px;height:11px;border-radius:50%;background:#453047;animation:advisorBlink 4.2s infinite}.advisor-eye.e1{left:21px}.advisor-eye.e2{right:21px}
-            .advisor-blush{position:absolute;top:42px;width:12px;height:7px;border-radius:50%;background:#E98E86}.advisor-blush.b1{left:7px}.advisor-blush.b2{right:7px}
-            .advisor-mouth{position:absolute;left:33px;top:44px;width:15px;height:8px;border-bottom:3px solid #B76B68;border-radius:50%}
-            .advisor-tie{position:absolute;left:39px;top:75px;width:18px;height:23px;background:#7E70CF;clip-path:polygon(50% 0,100% 25%,65% 100%,35% 100%,0 25%)}
-            .advisor-hand{position:absolute;right:-3px;top:58px;width:23px;height:10px;border-radius:10px;background:#F4CDAF;transform:rotate(-38deg);transform-origin:left;animation:advisorWave 1.5s ease-in-out infinite}
-            .advisor-spark{position:absolute;color:#FFD58B;font-size:21px;animation:advisorTwinkle 1.8s ease-in-out infinite}.advisor-spark.s1{left:0;top:13px}.advisor-spark.s2{right:0;top:57px;animation-delay:.7s}
-            .advisor-dialogue{flex:1;min-width:0}.advisor-kicker{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#FFD58B;margin-bottom:5px}.advisor-question{font-size:19px;font-weight:900;color:#FFF9F1;margin-bottom:8px}.advisor-answer{font-size:13px;line-height:1.8;color:#F0EAF5;margin-bottom:8px}.advisor-course{font-size:12px;line-height:1.7;color:#FFE2B7;background:#FFFFFF12;border:1px solid #FFFFFF22;border-radius:12px;padding:9px 12px}.advisor-trend{font-size:11px;font-weight:800;margin-top:9px}
-            @keyframes advisorBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}@keyframes advisorWave{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(-68deg)}}@keyframes advisorBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}@keyframes advisorTwinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}@keyframes advisorEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-            @media(max-width:620px){.career-advisor-card{gap:8px;padding:13px}.advisor-mascot-wrap{flex-basis:91px;transform:scale(.85);transform-origin:center;margin:0 -8px}.advisor-question{font-size:15px}.advisor-answer{font-size:12px}}
-            @media(prefers-reduced-motion:reduce){.advisor-mascot,.advisor-hand,.advisor-eye,.advisor-spark,.career-advisor-card{animation:none!important}}
-            </style>
-            """,unsafe_allow_html=True)
-            st.markdown(advisor_card,unsafe_allow_html=True)
 
         coverage_col, gap_col = st.columns([1, 2])
         with coverage_col:
@@ -1636,6 +1494,156 @@ elif st.session_state.page == "advisor":
             st.info(tr("no_jobs"))
 
 # ---------------------------------------------------------------------
+
+# Independent AI Career Tutor
+elif st.session_state.page == 'tutor':
+    section_heading('AI Career Tutor' if not is_ar else 'المستشار التعليمي الذكي', 'Explore any skill. Understand it. Build your next project.' if not is_ar else 'اكتشف أي مهارة وافهمها وابدأ مشروعك القادم', 'A standalone learning companion, independent from job-market dataset metrics.' if not is_ar else 'رفيق تعليمي مستقل عن مؤشرات بيانات سوق العمل.')
+    st.markdown('## ' + ('استكشف مكتبة المهارات' if is_ar else 'Explore the skills library'))
+    # Broad, searchable skills library across major technology and business domains.
+    # Dataset skills remain distinct: external catalog skills are not presented as measured market demand.
+    GLOBAL_SKILL_CATALOG = [
+        "Python","R","SQL","Java","JavaScript","TypeScript","C","C++","C#","Go","Rust","PHP","Ruby","Swift","Kotlin","Dart","Scala","Bash","PowerShell","MATLAB","Julia","VBA",
+        "HTML","CSS","Sass","Tailwind CSS","Bootstrap","React","Next.js","Angular","Vue.js","Svelte","jQuery","Astro","Redux","Webpack","Vite","Storybook","Accessibility (a11y)","Responsive Design","Figma","UI Design","UX Design","Design Systems",
+        "Node.js","Express.js","NestJS","Django","Flask","FastAPI","Spring Boot","ASP.NET Core","Laravel","Ruby on Rails","REST APIs","GraphQL","gRPC","WebSockets","Microservices","API Design","Authentication","OAuth","JWT",
+        "Pandas","NumPy","SciPy","Matplotlib","Seaborn","Plotly","Power BI","Tableau","Looker","Excel","Google Sheets","Statistics","Probability","Linear Algebra","Calculus","Exploratory Data Analysis","Data Cleaning","Data Visualization","Storytelling with Data","A/B Testing","Hypothesis Testing","Time Series Analysis",
+        "Scikit-learn","XGBoost","LightGBM","CatBoost","TensorFlow","PyTorch","Keras","OpenCV","Hugging Face","Transformers","Natural Language Processing","Computer Vision","Deep Learning","Machine Learning","Feature Engineering","Model Evaluation","MLOps","Reinforcement Learning","Recommendation Systems","Forecasting","Clustering","Classification","Regression","Anomaly Detection","Generative AI","Large Language Models","Prompt Engineering","Retrieval-Augmented Generation (RAG)","Vector Databases","LangChain","LlamaIndex","LangGraph","AI Agents","Fine-tuning","Embeddings","Speech Recognition","Multimodal AI",
+        "Apache Spark","PySpark","Hadoop","Kafka","Airflow"," dbt","Flink","Databricks","Snowflake","BigQuery","Redshift","Azure Synapse","ETL","ELT","Data Modeling","Data Warehousing","Data Lakes","Lakehouse","Delta Lake","Data Pipelines","Data Quality","Data Governance","Fivetran","SSIS","Informatica",
+        "PostgreSQL","MySQL","SQLite","SQL Server","Oracle Database","MongoDB","Redis","Elasticsearch","Cassandra","DynamoDB","Neo4j","Firebase","Supabase","Prisma","SQLAlchemy","Database Design","Query Optimization",
+        "AWS","Microsoft Azure","Google Cloud Platform","Docker","Kubernetes","Terraform","Ansible","Jenkins","GitHub Actions","GitLab CI/CD","CI/CD","Linux","Nginx","Apache","Serverless","Infrastructure as Code","Monitoring","Prometheus","Grafana","Datadog",
+        "Git","GitHub","GitLab","Bitbucket","Agile","Scrum","Kanban","Jira","Confluence","Unit Testing","Integration Testing","Pytest","Jest","Cypress","Playwright","Selenium","Postman","Software Architecture","System Design","Design Patterns","Object-Oriented Programming","Functional Programming","Clean Code","Debugging",
+        "Cybersecurity","Network Security","Application Security","Cloud Security","Penetration Testing","OWASP","Ethical Hacking","Cryptography","IAM","SIEM","Incident Response","Vulnerability Management","Wireshark","Burp Suite",
+        "Networking","TCP/IP","DNS","HTTP","Load Balancing","Linux Administration","Windows Server","Active Directory","Virtualization","VMware",
+        "Product Management","Business Analysis","Requirements Gathering","Project Management","Technical Writing","Communication","Leadership","Problem Solving","Critical Thinking","Stakeholder Management","Presentation Skills","Research","Market Research","SEO","Digital Marketing","Content Strategy","Customer Analytics","Financial Modeling","Business Intelligence",
+        "Embedded Systems","Arduino","Raspberry Pi","Microcontrollers","RTOS","FPGA","Verilog","VHDL","IoT","MQTT","Robotics","ROS",
+        "Android Development","iOS Development","Flutter","React Native","SwiftUI","Jetpack Compose","Mobile UI Design",
+        "Blockchain","Solidity","Smart Contracts","Web3","Unity","Unreal Engine","3D Modeling","Blender","Game Development"
+    ]
+    # Normalize accidental whitespace in catalog entries and combine with project vocabulary.
+    GLOBAL_SKILL_CATALOG = sorted(set(x.strip() for x in GLOBAL_SKILL_CATALOG if x.strip()) | set(all_skills), key=str.casefold)
+    gap_skills = gap["skill"].tolist() if len(gap) else []
+    advisor_search = st.text_input(
+        "ابحث عن أي مهارة في المجال" if is_ar else "Search the skills library",
+        placeholder="مثال: Python, Cloud, UX, Cybersecurity..." if is_ar else "e.g. Python, Cloud, UX, Cybersecurity...",
+        key="career_advisor_skill_search",
+    )
+    advisor_options = [x for x in GLOBAL_SKILL_CATALOG if advisor_search.strip().casefold() in x.casefold()] if advisor_search.strip() else GLOBAL_SKILL_CATALOG
+    if not advisor_options:
+        st.info("مش لاقي المهارة دي في المكتبة حاليًا." if is_ar else "No matching skill in the library yet.")
+    selected_skill = st.selectbox(
+        "اسألني عن مهارة" if is_ar else "Ask me about a skill",
+        advisor_options,
+        index=0,
+        key="career_advisor_skill",
+        help="المكتبة موسعة وتشمل تخصصات تقنية وبيزنس؛ بيانات الطلب الفعلية متاحة لبعض المهارات فقط." if is_ar else "Browse a broad tech and business skills library; measured demand is available only for skills in the project dataset.",
+    ) if advisor_options else None
+
+    if selected_skill:
+        # Career Advisor is an educational tutor: do not read demand, trends,
+        # role counts, or course recommendations from the project dataset here.
+        skill_key = selected_skill.casefold()
+        if any(x in skill_key for x in ["a/b testing","ab testing","experimentation"]):
+            intro_ar = "A/B Testing أو اختبار A/B طريقة بنقارن بيها نسختين من صفحة أو منتج أو رسالة، عشان نعرف أي تغيير بيحقق نتيجة أفضل بناءً على تجربة عادلة."
+            intro_en = "A/B testing compares two versions of a page, product, or message through a controlled experiment to learn which change performs better."
+            uses_ar = "تحسين تجربة المستخدم، صفحات الهبوط، الحملات التسويقية، معدلات التسجيل والشراء."
+            uses_en = "Improving user experience, landing pages, marketing campaigns, sign-up rates, and conversions."
+            learn_ar = "حدد فرضية واضحة، اختار مقياس نجاح واحد، وزّع المستخدمين عشوائيًا، واجمع عينة كافية قبل استخلاص النتيجة."
+            learn_en = "Form a clear hypothesis, choose a success metric, randomly assign users, and collect enough data before drawing a conclusion."
+            next_ar = "Statistics • Hypothesis Testing • Experiment Design • SQL • Product Analytics"
+            next_en = "Statistics • Hypothesis Testing • Experiment Design • SQL • Product Analytics"
+            project_ar = "اختبر نسختين من صفحة تسجيل تجريبية، وقارن معدل إكمال التسجيل مع توضيح حجم العينة وحدود النتيجة."
+            project_en = "Test two versions of a sample sign-up page and compare completion rates, documenting sample size and limitations."
+        elif any(x in skill_key for x in ["python","sql","pandas","numpy","power bi","tableau","data","statistics","analytics"]):
+            intro_ar = f"{safe_html(selected_skill)} مهارة بتساعدك تتعامل مع البيانات أو تستخرج منها معنى. أهميتها بتظهر لما تستخدمها للإجابة عن سؤال واضح بدل جمع أرقام من غير هدف."
+            intro_en = f"{safe_html(selected_skill)} helps you work with data or extract meaning from it. Its value comes from using it to answer a clear question, not just collecting numbers."
+            uses_ar = "تحليل البيانات، التقارير، اكتشاف الأنماط، دعم القرارات وقياس الأداء."
+            uses_en = "Data analysis, reporting, pattern discovery, decision support, and performance measurement."
+            learn_ar = "ابدأ بالمفاهيم الأساسية، طبّق على بيانات صغيرة، اتعلم تنظيف البيانات والتحقق من النتائج، ثم اعرض استنتاجاتك."
+            learn_en = "Start with the fundamentals, practice on small datasets, learn data cleaning and validation, then communicate your findings."
+            next_ar = "SQL • Statistics • Data Cleaning • Visualization • Communication"
+            next_en = "SQL • Statistics • Data Cleaning • Visualization • Communication"
+            project_ar = "حلل بيانات عامة، اكتب 3 أسئلة، جاوب عنها برسوم واضحة، واكتب ملخصًا بالنتائج."
+            project_en = "Analyze a public dataset, define three questions, answer them with clear charts, and write a short findings summary."
+        elif any(x in skill_key for x in ["machine learning","deep learning","artificial intelligence","generative ai","llm","nlp","computer vision","tensorflow","pytorch","scikit"]):
+            intro_ar = f"{safe_html(selected_skill)} مجال من مجالات الذكاء الاصطناعي؛ فكرته بناء أنظمة تنفذ مهام تحتاج عادةً إلى تعلم أو استنتاج أو فهم."
+            intro_en = f"{safe_html(selected_skill)} is part of AI: building systems that perform tasks involving learning, inference, or understanding."
+            uses_ar = "التنبؤ، التصنيف، فهم النصوص، تحليل الصور، التوصيات والمساعدات الذكية."
+            uses_en = "Prediction, classification, language understanding, image analysis, recommendations, and intelligent assistants."
+            learn_ar = "ابدأ بالبرمجة والرياضيات المناسبة، افهم البيانات، جرّب نموذجًا بسيطًا، وتعلم تقييمه وتجنب التحيز."
+            learn_en = "Start with programming and relevant math, understand the data, try a simple model, and learn evaluation and bias checks."
+            next_ar = "Python • Probability & Statistics • Linear Algebra • Data Preparation • Model Evaluation"
+            next_en = "Python • Probability & Statistics • Linear Algebra • Data Preparation • Model Evaluation"
+            project_ar = "ابنِ نموذجًا صغيرًا لتصنيف بيانات أو نصوص، وقارن أداءه بخط أساس بسيط."
+            project_en = "Build a small model to classify data or text and compare it against a simple baseline."
+        elif any(x in skill_key for x in ["javascript","react","html","css","frontend","ui","ux","figma"]):
+            intro_ar = f"{safe_html(selected_skill)} بتساعدك تصمم أو تبني الجزء اللي المستخدم بيتعامل معاه في الموقع أو التطبيق."
+            intro_en = f"{safe_html(selected_skill)} helps you design or build the part of a website or app that users interact with."
+            uses_ar = "واجهات المواقع، لوحات التحكم، النماذج، سهولة الاستخدام والتصميم التفاعلي."
+            uses_en = "Website interfaces, dashboards, forms, usability, and interactive design."
+            learn_ar = "اتعلم الأساسيات، نفذ واجهات صغيرة، راعِ سهولة الوصول وتجربة الموبايل، واطلب ملاحظات مستخدمين."
+            learn_en = "Learn the fundamentals, build small interfaces, consider accessibility and mobile usability, and gather user feedback."
+            next_ar = "HTML • CSS • JavaScript • Responsive Design • Accessibility • Git"
+            next_en = "HTML • CSS • JavaScript • Responsive Design • Accessibility • Git"
+            project_ar = "صمم صفحة Portfolio متجاوبة واختبرها على الموبايل والكمبيوتر."
+            project_en = "Create a responsive portfolio page and test it on mobile and desktop."
+        else:
+            intro_ar = f"{safe_html(selected_skill)} مهارة متخصصة؛ بتفيدك لما تفهم المشكلة اللي بتحلها وتعرف تستخدمها في سياق عملي."
+            intro_en = f"{safe_html(selected_skill)} is a specialist skill. It becomes useful when you understand the problem it solves and apply it in a practical context."
+            uses_ar = "الاستخدامات بتختلف حسب المجال والدور الوظيفي؛ ركز على المشكلة وسياق التطبيق."
+            uses_en = "Use cases vary by field and role; focus on the problem and its application context."
+            learn_ar = "ابدأ بالمفاهيم الأساسية، راجع التوثيق الرسمي، نفذ تمارين صغيرة، ثم طبّقها في مشروع متكامل."
+            learn_en = "Start with the fundamentals, read the official documentation, complete small exercises, then apply them in an end-to-end project."
+            next_ar = "Fundamentals • Problem Solving • Related Tools • Communication • Portfolio"
+            next_en = "Fundamentals • Problem Solving • Related Tools • Communication • Portfolio"
+            project_ar = "نفذ مشروعًا صغيرًا يحل مشكلة حقيقية، ووثق خطواتك والقرارات اللي أخدتها."
+            project_en = "Build a small project that solves a real problem and document your process and decisions."
+        question_line = f"بتسأل عن {safe_html(selected_skill)} ليه بقى؟ 😄" if is_ar else f"Curious about {safe_html(selected_skill)}? Here's why it matters! 😄"
+        answer_line = intro_ar if is_ar else intro_en
+        uses_line = uses_ar if is_ar else uses_en
+        learn_line = learn_ar if is_ar else learn_en
+        next_line = next_ar if is_ar else next_en
+        project_line = project_ar if is_ar else project_en
+        course_line = (f"🧭 بتستخدم في: {uses_line}" if is_ar else f"🧭 Common uses: {uses_line}")
+        trend_label = "معلومة تعليمية عامة · بدون تحليل Dataset" if is_ar else "Educational guidance · Independent of project data"
+        trend_color = "#8ED6B5"
+        advisor_direction = "rtl" if is_ar else "ltr"
+        advisor_align = "right" if is_ar else "left"
+        advisor_card = (
+            f'<div class="career-advisor-card" style="direction:{advisor_direction};text-align:{advisor_align}">'
+            f'<div class="advisor-mascot-wrap"><div class="advisor-spark s1">✦</div><div class="advisor-spark s2">✧</div>'
+            f'<div class="advisor-mascot"><div class="advisor-hat"></div><div class="advisor-face"><i class="advisor-eye e1"></i><i class="advisor-eye e2"></i><i class="advisor-blush b1"></i><i class="advisor-blush b2"></i><i class="advisor-mouth"></i></div>'
+            f'<div class="advisor-tie"></div><div class="advisor-hand"></div></div></div>'
+            f'<div class="advisor-dialogue"><div class="advisor-kicker">{"مستشارك المهني" if is_ar else "CAREER ADVISOR"} · ✨</div>'
+            f'<div class="advisor-question">{question_line}</div>'
+            f'<div class="advisor-answer">{answer_line}</div>'
+            f'<div class="advisor-course">{course_line}</div>'
+            f'<div class="advisor-answer"><b>{"تتعلمها إزاي؟" if is_ar else "How to learn it:"}</b> {learn_line}</div>'
+            f'<div class="advisor-answer"><b>{"مهارات تكملها:" if is_ar else "Skills to learn alongside it:"}</b> {next_line}</div>'
+            f'<div class="advisor-course"><b>{"فكرة مشروع:" if is_ar else "Project idea:"}</b> {project_line}</div>'
+            f'<div class="advisor-trend" style="color:{trend_color}">● {safe_html(trend_label)}</div></div></div>'
+        )
+        st.markdown("""
+        <style>
+        .career-advisor-card{display:flex;align-items:center;gap:18px;padding:20px 22px;margin:12px 0 22px;border:1px solid #65577A;border-radius:22px;background:linear-gradient(115deg,#29233C,#3C3150 65%,#51405A);color:#FFF8F0;box-shadow:0 16px 38px #17102435;animation:advisorEnter .55s ease both;overflow:hidden}
+        .advisor-mascot-wrap{position:relative;flex:0 0 116px;height:130px}
+        .advisor-mascot{position:absolute;left:12px;top:23px;width:90px;height:98px;animation:advisorBob 2.7s ease-in-out infinite}
+        .advisor-face{position:absolute;left:4px;top:5px;width:82px;height:69px;border:3px solid #DDA77F;border-radius:29px 29px 24px 24px;background:linear-gradient(145deg,#FFF7E8,#F4CDAF);box-shadow:0 8px 18px #110A1F55}
+        .advisor-hat{position:absolute;z-index:2;left:25px;top:-1px;width:43px;height:18px;border-radius:9px 9px 3px 3px;background:#8877D6;transform:rotate(-7deg);border-bottom:4px solid #BBAAF4}
+        .advisor-eye{position:absolute;top:27px;width:8px;height:11px;border-radius:50%;background:#453047;animation:advisorBlink 4.2s infinite}.advisor-eye.e1{left:21px}.advisor-eye.e2{right:21px}
+        .advisor-blush{position:absolute;top:42px;width:12px;height:7px;border-radius:50%;background:#E98E86}.advisor-blush.b1{left:7px}.advisor-blush.b2{right:7px}
+        .advisor-mouth{position:absolute;left:33px;top:44px;width:15px;height:8px;border-bottom:3px solid #B76B68;border-radius:50%}
+        .advisor-tie{position:absolute;left:39px;top:75px;width:18px;height:23px;background:#7E70CF;clip-path:polygon(50% 0,100% 25%,65% 100%,35% 100%,0 25%)}
+        .advisor-hand{position:absolute;right:-3px;top:58px;width:23px;height:10px;border-radius:10px;background:#F4CDAF;transform:rotate(-38deg);transform-origin:left;animation:advisorWave 1.5s ease-in-out infinite}
+        .advisor-spark{position:absolute;color:#FFD58B;font-size:21px;animation:advisorTwinkle 1.8s ease-in-out infinite}.advisor-spark.s1{left:0;top:13px}.advisor-spark.s2{right:0;top:57px;animation-delay:.7s}
+        .advisor-dialogue{flex:1;min-width:0}.advisor-kicker{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#FFD58B;margin-bottom:5px}.advisor-question{font-size:19px;font-weight:900;color:#FFF9F1;margin-bottom:8px}.advisor-answer{font-size:13px;line-height:1.8;color:#F0EAF5;margin-bottom:8px}.advisor-course{font-size:12px;line-height:1.7;color:#FFE2B7;background:#FFFFFF12;border:1px solid #FFFFFF22;border-radius:12px;padding:9px 12px}.advisor-trend{font-size:11px;font-weight:800;margin-top:9px}
+        @keyframes advisorBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}@keyframes advisorWave{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(-68deg)}}@keyframes advisorBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}@keyframes advisorTwinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}@keyframes advisorEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+        @media(max-width:620px){.career-advisor-card{gap:8px;padding:13px}.advisor-mascot-wrap{flex-basis:91px;transform:scale(.85);transform-origin:center;margin:0 -8px}.advisor-question{font-size:15px}.advisor-answer{font-size:12px}}
+        @media(prefers-reduced-motion:reduce){.advisor-mascot,.advisor-hand,.advisor-eye,.advisor-spark,.career-advisor-card{animation:none!important}}
+        </style>
+        """,unsafe_allow_html=True)
+        st.markdown(advisor_card,unsafe_allow_html=True)
+
+
+
 # Methodology and limitations
 # ---------------------------------------------------------------------
 
