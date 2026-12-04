@@ -746,10 +746,29 @@ if st.session_state.page == "overview":
         )
 
     st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
-    left, right = st.columns(2)
+    st.markdown('<div class="hero-topline"><span>INTELLIGENCE EXPLORER</span><span>Interactive market signals</span></div>', unsafe_allow_html=True)
+    control_a, control_b, control_space = st.columns([1.25, 1, 2.2])
+    available_kinds = sorted(stats["kind"].dropna().unique().tolist())
+    default_kind = "tool" if "tool" in available_kinds else available_kinds[0]
+    kind_choice = control_a.selectbox(
+        tr("tools") + " / " + tr("general"),
+        available_kinds,
+        index=available_kinds.index(default_kind),
+        format_func=lambda value: tr("tools") if value == "tool" else tr("general"),
+        key="overview_skill_kind",
+    )
+    top_n = control_b.select_slider(
+        "Top skills / أعلى المهارات",
+        options=[5, 8, 10, 15, 20],
+        value=10,
+        key="overview_skill_depth",
+    )
+    left, right = st.columns([1.35, 1])
     with left:
-        st.markdown(f"**{tr('top_tools')}**")
-        top_tools = tools_old.head(10).sort_values("share_old_%")
+        chart_title = tr("top_tools") if kind_choice == "tool" else tr("top_skills")
+        st.markdown(f"**{chart_title}**")
+        selected_skills = stats[stats["kind"] == kind_choice].sort_values("jobs_old", ascending=False)
+        top_tools = selected_skills.head(top_n).sort_values("share_old_%")
         fig = px.bar(top_tools, x="share_old_%", y="skill", orientation="h", color="share_old_%",
                      color_continuous_scale=["#DDF3EC", "#258F82"], labels={"share_old_%": "%", "skill": ""})
         fig.update_layout(coloraxis_showscale=False)
