@@ -988,8 +988,35 @@ BUDDY_TEMPLATES = [
     ("يا بطل، خليك لطيف مع نفسك وخلي {ar} خطوة ممتعة مش عقوبة. 😄","Hey champ, be kind to yourself and make {en} enjoyable, not a punishment. 😄"),
 ]
 BUDDY_MESSAGES = [(a.format(ar=ta),e.format(en=te)) for a,e in BUDDY_TEMPLATES for ta,te in BUDDY_TOPICS]
+
+# A separate wisdom collection prevents the buddy from sounding like one repeated template.
+# Sayings are labelled as proverbs or anonymous wisdom unless attribution is well established.
+BUDDY_WISDOM = [
+    ("من جدّ وجد، ومن زرع حصد.", "Whoever works diligently reaps the rewards.", "مثل عربي", "Arabic proverb"),
+    ("رحلة الألف ميل تبدأ بخطوة.", "A journey of a thousand miles begins with a single step.", "حكمة شائعة", "Common proverb"),
+    ("العلم في الصغر كالنقش على الحجر.", "Learning early leaves a lasting mark.", "مثل عربي", "Arabic proverb"),
+    ("ليس الفتى من يقول كان أبي، إن الفتى من يقول ها أنا ذا.", "Character is shown by what you do, not by what you inherit.", "مثل عربي", "Arabic saying"),
+    ("الصبر مفتاح الفرج.", "Patience is the key to relief.", "مثل عربي", "Arabic proverb"),
+    ("إذا أردت أن تتعلم، فاسأل؛ وإذا أردت أن تتقن، فمارس.", "Ask to understand; practise to become skilled.", "حكمة تعليمية", "Learning wisdom"),
+    ("لا تؤجل عمل اليوم إلى الغد.", "Do not put off until tomorrow what you can do today.", "مثل شائع", "Common proverb"),
+    ("العقل زينة.", "A thoughtful mind is a lasting asset.", "حكمة عربية", "Arabic wisdom"),
+    ("التجربة خير برهان.", "Experience is the best proof.", "مثل عربي", "Arabic proverb"),
+    ("ما كل ما يلمع ذهبًا.", "All that glitters is not gold.", "مثل شائع", "Common proverb"),
+    ("خير الكلام ما قلّ ودلّ.", "The best words are few and meaningful.", "مثل عربي", "Arabic proverb"),
+    ("من سار على الدرب وصل.", "Keep walking the path and you will make progress.", "مثل عربي", "Arabic proverb"),
+    ("لا تحكم على يومك من بدايته؛ فالنهايات قد تحمل مفاجآت جميلة.", "Do not judge the day by its beginning; good things can still unfold.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("النجاح ليس محطة تصل إليها، بل عادة تبنيها كل يوم.", "Success is not only a destination; it is a habit built day by day.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("التعلم استثمار لا تضيع قيمته مع الوقت.", "Learning is an investment that keeps its value.", "حكمة تعليمية", "Learning wisdom"),
+    ("لا تقارن بدايتك بمنتصف طريق شخص آخر.", "Do not compare your beginning with someone else's middle.", "حكمة شائعة", "Common wisdom"),
+    ("الخطأ الذي تتعلم منه خطوة إلى الأمام.", "A mistake you learn from can move you forward.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("القليل المستمر يصنع فرقًا كبيرًا.", "Small, consistent efforts can make a big difference.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("اسعَ، وتعلّم، واترك للنتائج وقتها.", "Keep learning and working; give results time to grow.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("لا يشترط أن ترى الطريق كله؛ يكفي أن تعرف خطوتك التالية.", "You do not need to see the whole road; know your next step.", "حكمة تحفيزية", "Motivational wisdom"),
+]
+BUDDY_MESSAGES.extend((f"{quote} — {label}", f"{translation} — {en_label}") for quote,translation,label,en_label in BUDDY_WISDOM)
+
 if "buddy_message_index" not in st.session_state:
-    st.session_state.buddy_message_index = random.randrange(100)
+    st.session_state.buddy_message_index = random.randrange(len(BUDDY_MESSAGES))
 buddy_ar, buddy_en = BUDDY_MESSAGES[st.session_state.buddy_message_index]
 buddy_message = buddy_ar if is_ar else buddy_en
 buddy_bg = "#211E2B" if is_dark else "#FFFFFF"
@@ -1040,12 +1067,12 @@ st.markdown("""
 """,unsafe_allow_html=True)
 
 robot = '<div class="buddy-character"><div class="buddy-aura"></div><div class="buddy-antenna"></div><div class="buddy-head"><i class="buddy-eye one"></i><i class="buddy-eye two"></i><i class="buddy-cheek one"></i><i class="buddy-cheek two"></i><i class="buddy-mouth"></i></div><div class="buddy-body">J ✦</div><i class="buddy-arm one"></i><i class="buddy-arm two"></i></div>'
-buddy_html = f'<div class="buddy-card" style="direction:{buddy_direction};color:{buddy_fg};background:{buddy_bg};text-align:{buddy_align}">{robot}<div class="buddy-copy"><div class="buddy-kicker">{buddy_title} · 200 MESSAGES</div><div class="buddy-heading">{buddy_subtitle}</div><div class="buddy-speech">{safe_html(buddy_message)}</div></div></div>'
+buddy_html = f'<div class="buddy-card" style="direction:{buddy_direction};color:{buddy_fg};background:{buddy_bg};text-align:{buddy_align}">{robot}<div class="buddy-copy"><div class="buddy-kicker">{buddy_title} · {len(BUDDY_MESSAGES)} MESSAGES</div><div class="buddy-heading">{buddy_subtitle}</div><div class="buddy-speech">{safe_html(buddy_message)}</div></div></div>'
 st.markdown(buddy_html,unsafe_allow_html=True)
 bcol, ncol = st.columns([1,4])
 with bcol:
     if st.button("رسالة تانية ✨" if is_ar else "Another boost ✨",key="buddy_next"):
-        st.session_state.buddy_message_index = (st.session_state.buddy_message_index + 1) % 100
+        st.session_state.buddy_message_index = random.choice([i for i in range(len(BUDDY_MESSAGES)) if i != st.session_state.buddy_message_index])
         st.rerun()
 with ncol:
     st.caption("رسائل تشجيعية خفيفة، مش بديل عن الدعم المتخصص." if is_ar else "Light-hearted encouragement, not a substitute for professional support.")
