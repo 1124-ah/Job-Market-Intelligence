@@ -1538,73 +1538,247 @@ elif st.session_state.page == 'tutor':
     ) if advisor_options else None
 
     if selected_skill:
-        # Career Advisor is an educational tutor: do not read demand, trends,
-        # role counts, or course recommendations from the project dataset here.
-        skill_key = selected_skill.casefold()
-        if any(x in skill_key for x in ["a/b testing","ab testing","experimentation"]):
-            intro_ar = "A/B Testing أو اختبار A/B طريقة بنقارن بيها نسختين من صفحة أو منتج أو رسالة، عشان نعرف أي تغيير بيحقق نتيجة أفضل بناءً على تجربة عادلة."
-            intro_en = "A/B testing compares two versions of a page, product, or message through a controlled experiment to learn which change performs better."
-            uses_ar = "تحسين تجربة المستخدم، صفحات الهبوط، الحملات التسويقية، معدلات التسجيل والشراء."
-            uses_en = "Improving user experience, landing pages, marketing campaigns, sign-up rates, and conversions."
-            learn_ar = "حدد فرضية واضحة، اختار مقياس نجاح واحد، وزّع المستخدمين عشوائيًا، واجمع عينة كافية قبل استخلاص النتيجة."
-            learn_en = "Form a clear hypothesis, choose a success metric, randomly assign users, and collect enough data before drawing a conclusion."
-            next_ar = "Statistics • Hypothesis Testing • Experiment Design • SQL • Product Analytics"
-            next_en = "Statistics • Hypothesis Testing • Experiment Design • SQL • Product Analytics"
-            project_ar = "اختبر نسختين من صفحة تسجيل تجريبية، وقارن معدل إكمال التسجيل مع توضيح حجم العينة وحدود النتيجة."
-            project_en = "Test two versions of a sample sign-up page and compare completion rates, documenting sample size and limitations."
-        elif any(x in skill_key for x in ["python","sql","pandas","numpy","power bi","tableau","data","statistics","analytics"]):
-            intro_ar = f"{safe_html(selected_skill)} مهارة بتساعدك تتعامل مع البيانات أو تستخرج منها معنى. أهميتها بتظهر لما تستخدمها للإجابة عن سؤال واضح بدل جمع أرقام من غير هدف."
-            intro_en = f"{safe_html(selected_skill)} helps you work with data or extract meaning from it. Its value comes from using it to answer a clear question, not just collecting numbers."
-            uses_ar = "تحليل البيانات، التقارير، اكتشاف الأنماط، دعم القرارات وقياس الأداء."
-            uses_en = "Data analysis, reporting, pattern discovery, decision support, and performance measurement."
-            learn_ar = "ابدأ بالمفاهيم الأساسية، طبّق على بيانات صغيرة، اتعلم تنظيف البيانات والتحقق من النتائج، ثم اعرض استنتاجاتك."
-            learn_en = "Start with the fundamentals, practice on small datasets, learn data cleaning and validation, then communicate your findings."
-            next_ar = "SQL • Statistics • Data Cleaning • Visualization • Communication"
-            next_en = "SQL • Statistics • Data Cleaning • Visualization • Communication"
-            project_ar = "حلل بيانات عامة، اكتب 3 أسئلة، جاوب عنها برسوم واضحة، واكتب ملخصًا بالنتائج."
-            project_en = "Analyze a public dataset, define three questions, answer them with clear charts, and write a short findings summary."
-        elif any(x in skill_key for x in ["machine learning","deep learning","artificial intelligence","generative ai","llm","nlp","computer vision","tensorflow","pytorch","scikit"]):
-            intro_ar = f"{safe_html(selected_skill)} مجال من مجالات الذكاء الاصطناعي؛ فكرته بناء أنظمة تنفذ مهام تحتاج عادةً إلى تعلم أو استنتاج أو فهم."
-            intro_en = f"{safe_html(selected_skill)} is part of AI: building systems that perform tasks involving learning, inference, or understanding."
-            uses_ar = "التنبؤ، التصنيف، فهم النصوص، تحليل الصور، التوصيات والمساعدات الذكية."
-            uses_en = "Prediction, classification, language understanding, image analysis, recommendations, and intelligent assistants."
-            learn_ar = "ابدأ بالبرمجة والرياضيات المناسبة، افهم البيانات، جرّب نموذجًا بسيطًا، وتعلم تقييمه وتجنب التحيز."
-            learn_en = "Start with programming and relevant math, understand the data, try a simple model, and learn evaluation and bias checks."
-            next_ar = "Python • Probability & Statistics • Linear Algebra • Data Preparation • Model Evaluation"
-            next_en = "Python • Probability & Statistics • Linear Algebra • Data Preparation • Model Evaluation"
-            project_ar = "ابنِ نموذجًا صغيرًا لتصنيف بيانات أو نصوص، وقارن أداءه بخط أساس بسيط."
-            project_en = "Build a small model to classify data or text and compare it against a simple baseline."
-        elif any(x in skill_key for x in ["javascript","react","html","css","frontend","ui","ux","figma"]):
-            intro_ar = f"{safe_html(selected_skill)} بتساعدك تصمم أو تبني الجزء اللي المستخدم بيتعامل معاه في الموقع أو التطبيق."
-            intro_en = f"{safe_html(selected_skill)} helps you design or build the part of a website or app that users interact with."
-            uses_ar = "واجهات المواقع، لوحات التحكم، النماذج، سهولة الاستخدام والتصميم التفاعلي."
-            uses_en = "Website interfaces, dashboards, forms, usability, and interactive design."
-            learn_ar = "اتعلم الأساسيات، نفذ واجهات صغيرة، راعِ سهولة الوصول وتجربة الموبايل، واطلب ملاحظات مستخدمين."
-            learn_en = "Learn the fundamentals, build small interfaces, consider accessibility and mobile usability, and gather user feedback."
-            next_ar = "HTML • CSS • JavaScript • Responsive Design • Accessibility • Git"
-            next_en = "HTML • CSS • JavaScript • Responsive Design • Accessibility • Git"
-            project_ar = "صمم صفحة Portfolio متجاوبة واختبرها على الموبايل والكمبيوتر."
-            project_en = "Create a responsive portfolio page and test it on mobile and desktop."
+        # Educational skill encyclopedia: independent from the project dataset.
+        # Each exact skill has its own definition, practical uses, tools, prerequisites,
+        # learning route, and project idea. Language follows the app language.
+        SKILL_GUIDES = {
+            "cybersecurity": {
+                "ar": ("الأمن السيبراني هو حماية الأجهزة والشبكات والتطبيقات والبيانات من الوصول غير المصرح به والهجمات الرقمية. يجمع بين الوقاية والكشف والاستجابة والتعافي.",
+                       "حماية حسابات المستخدمين، تأمين مواقع الشركات، اكتشاف الاختراقات، تقييم الثغرات، والاستجابة للحوادث.",
+                       "Network Security • Application Security • IAM • SIEM • Incident Response • Cryptography",
+                       "ابدأ بأساسيات الشبكات وLinux وHTTP، ثم تعلّم مبادئ التهديدات والثغرات، وبعدها تدرب داخل مختبر قانوني مثل بيئة افتراضية تملكها.",
+                       "أنشئ مختبرًا محليًا آمنًا، وثبّت جهاز Linux تجريبيًا، راقب سجلاته، واكتب تقريرًا يشرح 5 مخاطر وإجراءات تخفيفها.",
+                       "Nmap لفهم الخدمات المكشوفة في مختبرك، Wireshark لتحليل حركة الشبكة، Burp Suite لاختبار تطبيقات تملك تصريحًا عليها، وSIEM لتجميع السجلات."),
+                "en": ("Cybersecurity is the practice of protecting systems, networks, applications, and data from unauthorized access and digital attacks. It combines prevention, detection, response, and recovery.",
+                       "Securing user accounts, hardening company websites, detecting intrusions, assessing vulnerabilities, and responding to security incidents.",
+                       "Network Security • Application Security • IAM • SIEM • Incident Response • Cryptography",
+                       "Start with networking, Linux, and HTTP; learn common threats and vulnerabilities; then practise only in an authorized lab or systems you own.",
+                       "Build a local lab, run a Linux test machine, review its logs, and write a report describing five risks and mitigations.",
+                       "Nmap for service discovery in your lab, Wireshark for packet analysis, Burp Suite for authorized web testing, and a SIEM for log aggregation.")
+            },
+            "python": {
+                "ar": ("Python لغة برمجة عالية المستوى وسهلة القراءة، تُستخدم لبناء البرامج والأتمتة وتحليل البيانات وتطبيقات الويب والذكاء الاصطناعي.",
+                       "أتمتة المهام، تحليل ملفات CSV، بناء APIs، تطوير تطبيقات، وتجهيز البيانات للنماذج.",
+                       "Functions • Data Structures • OOP • pandas • requests • pytest • Git",
+                       "تعلم المتغيرات والشروط والحلقات والدوال، ثم القوائم والقواميس والملفات والاستثناءات، وبعدها تقسيم المشروع إلى modules وكتابة اختبارات.",
+                       "ابنِ برنامجًا يقرأ ملف وظائف CSV وينظف القيم الناقصة ويخرج تقريرًا إحصائيًا.",
+                       "استخدم Python القياسية أولًا، ثم pandas للبيانات وpytest للاختبارات وrequests للتعامل مع HTTP.")
+                ,"en": ("Python is a readable, high-level programming language used for automation, data analysis, web applications, and AI.",
+                       "Automating repetitive work, analysing CSV files, building APIs, creating applications, and preparing model data.",
+                       "Functions • Data Structures • OOP • pandas • requests • pytest • Git",
+                       "Learn variables, conditions, loops, and functions; then collections, files, and exceptions; finally organise code into modules and tests.",
+                       "Build a script that reads a jobs CSV, cleans missing values, and produces a statistical report.",
+                       "Start with the standard library, then use pandas for data, pytest for tests, and requests for HTTP.")
+            },
+            "sql": {
+                "ar": ("SQL لغة للتعامل مع قواعد البيانات العلائقية؛ تتيح قراءة البيانات وإضافتها وتعديلها وتجميعها وربط الجداول.",
+                       "استخراج تقارير، دمج بيانات العملاء والطلبات، حساب المؤشرات، والتحقق من جودة البيانات.",
+                       "SELECT • WHERE • JOIN • GROUP BY • CTE • Window Functions • Indexes",
+                       "ابدأ بـ SELECT وWHERE وORDER BY، ثم التجميع وJOIN، وبعدها CTE والدوال التحليلية وفهم الفهارس.",
+                       "صمم قاعدة بيانات لمتجر، واربط العملاء بالطلبات، واحسب المبيعات الشهرية وأفضل المنتجات.",
+                       "جرّب PostgreSQL أو SQLite، واستخدم EXPLAIN لفهم خطة تنفيذ الاستعلام.")
+                ,"en": ("SQL is the language used to work with relational databases: querying, inserting, updating, aggregating, and joining structured data.",
+                       "Producing reports, joining customer and order data, calculating metrics, and validating data quality.",
+                       "SELECT • WHERE • JOIN • GROUP BY • CTE • Window Functions • Indexes",
+                       "Start with SELECT and filtering, then aggregation and joins, followed by CTEs, window functions, and indexes.",
+                       "Design a small shop database, join customers to orders, and calculate monthly sales and top products.",
+                       "Practise with PostgreSQL or SQLite and use EXPLAIN to understand query plans.")
+            },
+            "javascript": {
+                "ar": ("JavaScript لغة برمجة تضيف السلوك والتفاعل لصفحات الويب، وتعمل في المتصفح ويمكن استخدامها على الخادم عبر Node.js.",
+                       "التحقق من النماذج، تحديث الواجهة دون إعادة تحميل، بناء تطبيقات تفاعلية، والتواصل مع APIs.",
+                       "DOM • Events • ES6 • Async/Await • Fetch • TypeScript • Node.js",
+                       "تعلم المتغيرات والدوال والمصفوفات والكائنات، ثم DOM والأحداث، وبعدها Promises وasync/await والتعامل مع APIs.",
+                       "أنشئ لوحة مهام تحفظ البيانات محليًا وتسمح بالإضافة والتعديل والبحث.",
+                       "استخدم DevTools للتصحيح وFetch للـAPIs وNode.js عند الانتقال إلى الخادم.")
+                ,"en": ("JavaScript adds behaviour and interactivity to web pages. It runs in browsers and on servers through environments such as Node.js.",
+                       "Form validation, dynamic interfaces, interactive applications, and communication with APIs.",
+                       "DOM • Events • ES6 • Async/Await • Fetch • TypeScript • Node.js",
+                       "Learn variables, functions, arrays, and objects; then DOM and events; then promises, async/await, and API calls.",
+                       "Create a task board with local persistence, editing, adding, and search.",
+                       "Use browser DevTools for debugging, Fetch for APIs, and Node.js for server-side work.")
+            },
+            "html": {
+                "ar": ("HTML لغة ترميز تحدد هيكل ومحتوى صفحة الويب، مثل العناوين والفقرات والروابط والنماذج والجداول.",
+                       "بناء الهيكل الدلالي للصفحات والنماذج ومحتوى المواقع.",
+                       "Semantic Elements • Forms • Accessibility • SEO Basics",
+                       "تعلم العناصر الدلالية والعناوين والروابط والصور والنماذج، واهتم بتسميات الحقول وإمكانية الوصول.",
+                       "ابنِ صفحة سيرة ذاتية منظمة تحتوي أقسامًا وروابط ونموذج تواصل.",
+                       "استخدم أدوات فحص HTML وتحقق من بنية الصفحة وإمكانية الوصول.")
+                ,"en": ("HTML is the markup language that defines a web page's structure and content, including headings, links, forms, and tables.",
+                       "Creating semantic page structure, forms, and website content.",
+                       "Semantic Elements • Forms • Accessibility • SEO Basics",
+                       "Learn semantic elements, headings, links, images, and forms; pay attention to labels and accessibility.",
+                       "Build a structured CV page with sections, links, and a contact form.",
+                       "Validate markup and inspect accessibility with browser tools.")
+            },
+            "css": {
+                "ar": ("CSS لغة تنسيق تتحكم في مظهر صفحات الويب: الألوان والخطوط والمسافات والتخطيط والاستجابة لأحجام الشاشات.",
+                       "تصميم واجهات متناسقة، تخطيطات Grid وFlexbox، وتحسين تجربة الهاتف.",
+                       "Box Model • Flexbox • Grid • Responsive Design • Variables • Animations",
+                       "افهم Box Model ثم Selectors وFlexbox وGrid، وبعدها Media Queries والمتغيرات والتصميم المتجاوب.",
+                       "حوّل صفحة HTML بسيطة إلى صفحة Portfolio متجاوبة مع الهاتف.",
+                       "استخدم DevTools لفحص CSS وتحديد سبب تعارض القواعد.")
+                ,"en": ("CSS controls the presentation of web pages: colours, typography, spacing, layout, and responsive behaviour.",
+                       "Consistent interfaces, Grid and Flexbox layouts, and mobile-friendly experiences.",
+                       "Box Model • Flexbox • Grid • Responsive Design • Variables • Animations",
+                       "Understand the box model and selectors, then Flexbox and Grid, followed by media queries and responsive design.",
+                       "Turn a basic HTML page into a responsive portfolio.",
+                       "Use browser DevTools to inspect styles and diagnose cascading conflicts.")
+            },
+            "machine learning": {
+                "ar": ("Machine Learning فرع من الذكاء الاصطناعي يعلّم النظام اكتشاف أنماط من أمثلة البيانات ليجري تنبؤًا أو تصنيفًا دون كتابة قاعدة ثابتة لكل حالة.",
+                       "توقع الأسعار، تصنيف الرسائل، اكتشاف الاحتيال، تقسيم العملاء، وأنظمة التوصية.",
+                       "Python • Statistics • Feature Engineering • scikit-learn • Model Evaluation",
+                       "ابدأ بالإحصاء وPython وتنظيف البيانات، ثم تعلم train/test split والانحدار والتصنيف ومقاييس التقييم.",
+                       "درّب نموذجًا لتوقع فئة إعلان وظيفة، وقارن أداءه بخط أساس بسيط.",
+                       "استخدم pandas للتحضير وscikit-learn للتدريب وMatplotlib لتفسير النتائج.")
+                ,"en": ("Machine Learning is an AI field in which systems learn patterns from examples to make predictions or classifications rather than relying on a hand-written rule for every case.",
+                       "Price prediction, message classification, fraud detection, customer segmentation, and recommendation systems.",
+                       "Python • Statistics • Feature Engineering • scikit-learn • Model Evaluation",
+                       "Start with statistics, Python, and data cleaning; then learn train/test splits, regression, classification, and evaluation metrics.",
+                       "Train a model to classify job ads and compare it with a simple baseline.",
+                       "Use pandas for preparation, scikit-learn for modelling, and Matplotlib for result interpretation.")
+            },
+            "deep learning": {
+                "ar": ("Deep Learning فرع من تعلم الآلة يستخدم شبكات عصبية متعددة الطبقات لتعلم تمثيلات معقدة من البيانات.",
+                       "فهم الصور والصوت والنصوص، الترجمة، والتعرف على الأنماط المعقدة.",
+                       "Neural Networks • Backpropagation • PyTorch • TensorFlow • GPUs",
+                       "تعلم أساسيات الجبر الخطي والاحتمالات، ثم perceptrons وbackpropagation، وبعدها درّب شبكة صغيرة وافهم overfitting.",
+                       "درّب شبكة بسيطة لتصنيف صور مجموعة بيانات تعليمية، واعرض منحنيات التدريب والتحقق.",
+                       "ابدأ بـPyTorch أو TensorFlow مع مجموعة بيانات صغيرة قبل استخدام GPU.")
+                ,"en": ("Deep Learning is a branch of machine learning that uses multi-layer neural networks to learn complex representations from data.",
+                       "Image, audio, and text understanding, translation, and complex pattern recognition.",
+                       "Neural Networks • Backpropagation • PyTorch • TensorFlow • GPUs",
+                       "Learn linear algebra and probability, then perceptrons and backpropagation; train a small network and study overfitting.",
+                       "Train a small neural network on an educational image dataset and plot training and validation curves.",
+                       "Start with PyTorch or TensorFlow on a small dataset before using a GPU.")
+            },
+            "nlp": {
+                "ar": ("معالجة اللغة الطبيعية (NLP) مجال يجعل الحاسوب يتعامل مع اللغة البشرية نصًا أو كلامًا، من خلال التحليل والاستخراج والتصنيف.",
+                       "تحليل المشاعر، تصنيف النصوص، استخراج الكيانات والمهارات، البحث، والتلخيص.",
+                       "Tokenization • Normalization • N-grams • Embeddings • Transformers",
+                       "ابدأ بتنظيف النصوص وتقسيمها وتطبيعها، ثم جرّب TF-IDF والتصنيف، وبعدها embeddings وTransformers.",
+                       "ابنِ مستخرجًا بسيطًا للمهارات من إعلانات وظائف، وقِس precision وrecall على عينة راجعتها يدويًا.",
+                       "استخدم spaCy أو NLTK للأساسيات وHugging Face للنماذج الحديثة.")
+                ,"en": ("Natural Language Processing enables computers to work with human language through text and speech analysis, extraction, and classification.",
+                       "Sentiment analysis, text classification, entity and skill extraction, search, and summarisation.",
+                       "Tokenization • Normalization • N-grams • Embeddings • Transformers",
+                       "Start with cleaning, tokenisation, and normalisation; try TF-IDF and classification; then explore embeddings and transformers.",
+                       "Build a basic skill extractor for job ads and measure precision and recall on a manually reviewed sample.",
+                       "Use spaCy or NLTK for fundamentals and Hugging Face for modern models.")
+            },
+            "power bi": {
+                "ar": ("Power BI منصة ذكاء أعمال من Microsoft لتحويل مصادر البيانات إلى نماذج وتقارير ولوحات تفاعلية تساعد على فهم مؤشرات الأداء.",
+                       "تقارير المبيعات والموارد البشرية والعمليات، متابعة KPIs، وتحليل الأداء عبر الفلاتر.",
+                       "Power Query • Data Modeling • DAX • Relationships • Visuals",
+                       "تعلم استيراد البيانات وتنظيفها في Power Query، ثم العلاقات ونموذج النجمة، وبعدها DAX وتصميم التقارير.",
+                       "أنشئ لوحة مبيعات تعرض الإيرادات والنمو وأفضل المنتجات مع فلاتر زمنية.",
+                       "استخدم Power Query للتحضير وDAX للمقاييس، ولا تخلط بين measure وcalculated column.")
+                ,"en": ("Power BI is Microsoft's business-intelligence platform for turning data sources into models, reports, and interactive dashboards.",
+                       "Sales, HR, and operations reporting; KPI monitoring; and filtered performance analysis.",
+                       "Power Query • Data Modeling • DAX • Relationships • Visuals",
+                       "Learn importing and cleaning in Power Query, then relationships and star schemas, followed by DAX and report design.",
+                       "Create a sales dashboard with revenue, growth, top products, and date filters.",
+                       "Use Power Query for preparation and DAX for measures; understand measures versus calculated columns.")
+            },
+            "docker": {
+                "ar": ("Docker منصة لحزم التطبيق واعتمادياته داخل Containers معزولة نسبيًا، لتقليل اختلاف بيئة التشغيل بين جهاز المطور والخادم.",
+                       "توحيد بيئة التطوير والاختبار والنشر وتشغيل الخدمات المتعددة.",
+                       "Images • Containers • Dockerfile • Volumes • Networks • Compose",
+                       "تعلم الفرق بين image وcontainer، واكتب Dockerfile، وافهم ports وvolumes وnetworks ثم Docker Compose.",
+                       "حوّل تطبيق ويب صغيرًا إلى container واربطه بقاعدة بيانات محلية باستخدام Compose.",
+                       "استخدم Docker CLI وDocker Compose، وراجع السجلات وحالة الحاويات عند حدوث خطأ.")
+                ,"en": ("Docker packages an application and its dependencies into containers, helping reduce differences between development and server environments.",
+                       "Consistent development, testing, deployment, and running multi-service applications.",
+                       "Images • Containers • Dockerfile • Volumes • Networks • Compose",
+                       "Understand images versus containers, write a Dockerfile, then learn ports, volumes, networks, and Compose.",
+                       "Containerise a small web app and connect it to a local database with Compose.",
+                       "Use the Docker CLI and Compose; inspect logs and container status when debugging.")
+            },
+            "git": {
+                "ar": ("Git نظام لإدارة إصدارات الملفات، يسجل تاريخ التعديلات ويساعد أكثر من مطور على التعاون والرجوع إلى نسخ سابقة.",
+                       "تتبع تغييرات الكود، إنشاء فروع للميزات، مراجعة التعديلات، وحل التعارضات.",
+                       "Repository • Commit • Branch • Merge • Rebase • Pull Request",
+                       "تعلم status وadd وcommit وlog، ثم branch وmerge وremote وpull request، وتدرب على حل تعارض بسيط.",
+                       "ابدأ مستودعًا لمشروع صغير، أنشئ فرع ميزة، ادمجه، واكتب README واضحًا.",
+                       "استخدم Git CLI أو واجهة GitHub، واجعل رسائل commit تصف التغيير.")
+                ,"en": ("Git is a version-control system that records file changes and helps developers collaborate and return to earlier versions.",
+                       "Tracking code changes, feature branches, reviewing changes, and resolving conflicts.",
+                       "Repository • Commit • Branch • Merge • Rebase • Pull Request",
+                       "Learn status, add, commit, and log; then branches, merges, remotes, and pull requests; practise resolving a conflict.",
+                       "Create a repository for a small project, build a feature branch, merge it, and write a clear README.",
+                       "Use the Git CLI or GitHub interface and write descriptive commit messages.")
+            },
+            "figma": {
+                "ar": ("Figma أداة تصميم تعاونية لواجهات وتجارب المستخدم، تتيح رسم الشاشات وبناء المكونات والنماذج التفاعلية ومشاركتها.",
+                       "تصميم تطبيقات ومواقع، إعداد design systems، اختبار تدفقات الاستخدام، وتسليم المواصفات للمطورين.",
+                       "Frames • Components • Auto Layout • Variants • Prototyping • Design Systems",
+                       "ابدأ بالـFrames والطبقات والمحاذاة، ثم Auto Layout والمكونات والمتغيرات، وبعدها Prototype ومبادئ سهولة الاستخدام.",
+                       "صمم تدفق تسجيل دخول وتسجيل حساب لتطبيق، مع حالات الخطأ والنجاح ونسخة للموبايل.",
+                       "استخدم Figma components لإعادة الاستخدام وPrototype لاختبار التدفق قبل البرمجة.")
+                ,"en": ("Figma is a collaborative interface and experience-design tool for creating screens, reusable components, interactive prototypes, and handoffs.",
+                       "Designing apps and websites, building design systems, testing user flows, and handing specifications to developers.",
+                       "Frames • Components • Auto Layout • Variants • Prototyping • Design Systems",
+                       "Start with frames, layers, and alignment; learn Auto Layout and components; then prototyping and usability principles.",
+                       "Design a sign-in and registration flow, including error and success states for mobile.",
+                       "Use components for reuse and prototypes to test flows before implementation.")
+            }
+        }
+        skill_key = selected_skill.casefold().strip()
+        guide = SKILL_GUIDES.get(skill_key)
+        lang = "ar" if is_ar else "en"
+        if guide:
+            intro_line, uses_line, next_line, learn_line, project_line, tools_line = guide[lang]
         else:
-            intro_ar = f"{safe_html(selected_skill)} مهارة متخصصة؛ بتفيدك لما تفهم المشكلة اللي بتحلها وتعرف تستخدمها في سياق عملي."
-            intro_en = f"{safe_html(selected_skill)} is a specialist skill. It becomes useful when you understand the problem it solves and apply it in a practical context."
-            uses_ar = "الاستخدامات بتختلف حسب المجال والدور الوظيفي؛ ركز على المشكلة وسياق التطبيق."
-            uses_en = "Use cases vary by field and role; focus on the problem and its application context."
-            learn_ar = "ابدأ بالمفاهيم الأساسية، راجع التوثيق الرسمي، نفذ تمارين صغيرة، ثم طبّقها في مشروع متكامل."
-            learn_en = "Start with the fundamentals, read the official documentation, complete small exercises, then apply them in an end-to-end project."
-            next_ar = "Fundamentals • Problem Solving • Related Tools • Communication • Portfolio"
-            next_en = "Fundamentals • Problem Solving • Related Tools • Communication • Portfolio"
-            project_ar = "نفذ مشروعًا صغيرًا يحل مشكلة حقيقية، ووثق خطواتك والقرارات اللي أخدتها."
-            project_en = "Build a small project that solves a real problem and document your process and decisions."
+            # Skill-specific fallback: explain the selected skill in its actual domain
+            # rather than presenting the same generic paragraph for every unknown entry.
+            domain_rules = [
+                (["security","penetration","ethical hacking","owasp","siem","cryptography","vulnerability","wireshark","burp","iam","incident response"], "security"),
+                (["data","analytics","statistics","tableau","numpy","pandas","excel","database","postgres","mongodb","etl","spark","hadoop"], "data"),
+                (["marketing","seo","content","advertising","social media","google ads","facebook","crm"], "business"),
+                (["design","ux","ui","photoshop","illustrator","figma","blender","3d"], "design"),
+                (["cloud","aws","azure","google cloud","kubernetes","terraform","linux","network","tcp/ip","dns","nginx","jenkins","devops"], "infrastructure"),
+                (["react","angular","vue","node","django","flask","fastapi","html","css","frontend","backend","api"], "software"),
+                (["robot","arduino","embedded","iot","fpga","verilog","vhdl","raspberry"], "embedded"),
+                (["sales","project management","product management","business analysis","financial","communication","leadership"], "business")
+            ]
+            domain = next((d for keys,d in domain_rules if any(k in skill_key for k in keys)), "software")
+            domain_content = {
+                "security": (
+                    ("مهارة ضمن الأمن السيبراني تركّز على فهم سطح الهجوم وتقليل المخاطر وحماية الأنظمة. حدّد نوعها: شبكة أم تطبيق أم هوية أم مراقبة.", "تقييم المخاطر، تقوية الإعدادات، اكتشاف النشاط غير الطبيعي، وتوثيق المعالجة.", "Networking • Linux • HTTP • Security Fundamentals • Risk Assessment", "ابدأ بالشبكات وLinux ومبادئ السرية والسلامة والتوافر، ثم تدرب في مختبر مصرح به ووثّق النتائج.", "نفّذ مراجعة أمنية لمختبر تملكه، وسجّل الملاحظة والخطر والأثر والمعالجة.", "الأدوات تختلف حسب التخصص؛ قد تشمل Wireshark أو أدوات فحص الإعدادات أو منصات SIEM."),
+                    ("A skill in cybersecurity focused on understanding attack surfaces, reducing risk, and protecting systems. Its precise scope may be network, application, identity, or monitoring security.", "Risk assessment, secure configuration, anomaly detection, and documenting remediation.", "Networking • Linux • HTTP • Security Fundamentals • Risk Assessment", "Learn networking, Linux, and confidentiality/integrity/availability, then practise in an authorized lab and document findings.", "Review a lab system you own and record each finding, risk, impact, and mitigation.", "Tools depend on the specialty and may include Wireshark, configuration scanners, or SIEM platforms.")
+                ),
+                "data": (
+                    (f"{safe_html(selected_skill)} مهارة في مجال البيانات. دورها يرتبط بتحويل البيانات الخام إلى معلومات قابلة للفحص أو التحليل أو دعم القرار، بحسب الأداة أو التقنية المحددة.", "استيراد البيانات وتنظيمها والتحقق من جودتها وتحليلها وعرض النتائج.", "Data Types • Data Quality • SQL • Statistics • Visualization", "حدد نوع البيانات التي تتعامل معها، تعلم صيغها وطرق التحقق من الجودة، ثم طبق عمليات صغيرة على بيانات حقيقية أو عامة.", "حلل مجموعة بيانات عامة، واكتب سؤالًا واضحًا، ونفذ خطوات التحضير والتحليل واعرض النتيجة.", "اختر الأداة وفق المهمة: SQL للاستعلام، Python للتحليل، وأداة BI للتقارير."),
+                    (f"{safe_html(selected_skill)} is a data skill used to turn raw information into something that can be inspected, analysed, or used in decisions, depending on the specific tool or technique.", "Importing, organising, validating, analysing, and communicating data.", "Data Types • Data Quality • SQL • Statistics • Visualization", "Identify the data types involved, learn their formats and quality checks, then practise on a small public dataset.", "Analyse a public dataset, define a question, perform preparation and analysis, and present the result.", "Choose tools by task: SQL for queries, Python for analysis, and a BI tool for reporting.")
+                ),
+                "business": (
+                    (f"{safe_html(selected_skill)} مهارة أعمال تساعد على تنظيم نشاط أو قرار أو تواصل داخل المؤسسة. قيمتها تظهر عندما تربطها بهدف قابل للقياس واحتياج واضح للمستخدم أو العميل.", "تحسين العمليات، فهم احتياجات العملاء، متابعة الأهداف، وتنسيق القرارات بين الفرق.", "Business Fundamentals • Metrics • Research • Communication • Documentation", "ابدأ بمفاهيم المجال ومؤشراته، ادرس حالة عملية، ثم تدرب على توثيق قرارك وقياس أثره.", "اختر حالة لشركة افتراضية، حلل المشكلة، اقترح إجراءً، وحدد مؤشرًا لقياس النجاح.", "استخدم أدوات التوثيق والتحليل المناسبة لطبيعة الدور، ولا تعتمد على الأداة بدل فهم العملية."),
+                    (f"{safe_html(selected_skill)} is a business skill used to organise an activity, decision, or communication inside an organisation. Its value comes from connecting it to a measurable goal and a real user or customer need.", "Improving processes, understanding customers, tracking objectives, and coordinating decisions across teams.", "Business Fundamentals • Metrics • Research • Communication • Documentation", "Learn the field's core concepts and metrics, study a practical case, then practise documenting and measuring a decision.", "Choose a fictional company case, analyse a problem, recommend an action, and define a success metric.", "Use documentation and analysis tools that fit the role; tools do not replace process knowledge.")
+                ),
+                "design": (
+                    (f"{safe_html(selected_skill)} مهارة تصميم تهتم بتشكيل تجربة أو مادة بصرية واضحة تخدم هدفًا محددًا. يجب أن توازن بين احتياج المستخدم والوضوح والاتساق.", "تصميم الشاشات أو المواد البصرية، بناء الأنماط، وتحسين وضوح المحتوى وسهولة استخدامه.", "Visual Hierarchy • Typography • Layout • Accessibility • User Feedback", "ادرس مبادئ التكوين والتباين والمحاذاة، حلل أمثلة جيدة، ثم أنشئ نسخًا أولية واختبرها مع مستخدمين.", "أعد تصميم شاشة أو مادة موجودة، واشرح المشكلة والقرارات التصميمية قبل وبعد.", "اختر برنامج التصميم وفق المخرج المطلوب، واستخدم ملفات المصدر ونظام مكونات منظمًا."),
+                    (f"{safe_html(selected_skill)} is a design skill for shaping a clear visual or user experience around a specific goal. It balances user needs, clarity, and consistency.", "Designing screens or visual assets, creating patterns, and improving clarity and usability.", "Visual Hierarchy • Typography • Layout • Accessibility • User Feedback", "Study composition, contrast, and alignment; analyse strong examples; then prototype and test with users.", "Redesign a screen or visual asset and explain the problem and design decisions before and after.", "Choose the design application based on the output and keep source files and components organised.")
+                ),
+                "infrastructure": (
+                    (f"{safe_html(selected_skill)} مهارة بنية تحتية وتشغيل تساعد على تجهيز الأنظمة أو الشبكات أو الخدمات لتعمل بصورة مستقرة وآمنة وقابلة للتوسع.", "إعداد البيئات، أتمتة التشغيل، مراقبة الأداء، وإدارة الاعتمادية والأمان.", "Linux • Networking • Scripting • Monitoring • Security • Documentation", "ابدأ بأنظمة التشغيل والشبكات، ثم تعلم إعداد الخدمة ومراقبتها، وبعدها الأتمتة وإدارة الأعطال.", "شغّل خدمة تجريبية، راقب مواردها وسجلاتها، واكتب خطوات إعادة تشغيلها واستعادة الخدمة.", "الأدوات تختلف حسب التقنية؛ استخدم بيئة افتراضية أو سحابية تجريبية مع مراقبة وسجلات.")
+                    ,(f"{safe_html(selected_skill)} is an infrastructure and operations skill for preparing systems, networks, or services to run reliably, securely, and at scale.", "Environment setup, operational automation, performance monitoring, reliability, and security.", "Linux • Networking • Scripting • Monitoring • Security • Documentation", "Start with operating systems and networking, then service configuration and monitoring, followed by automation and troubleshooting.", "Run a test service, monitor its resources and logs, and document restart and recovery steps.", "Tools depend on the technology; practise in a sandbox or test cloud environment with monitoring and logs.")
+                ),
+                "software": (
+                    (f"{safe_html(selected_skill)} مهارة تطوير برمجيات تُستخدم لبناء جزء محدد من تطبيق أو نظام. لفهمها جيدًا، اربط المفاهيم الأساسية بمهمة عملية واختبر الناتج.", "بناء وظائف تطبيقات، ربط المكونات، معالجة مدخلات المستخدم، والتكامل مع خدمات أخرى.", "Programming Fundamentals • Data Structures • APIs • Git • Testing", "افهم دور التقنية داخل التطبيق، نفذ مثالًا صغيرًا، تعلم قراءة التوثيق وتصحيح الأخطاء، ثم أضف اختبارات.", "ابنِ تطبيقًا صغيرًا يستخدم التقنية في وظيفة واضحة، ووثق طريقة التشغيل والاختبارات.", "استخدم الأدوات الرسمية الخاصة بالتقنية وGit لإدارة التغييرات.")
+                    ,(f"{safe_html(selected_skill)} is a software-development skill used to build a particular part of an application or system. Learn it by connecting its concepts to a practical task and testing the result.", "Building application features, connecting components, handling user input, and integrating services.", "Programming Fundamentals • Data Structures • APIs • Git • Testing", "Understand the technology's role in an application, build a small example, learn its documentation and debugging, then add tests.", "Build a small app feature using the technology and document setup and tests.", "Use the technology's official tooling and Git to manage changes.")
+                ),
+                "embedded": (
+                    (f"{safe_html(selected_skill)} مهارة في الأنظمة المضمنة أو الأجهزة المتصلة، حيث يتفاعل البرنامج مع عتاد فعلي وقيود مثل الذاكرة والطاقة والزمن.", "التحكم في الحساسات والمشغلات، قراءة الإشارات، وأتمتة أجهزة أو منتجات ذكية.", "C/C++ • Electronics • Microcontrollers • Communication Protocols • Debugging", "ابدأ بأساسيات الكهرباء والمنطق الرقمي والبرمجة، ثم افهم المتحكمات والمداخل والمخارج وبروتوكولات الاتصال.", "اقرأ قيمة حساس بمتحكم دقيق، اعرضها، ثم وثق التوصيلات وسلوك النظام عند الخطأ.", "استخدم لوحة تطوير تعليمية وأدوات Serial Monitor وبيئة المحاكاة قبل توصيل دوائر عالية القدرة."),
+                    (f"{safe_html(selected_skill)} belongs to embedded or connected-device engineering, where software interacts with physical hardware under memory, power, and timing constraints.", "Controlling sensors and actuators, reading signals, and automating smart devices or products.", "C/C++ • Electronics • Microcontrollers • Communication Protocols • Debugging", "Learn basic electronics, digital logic, and programming, then microcontrollers, I/O, and communication protocols.", "Read a sensor with a microcontroller, display the value, and document wiring and failure behaviour.", "Use an educational development board, serial tools, and simulation before working with high-power circuits.")
+                )
+            }
+            intro_line, uses_line, next_line, learn_line, project_line, tools_line = domain_content[domain][0 if is_ar else 1]
+
         question_line = f"بتسأل عن {safe_html(selected_skill)} ليه بقى؟ 😄" if is_ar else f"Curious about {safe_html(selected_skill)}? Here's why it matters! 😄"
-        answer_line = intro_ar if is_ar else intro_en
-        uses_line = uses_ar if is_ar else uses_en
-        learn_line = learn_ar if is_ar else learn_en
-        next_line = next_ar if is_ar else next_en
-        project_line = project_ar if is_ar else project_en
         course_line = (f"🧭 بتستخدم في: {uses_line}" if is_ar else f"🧭 Common uses: {uses_line}")
-        trend_label = "معلومة تعليمية عامة · بدون تحليل Dataset" if is_ar else "Educational guidance · Independent of project data"
-        trend_color = "#8ED6B5"
+        trend_label = "محتوى تعليمي مستقل عن بيانات المشروع" if is_ar else "Educational content independent of project data"
         advisor_direction = "rtl" if is_ar else "ltr"
         advisor_align = "right" if is_ar else "left"
         advisor_card = (
@@ -1614,12 +1788,13 @@ elif st.session_state.page == 'tutor':
             f'<div class="advisor-tie"></div><div class="advisor-hand"></div></div></div>'
             f'<div class="advisor-dialogue"><div class="advisor-kicker">{"مستشارك المهني" if is_ar else "CAREER ADVISOR"} · ✨</div>'
             f'<div class="advisor-question">{question_line}</div>'
-            f'<div class="advisor-answer">{answer_line}</div>'
+            f'<div class="advisor-answer">{intro_line}</div>'
             f'<div class="advisor-course">{course_line}</div>'
+            f'<div class="advisor-answer"><b>{"أدوات وتقنيات مرتبطة:" if is_ar else "Related tools & concepts:"}</b> {tools_line}</div>'
             f'<div class="advisor-answer"><b>{"تتعلمها إزاي؟" if is_ar else "How to learn it:"}</b> {learn_line}</div>'
-            f'<div class="advisor-answer"><b>{"مهارات تكملها:" if is_ar else "Skills to learn alongside it:"}</b> {next_line}</div>'
+            f'<div class="advisor-answer"><b>{"مهارات تكملها:" if is_ar else "Complementary skills:"}</b> {next_line}</div>'
             f'<div class="advisor-course"><b>{"فكرة مشروع:" if is_ar else "Project idea:"}</b> {project_line}</div>'
-            f'<div class="advisor-trend" style="color:{trend_color}">● {safe_html(trend_label)}</div></div></div>'
+            f'<div class="advisor-trend" style="color:#8ED6B5">● {safe_html(trend_label)}</div></div></div>'
         )
         st.markdown("""
         <style>
