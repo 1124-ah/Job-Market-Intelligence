@@ -1013,6 +1013,40 @@ BUDDY_WISDOM = [
     ("اسعَ، وتعلّم، واترك للنتائج وقتها.", "Keep learning and working; give results time to grow.", "حكمة تحفيزية", "Motivational wisdom"),
     ("لا يشترط أن ترى الطريق كله؛ يكفي أن تعرف خطوتك التالية.", "You do not need to see the whole road; know your next step.", "حكمة تحفيزية", "Motivational wisdom"),
 ]
+
+# A broader quote bank: mix practical encouragement, proverbs, and attributed quotations.
+# Attribution is deliberately cautious; uncertain quotations are labelled as commonly attributed.
+BUDDY_WISDOM.extend([
+    ("خير جليس في الزمان كتاب.", "A good book is a timeless companion.", "مثل عربي", "Arabic proverb"),
+    ("لكل مجتهد نصيب.", "Diligent effort has its share of reward.", "مثل عربي", "Arabic proverb"),
+    ("في التأني السلامة، وفي العجلة الندامة.", "Care brings safety; haste can bring regret.", "مثل عربي", "Arabic proverb"),
+    ("لا تستصغر خطوة؛ فكل طريق طويل مكوّن من خطوات.", "Never dismiss a small step; every long road is made of steps.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("من عرف هدفه هان عليه الطريق.", "A clear purpose makes the road easier to travel.", "حكمة شائعة", "Common wisdom"),
+    ("العلم بلا عمل كشجرة بلا ثمر.", "Knowledge without practice is like a tree without fruit.", "حكمة شائعة", "Common wisdom"),
+    ("لا تنتظر الفرصة، اصنع استعدادك لها.", "Do not wait for opportunity; prepare yourself for it.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("كل محاولة تعلّمك شيئًا، حتى التي لا تنجح.", "Every attempt teaches you something, even the ones that fail.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("النجاح يحتاج صبرًا أكثر مما يحتاج ضجيجًا.", "Success often needs patience more than noise.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("ابدأ بما تعرفه، وتعلّم ما لا تعرفه أثناء الطريق.", "Start with what you know, and learn what you do not along the way.", "حكمة تعليمية", "Learning wisdom"),
+    ("لا تجعل خوفك من البداية يحرمك متعة التقدم.", "Do not let fear of starting rob you of the joy of progress.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("المهارة لا تُولد كاملة؛ تصنعها الممارسة.", "Skill is not born complete; practice builds it.", "حكمة تعليمية", "Learning wisdom"),
+    ("أفضل وقت لتزرع شجرة كان منذ زمن، وثاني أفضل وقت هو الآن.", "The best time to plant a tree was long ago; the second-best time is now.", "مثل شائع", "Common proverb"),
+    ("إذا ضاقت بك فكرة، وسّع سؤالك.", "When an idea feels stuck, widen the question.", "حكمة إبداعية", "Creative wisdom"),
+    ("لا تخشَ أن تتعلم ببطء؛ اخشَ أن تتوقف عن التعلم.", "Do not fear learning slowly; fear stopping altogether.", "حكمة تعليمية", "Learning wisdom"),
+    ("التركيز أن تقول لا للأشياء الكثيرة لتقول نعم لما يهم.", "Focus means saying no to many things so you can say yes to what matters.", "حكمة شائعة", "Common wisdom"),
+    ("كل خبير كان يومًا مبتدئًا.", "Every expert was once a beginner.", "حكمة شائعة", "Common wisdom"),
+    ("لا تقِس تقدمك بعدد الساعات فقط، بل بما أصبحت تستطيع فعله.", "Measure progress not only in hours, but in what you can now do.", "حكمة تعليمية", "Learning wisdom"),
+    ("اجعل فضولك أكبر من خوفك من الخطأ.", "Let your curiosity be greater than your fear of mistakes.", "حكمة تحفيزية", "Motivational wisdom"),
+    ("الفكرة الجيدة تحتاج تنفيذًا، والتنفيذ الجيد يحتاج مراجعة.", "A good idea needs execution; good execution needs review.", "حكمة عملية", "Practical wisdom"),
+    ("The secret of getting ahead is getting started.", "سر التقدم هو أن تبدأ.", "منسوبة إلى مارك توين", "Commonly attributed to Mark Twain"),
+    ("It always seems impossible until it's done.", "يبدو الأمر مستحيلًا حتى يتم إنجازه.", "منسوبة إلى نيلسون مانديلا", "Commonly attributed to Nelson Mandela"),
+    ("The only way to do great work is to love what you do.", "الطريقة لتقديم عمل عظيم هي أن تحب ما تفعله.", "ستيف جوبز", "Steve Jobs"),
+    ("Stay hungry. Stay foolish.", "ابقَ متعطشًا للمعرفة، ولا تفقد جرأة التجربة.", "ستيف جوبز", "Steve Jobs"),
+    ("It does not matter how slowly you go as long as you do not stop.", "لا يهم كم تسير ببطء ما دمت لا تتوقف.", "منسوبة إلى كونفوشيوس", "Commonly attributed to Confucius"),
+    ("Well done is better than well said.", "الفعل المتقن أفضل من الكلام الجميل.", "بنجامين فرانكلين", "Benjamin Franklin"),
+    ("Learning never exhausts the mind.", "التعلم لا يُنهك العقل؛ بل يوسّع آفاقه.", "ليوناردو دافنشي", "Leonardo da Vinci"),
+    ("Great things are done by a series of small things brought together.", "الأشياء العظيمة تُبنى من خطوات صغيرة تجتمع معًا.", "منسوبة إلى فنسنت فان جوخ", "Commonly attributed to Vincent van Gogh"),
+])
+
 BUDDY_MESSAGES.extend((f"{quote} — {label}", f"{translation} — {en_label}") for quote,translation,label,en_label in BUDDY_WISDOM)
 
 if "buddy_message_index" not in st.session_state:
