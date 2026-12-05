@@ -1,73 +1,109 @@
-# Egypt Digital Economy: Job Market Intelligence & Career Recommendation Platform
+# JobPulse — Egypt Digital Job-Market Intelligence
 
-A data science project that analyses digital-economy job ads in Egypt (IT, marketing, design, project management and digital-industry roles) and turns them into a tool that answers four questions:
+**DEPI Track:** AI & Data Science
 
-1. What skills does the market ask for?
-2. Which roles fit me?
-3. What skills am I missing?
-4. What should I learn next?
+JobPulse is a data science project that analyzes digital-economy job advertisements in Egypt and turns job-market data into practical career insights. It helps users explore demanded skills, discover suitable job roles, identify skill gaps, and find related learning opportunities.
 
-**Live demo:** _add your Streamlit link here after deployment_
+> **Data note:** JobPulse is an analytical project based on historical and snapshot datasets. It is **not** a live feed of current vacancies and should not be used as a source of current job availability or salary guarantees.
 
-## What is inside the app
+## What JobPulse includes
 
-| Tab | What it does |
-|---|---|
-| Overview | Key numbers and findings, with the data caveats |
-| Market Explorer | Filter by category, city and career level: top tools, top skills, ads per month, salary, experience |
-| Skill Trends | Skills that rose or fell between 2014 and 2016, and tools that climbed the ranking in the recent snapshot |
-| Career Advisor | Enter your skills and experience: roles that fit, skill gap, courses to take, jobs to apply to |
-| Methodology & Limits | Method, test results and limitations |
+- **Overview:** Key project indicators and high-level market findings.
+- **Market Explorer:** Explore job advertisements by category, city, and career level, including skills, tools, experience, and salary information where available.
+- **Skill Trends:** Compare historical skill rankings and the later employer-tag snapshot, while accounting for differences in collection methods.
+- **Career Intelligence:** Match a user's skills to job and role profiles, highlight skill gaps, and surface related jobs and courses using the project datasets.
+- **AI Career Tutor:** A separate educational skill-learning experience. It explains skills and learning concepts independently of the job-market dataset.
+- **Methodology & Limits:** Review the analytical approach, model evaluation, and known data limitations.
 
-## Data
+## Data sources
 
-| Source | Content | Use |
+| Source | Dataset details | Project use |
 |---|---|---|
-| Wuzzuf job posts sample (Kaggle) | About 21,850 ads, Jan 2014 - May 2016. 11,302 ads are in the digital-economy scope | Main job sample, skills extracted from ad text |
-| Wuzzuf recent jobs (Kaggle) | 2,533 ads with employer skill tags and no dates. 1,390 are in scope | Recent snapshot and job recommendations |
-| O*NET 31.0 Technology Skills | About 8,800 technologies with categories | Dictionary of tools and technologies |
-| Coursera courses and skills (Kaggle) | 3,404 rows, 2,792 unique courses | Learning path |
-| O*NET Essential Skills | 910 occupations x 10 general skills | Cleaned but not used in the current recommendations |
+| Wuzzuf historical job-post sample (Kaggle) | About 21,850 ads from January 2014 to May 2016; 11,302 are in the digital-economy scope | Main historical job sample and skill extraction |
+| Wuzzuf recent-jobs snapshot (Kaggle) | 2,533 ads; 1,390 are in scope; no dates are available | Employer-tag snapshot and job recommendations |
+| O*NET 31.0 Technology Skills | About 8,800 technologies | Technology and skill vocabulary |
+| Coursera courses and skills (Kaggle) | 3,404 rows and 2,792 unique courses | Course matching and learning paths |
+| O*NET Essential Skills | 910 occupations × 10 general skills | Cleaned as a supporting dataset; not used in current recommendations |
 
-The datasets are not redistributed in full. This repository only contains the processed files the app needs. See each Kaggle dataset page for its own license.
+The repository includes the processed CSV files required by the dashboard under data/processed/. The original source datasets are not redistributed in full; refer to their source pages and licenses for access and usage terms.
 
-## Method
+## Data and modeling workflow
 
-Each step is a notebook, run in order:
+The analysis notebooks are intended to be followed in this order:
 
-| Notebook | Step |
+1. **01_data_cleaning.ipynb** — clean the source datasets, standardize city names, remove HTML and duplicates, and define the digital-economy scope.
+2. **02_eda.ipynb** — explore job-ad patterns across time, categories, cities, experience, and salary.
+3. **03_skills_extraction.ipynb** — build a shared skill vocabulary and extract skills from job-ad text.
+4. **04_market_analysis.ipynb** — analyze skills by category and city, tool combinations, salary by skill, and skill trends.
+5. **05_modeling.ipynb** — build and evaluate job-category classification, role profiles, job recommendations, skill-gap analysis, and learning-path matching.
+6. **app.py** — run the Streamlit dashboard.
+
+## Model evaluation
+
+| Component | Reported result |
 |---|---|
-| `01_data_cleaning.ipynb` | Clean the five datasets, unify city names, remove HTML and duplicates, define the digital-economy scope |
-| `02_eda.ipynb` | Exploratory analysis: ads over time, categories, cities, experience, salary, then vs now |
-| `03_skills_extraction.ipynb` | Build one skill vocabulary (O*NET + Coursera + recent tags) and extract skills from text with rules for ambiguous words |
-| `04_market_analysis.ipynb` | Top skills, skills by category and city, tool combinations, salary by skill, skill trends |
-| `05_modeling.ipynb` | Job roles, category classification, role profiles, job recommender, skill gap, learning path, evaluation |
-| `app.py` | Streamlit dashboard |
+| 7-class job-category classifier | 71.8% accuracy versus a 46.4% baseline; macro F1 = 0.58 |
+| Time-based classifier test | 72.0% accuracy when trained on 2014–2015 and tested on 2016 |
+| Job recommender | The same role appears in the top 10 in 42% of simulated tests, versus 5% for random picks |
+| Role recommender | Correct role appears in the top 3 in 64% of tests, versus a 10% baseline; top-1 result is 38% |
 
-## Results
+These are project evaluation results on simulated test cases, not guarantees of real-world recommendation performance.
 
-- **Category classification** (7 classes, from skills, experience, level and city, without title or text): 71.8% accuracy against a 46.4% baseline, macro F1 0.58. Strong for IT, Marketing and Creative/Design, weak for Engineering, Sales and Project Management. Trained on 2014-2015 and tested on 2016: 72.0%.
-- **Job recommender** (hide 40% of a job's skills and look for similar jobs): the same role appears in the top 10 in 42% of cases, against 5% for random picks.
-- **Role recommender** (profiles built on 80% of jobs, tested on unseen jobs): the right role is first in 38% of cases and in the top 3 in 64%, against 10% for always guessing the biggest role.
-- **Skill trends 2014-2016:** AngularJS, Bootstrap, Git, API, SEO and JavaScript rose. CRM, Flash, SharePoint, AJAX and Java fell.
+## Key findings in the historical skill comparison
 
-## Limitations
+Skills whose rankings rose in the 2014–2016 historical sample include AngularJS, Bootstrap, Git, API, SEO, and JavaScript. Skills whose rankings fell include CRM, Flash, SharePoint, AJAX, and Java.
 
-- The main sample is old (2014-2016) and the recent file has no dates. This is not a live view of today's market.
-- Ads come from one platform and overrepresent Cairo and Giza.
-- Advertised salary ranges are in 2014-2016 pounds and are not actual pay.
-- 2014-2016 skills come from ad text and recent skills from employer tags, so percentages are not comparable across periods. Only rankings are compared.
-- About a quarter of the skills in role profiles have no matching Coursera course.
-- The tests use simulated users built from real ads, not real job seekers.
+## Repository structure
 
-## Run locally
-
+```text
+.
+├── app.py
+├── requirements.txt
+├── SETUP.md
+├── README.md
+├── 01_data_cleaning.ipynb
+├── 02_eda.ipynb
+├── 03_skills_extraction.ipynb
+├── 04_market_analysis.ipynb
+├── 05_modeling.ipynb
+└── data/
+    └── processed/
+        ├── coursera_clean.csv
+        ├── dashboard_jobs.csv
+        ├── essential_skills_clean.csv
+        ├── job_pool.csv
+        ├── job_skills.csv
+        ├── role_profiles.csv
+        ├── skill_idf.csv
+        ├── skill_stats.csv
+        ├── skill_vocabulary.csv
+        └── tech_dictionary.csv
 ```
-pip install -r requirements.txt
+
+## Setup and local run
+
+For complete installation instructions, environment setup, troubleshooting, and run commands, see **[SETUP.md](SETUP.md)**.
+
+Quick start:
+
+```bash
+python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
+The dashboard opens locally at http://localhost:8501.
+
+## Limitations and responsible interpretation
+
+- The main job-ad sample covers 2014–2016; the later Wuzzuf snapshot has no dates. The project does not represent today's live job market.
+- The source ads come from one platform and overrepresent Cairo and Giza.
+- Salary ranges belong to the 2014–2016 period and are advertised ranges, not verified actual pay.
+- Historical skills were extracted from ad text, while the later snapshot uses employer-provided tags. Their percentages are not directly comparable; the project compares rankings instead.
+- About a quarter of skills in role profiles do not have a matching Coursera course.
+- Model tests use simulated users built from job ads, not real job seekers.
+
 ## Credits and licenses
 
-- This project uses information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET is a trademark of USDOL/ETA. The information was modified for this project. USDOL/ETA has not approved, endorsed, or tested these modifications.
-- Job ad and course data come from public Kaggle datasets. This project is for educational and research purposes only.
+- This project uses the **O*NET 31.0 Database**, provided by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), under the **CC BY 4.0** license. O*NET is a trademark of USDOL/ETA. The information was modified for this project; USDOL/ETA has not approved, endorsed, or tested these modifications.
+- Job-ad and course data are sourced from public Kaggle datasets. Refer to each dataset's own license and terms.
+- This project is intended for educational and research purposes.
