@@ -1731,50 +1731,23 @@ elif st.session_state.page == 'tutor':
         if guide:
             intro_line, uses_line, next_line, learn_line, project_line, tools_line = guide[lang]
         else:
-            # Skill-specific fallback: explain the selected skill in its actual domain
-            # rather than presenting the same generic paragraph for every unknown entry.
-            domain_rules = [
-                (["security","penetration","ethical hacking","owasp","siem","cryptography","vulnerability","wireshark","burp","iam","incident response"], "security"),
-                (["data","analytics","statistics","tableau","numpy","pandas","excel","database","postgres","mongodb","etl","spark","hadoop"], "data"),
-                (["marketing","seo","content","advertising","social media","google ads","facebook","crm"], "business"),
-                (["design","ux","ui","photoshop","illustrator","figma","blender","3d"], "design"),
-                (["cloud","aws","azure","google cloud","kubernetes","terraform","linux","network","tcp/ip","dns","nginx","jenkins","devops"], "infrastructure"),
-                (["react","angular","vue","node","django","flask","fastapi","html","css","frontend","backend","api"], "software"),
-                (["robot","arduino","embedded","iot","fpga","verilog","vhdl","raspberry"], "embedded"),
-                (["sales","project management","product management","business analysis","financial","communication","leadership"], "business")
-            ]
-            domain = next((d for keys,d in domain_rules if any(k in skill_key for k in keys)), "software")
-            domain_content = {
-                "security": (
-                    ("مهارة ضمن الأمن السيبراني تركّز على فهم سطح الهجوم وتقليل المخاطر وحماية الأنظمة. حدّد نوعها: شبكة أم تطبيق أم هوية أم مراقبة.", "تقييم المخاطر، تقوية الإعدادات، اكتشاف النشاط غير الطبيعي، وتوثيق المعالجة.", "Networking • Linux • HTTP • Security Fundamentals • Risk Assessment", "ابدأ بالشبكات وLinux ومبادئ السرية والسلامة والتوافر، ثم تدرب في مختبر مصرح به ووثّق النتائج.", "نفّذ مراجعة أمنية لمختبر تملكه، وسجّل الملاحظة والخطر والأثر والمعالجة.", "الأدوات تختلف حسب التخصص؛ قد تشمل Wireshark أو أدوات فحص الإعدادات أو منصات SIEM."),
-                    ("A skill in cybersecurity focused on understanding attack surfaces, reducing risk, and protecting systems. Its precise scope may be network, application, identity, or monitoring security.", "Risk assessment, secure configuration, anomaly detection, and documenting remediation.", "Networking • Linux • HTTP • Security Fundamentals • Risk Assessment", "Learn networking, Linux, and confidentiality/integrity/availability, then practise in an authorized lab and document findings.", "Review a lab system you own and record each finding, risk, impact, and mitigation.", "Tools depend on the specialty and may include Wireshark, configuration scanners, or SIEM platforms.")
-                ),
-                "data": (
-                    (f"{safe_html(selected_skill)} مهارة في مجال البيانات. دورها يرتبط بتحويل البيانات الخام إلى معلومات قابلة للفحص أو التحليل أو دعم القرار، بحسب الأداة أو التقنية المحددة.", "استيراد البيانات وتنظيمها والتحقق من جودتها وتحليلها وعرض النتائج.", "Data Types • Data Quality • SQL • Statistics • Visualization", "حدد نوع البيانات التي تتعامل معها، تعلم صيغها وطرق التحقق من الجودة، ثم طبق عمليات صغيرة على بيانات حقيقية أو عامة.", "حلل مجموعة بيانات عامة، واكتب سؤالًا واضحًا، ونفذ خطوات التحضير والتحليل واعرض النتيجة.", "اختر الأداة وفق المهمة: SQL للاستعلام، Python للتحليل، وأداة BI للتقارير."),
-                    (f"{safe_html(selected_skill)} is a data skill used to turn raw information into something that can be inspected, analysed, or used in decisions, depending on the specific tool or technique.", "Importing, organising, validating, analysing, and communicating data.", "Data Types • Data Quality • SQL • Statistics • Visualization", "Identify the data types involved, learn their formats and quality checks, then practise on a small public dataset.", "Analyse a public dataset, define a question, perform preparation and analysis, and present the result.", "Choose tools by task: SQL for queries, Python for analysis, and a BI tool for reporting.")
-                ),
-                "business": (
-                    (f"{safe_html(selected_skill)} مهارة أعمال تساعد على تنظيم نشاط أو قرار أو تواصل داخل المؤسسة. قيمتها تظهر عندما تربطها بهدف قابل للقياس واحتياج واضح للمستخدم أو العميل.", "تحسين العمليات، فهم احتياجات العملاء، متابعة الأهداف، وتنسيق القرارات بين الفرق.", "Business Fundamentals • Metrics • Research • Communication • Documentation", "ابدأ بمفاهيم المجال ومؤشراته، ادرس حالة عملية، ثم تدرب على توثيق قرارك وقياس أثره.", "اختر حالة لشركة افتراضية، حلل المشكلة، اقترح إجراءً، وحدد مؤشرًا لقياس النجاح.", "استخدم أدوات التوثيق والتحليل المناسبة لطبيعة الدور، ولا تعتمد على الأداة بدل فهم العملية."),
-                    (f"{safe_html(selected_skill)} is a business skill used to organise an activity, decision, or communication inside an organisation. Its value comes from connecting it to a measurable goal and a real user or customer need.", "Improving processes, understanding customers, tracking objectives, and coordinating decisions across teams.", "Business Fundamentals • Metrics • Research • Communication • Documentation", "Learn the field's core concepts and metrics, study a practical case, then practise documenting and measuring a decision.", "Choose a fictional company case, analyse a problem, recommend an action, and define a success metric.", "Use documentation and analysis tools that fit the role; tools do not replace process knowledge.")
-                ),
-                "design": (
-                    (f"{safe_html(selected_skill)} مهارة تصميم تهتم بتشكيل تجربة أو مادة بصرية واضحة تخدم هدفًا محددًا. يجب أن توازن بين احتياج المستخدم والوضوح والاتساق.", "تصميم الشاشات أو المواد البصرية، بناء الأنماط، وتحسين وضوح المحتوى وسهولة استخدامه.", "Visual Hierarchy • Typography • Layout • Accessibility • User Feedback", "ادرس مبادئ التكوين والتباين والمحاذاة، حلل أمثلة جيدة، ثم أنشئ نسخًا أولية واختبرها مع مستخدمين.", "أعد تصميم شاشة أو مادة موجودة، واشرح المشكلة والقرارات التصميمية قبل وبعد.", "اختر برنامج التصميم وفق المخرج المطلوب، واستخدم ملفات المصدر ونظام مكونات منظمًا."),
-                    (f"{safe_html(selected_skill)} is a design skill for shaping a clear visual or user experience around a specific goal. It balances user needs, clarity, and consistency.", "Designing screens or visual assets, creating patterns, and improving clarity and usability.", "Visual Hierarchy • Typography • Layout • Accessibility • User Feedback", "Study composition, contrast, and alignment; analyse strong examples; then prototype and test with users.", "Redesign a screen or visual asset and explain the problem and design decisions before and after.", "Choose the design application based on the output and keep source files and components organised.")
-                ),
-                "infrastructure": (
-                    (f"{safe_html(selected_skill)} مهارة بنية تحتية وتشغيل تساعد على تجهيز الأنظمة أو الشبكات أو الخدمات لتعمل بصورة مستقرة وآمنة وقابلة للتوسع.", "إعداد البيئات، أتمتة التشغيل، مراقبة الأداء، وإدارة الاعتمادية والأمان.", "Linux • Networking • Scripting • Monitoring • Security • Documentation", "ابدأ بأنظمة التشغيل والشبكات، ثم تعلم إعداد الخدمة ومراقبتها، وبعدها الأتمتة وإدارة الأعطال.", "شغّل خدمة تجريبية، راقب مواردها وسجلاتها، واكتب خطوات إعادة تشغيلها واستعادة الخدمة.", "الأدوات تختلف حسب التقنية؛ استخدم بيئة افتراضية أو سحابية تجريبية مع مراقبة وسجلات.")
-                    ,(f"{safe_html(selected_skill)} is an infrastructure and operations skill for preparing systems, networks, or services to run reliably, securely, and at scale.", "Environment setup, operational automation, performance monitoring, reliability, and security.", "Linux • Networking • Scripting • Monitoring • Security • Documentation", "Start with operating systems and networking, then service configuration and monitoring, followed by automation and troubleshooting.", "Run a test service, monitor its resources and logs, and document restart and recovery steps.", "Tools depend on the technology; practise in a sandbox or test cloud environment with monitoring and logs.")
-                ),
-                "software": (
-                    (f"{safe_html(selected_skill)} مهارة تطوير برمجيات تُستخدم لبناء جزء محدد من تطبيق أو نظام. لفهمها جيدًا، اربط المفاهيم الأساسية بمهمة عملية واختبر الناتج.", "بناء وظائف تطبيقات، ربط المكونات، معالجة مدخلات المستخدم، والتكامل مع خدمات أخرى.", "Programming Fundamentals • Data Structures • APIs • Git • Testing", "افهم دور التقنية داخل التطبيق، نفذ مثالًا صغيرًا، تعلم قراءة التوثيق وتصحيح الأخطاء، ثم أضف اختبارات.", "ابنِ تطبيقًا صغيرًا يستخدم التقنية في وظيفة واضحة، ووثق طريقة التشغيل والاختبارات.", "استخدم الأدوات الرسمية الخاصة بالتقنية وGit لإدارة التغييرات.")
-                    ,(f"{safe_html(selected_skill)} is a software-development skill used to build a particular part of an application or system. Learn it by connecting its concepts to a practical task and testing the result.", "Building application features, connecting components, handling user input, and integrating services.", "Programming Fundamentals • Data Structures • APIs • Git • Testing", "Understand the technology's role in an application, build a small example, learn its documentation and debugging, then add tests.", "Build a small app feature using the technology and document setup and tests.", "Use the technology's official tooling and Git to manage changes.")
-                ),
-                "embedded": (
-                    (f"{safe_html(selected_skill)} مهارة في الأنظمة المضمنة أو الأجهزة المتصلة، حيث يتفاعل البرنامج مع عتاد فعلي وقيود مثل الذاكرة والطاقة والزمن.", "التحكم في الحساسات والمشغلات، قراءة الإشارات، وأتمتة أجهزة أو منتجات ذكية.", "C/C++ • Electronics • Microcontrollers • Communication Protocols • Debugging", "ابدأ بأساسيات الكهرباء والمنطق الرقمي والبرمجة، ثم افهم المتحكمات والمداخل والمخارج وبروتوكولات الاتصال.", "اقرأ قيمة حساس بمتحكم دقيق، اعرضها، ثم وثق التوصيلات وسلوك النظام عند الخطأ.", "استخدم لوحة تطوير تعليمية وأدوات Serial Monitor وبيئة المحاكاة قبل توصيل دوائر عالية القدرة."),
-                    (f"{safe_html(selected_skill)} belongs to embedded or connected-device engineering, where software interacts with physical hardware under memory, power, and timing constraints.", "Controlling sensors and actuators, reading signals, and automating smart devices or products.", "C/C++ • Electronics • Microcontrollers • Communication Protocols • Debugging", "Learn basic electronics, digital logic, and programming, then microcontrollers, I/O, and communication protocols.", "Read a sensor with a microcontroller, display the value, and document wiring and failure behaviour.", "Use an educational development board, serial tools, and simulation before working with high-power circuits.")
-                )
-            }
-            intro_line, uses_line, next_line, learn_line, project_line, tools_line = domain_content[domain][0 if is_ar else 1]
+            # Never show a generic domain paragraph as if it were a definition of this skill.
+            # Only display a guide when we have authored skill-specific educational content.
+            skill_label = safe_html(selected_skill)
+            if is_ar:
+                intro_line = f"محتوى {skill_label} التفصيلي قيد الإعداد. لن أستبدل تعريف المهارة بنص عام عن المجال."
+                uses_line = "سيتم توثيق الاستخدامات الفعلية لهذه المهارة قبل عرضها."
+                next_line = "سيتم تحديد المهارات المكملة وفق طبيعة هذه المهارة نفسها."
+                learn_line = "سيُضاف مسار تعلم مرتب ومتطلبات سابقة خاصة بالمهارة."
+                project_line = "سيُضاف مشروع تطبيقي يستخدم هذه المهارة تحديدًا."
+                tools_line = "سيتم ذكر الأدوات المرتبطة بها فقط بعد التحقق من صلتها."
+            else:
+                intro_line = f"A detailed {skill_label} guide is being prepared. I won't replace its definition with generic domain text."
+                uses_line = "Specific real-world uses will be documented for this skill."
+                next_line = "Complementary skills will be selected for this skill specifically."
+                learn_line = "A sequenced learning path and prerequisites will be added."
+                project_line = "A practical project using this exact skill will be added."
+                tools_line = "Only tools directly relevant to this skill will be listed."
 
         question_line = f"بتسأل عن {safe_html(selected_skill)} ليه بقى؟ 😄" if is_ar else f"Curious about {safe_html(selected_skill)}? Here's why it matters! 😄"
         course_line = (f"🧭 بتستخدم في: {uses_line}" if is_ar else f"🧭 Common uses: {uses_line}")
@@ -1786,7 +1759,7 @@ elif st.session_state.page == 'tutor':
             f'<div class="advisor-mascot-wrap"><div class="advisor-spark s1">✦</div><div class="advisor-spark s2">✧</div>'
             f'<div class="advisor-mascot"><div class="advisor-hat"></div><div class="advisor-face"><i class="advisor-eye e1"></i><i class="advisor-eye e2"></i><i class="advisor-blush b1"></i><i class="advisor-blush b2"></i><i class="advisor-mouth"></i></div>'
             f'<div class="advisor-tie"></div><div class="advisor-hand"></div></div></div>'
-            f'<div class="advisor-dialogue"><div class="advisor-kicker">{"مستشارك المهني" if is_ar else "CAREER ADVISOR"} · ✨</div>'
+            f'<div class="advisor-dialogue"><div class="advisor-kicker">{"مستر ميدو · مستشارك المهني" if is_ar else "MR. MIDO · CAREER ADVISOR"} · ✨</div>'
             f'<div class="advisor-question">{question_line}</div>'
             f'<div class="advisor-answer">{intro_line}</div>'
             f'<div class="advisor-course">{course_line}</div>'
