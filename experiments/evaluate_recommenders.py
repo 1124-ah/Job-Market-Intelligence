@@ -30,7 +30,12 @@ def main():
         query = set(rng.permutation(skills)[:max(1, len(skills) - hide_n)])
         qnorm = np.sqrt(sum(idf.get(s, 0.0) ** 2 for s in query))
         scores = []
-        for candidate in pool["skills_list"]:
+        for candidate_index, candidate in enumerate(pool["skills_list"]):
+            # Exclude the source job itself: otherwise retrieval is inflated by
+            # allowing the exact target record to recommend itself.
+            if candidate_index == target:
+                scores.append(float("-inf"))
+                continue
             cset = set(candidate)
             matched = cset & query
             if not matched or qnorm <= 0:
@@ -83,10 +88,10 @@ def main():
         top3 += int(actual in ranked[:3])
 
     result = {
-        "protocol": "seed=42; job pool snapshot; historical role holdout; hide 40% of known skills",
+        "protocol": "seed=42; source job excluded from retrieval candidates; historical role holdout; hide 40% of known skills",
         "job_recommender": {
             "eligible_jobs": int(len(pool)), "sampled_queries": int(n),
-            "top10_job_retrieval_accuracy": float(np.mean(hits)) if hits else None,
+            "top10_job_retrieval_accuracy_excluding_source": float(np.mean(hits)) if hits else None,
             "random_top10_reference": float(min(10 / max(len(pool), 1), 1.0)),
         },
         "role_recommender": {
