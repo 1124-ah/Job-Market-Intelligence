@@ -93,31 +93,41 @@ def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 
 
 
 def build_skill_gap_plan(user_skills: set[str], role_results: pd.DataFrame,
-                         jobs: pd.DataFrame, top_n: int = 12) -> pd.DataFrame:
-    """Prioritize missing skills using role-profile importance and dataset frequency."""
+                         jobs: pd.DataFrame, profiles: pd.DataFrame,
+                         top_n: int = 12) -> pd.DataFrame:
+    """Prioritize missing skills by role-profile weight and job-ad frequency."""
+    columns = ["Skill", "Role importance (%)", "Jobs mentioning skill", "Priority"]
     if role_results.empty:
-        return pd.DataFrame(columns=["Skill", "Role importance", "Jobs mentioning skill", "Priority"])
+        return pd.DataFrame(columns=columns)
     role = str(role_results.iloc[0]["Role"])
-    profile = role_results.iloc[0].get("Missing skills", "")
-    missing = [s.strip() for s in str(profile).split(",") if s.strip() and s.strip() not in user_skills]
-    if not missing:
-        return pd.DataFrame(columns=["Skill", "Role importance", "Jobs mentioning skill", "Priority"])
-    role_rows = role_results.iloc[0]
-    # Role importance is read from the same role profile used for the coverage score.
-    # The caller supplies the profiles separately through the module-level data load.
+    role_frame = profiles[profiles["role"].astype(str) == role].copy()
+    if role_frame.empty or not {"skill", "share_%"}.issubset(role_frame.columns):
+        return pd.DataFrame(columns=columns)
+    role_frame["share_%"] = pd.to_numeric(role_frame["share_%"], errors="coerce").fillna(0)
+    role_frame = role_frame[~role_frame["skill"].astype(str).isin(user_skills)]
     counts = {}
     for value in jobs.get("skills", pd.Series(dtype=str)).fillna("").astype(str):
         for skill in set(s.strip() for s in value.split("|") if s.strip()):
             counts[skill] = counts.get(skill, 0) + 1
     rows = []
-    for skill in missing:
+    for _, item in role_frame.iterrows():
+        skill = str(item["skill"])
         rows.append({
             "Skill": skill,
+            "Role importance (%)": round(float(item["share_%"]), 2),
             "Jobs mentioning skill": int(counts.get(skill, 0)),
         })
+    if not rows:
+        return pd.DataFrame(columns=columns)
     result = pd.DataFrame(rows)
-    result["Priority"] = result["Jobs mentioning skill"].rank(method="dense", ascending=False).astype(int)
-    return result.sort_values(["Jobs mentioning skill", "Skill"], ascending=[False, True]).head(top_n)
+    result["Priority"] = (
+        result["Role importance (%)"].rank(method="dense", ascending=False)
+        + result["Jobs mentioning skill"].rank(method="dense", ascending=False)
+    ).astype(int)
+    return result.sort_values(
+        ["Priority", "Role importance (%)", "Jobs mentioning skill", "Skill"],
+        ascending=[True, False, False, True],
+    ).head(top_n)
 
 
 def learning_actions(skill: str, is_ar: bool) -> list[str]:
@@ -266,7 +276,7 @@ def render_cv_analyzer(data_dir, language="en"):
         st.subheader("🧭 " + ("خطة تطوير المهارات" if is_ar else "Skill Development Plan"))
         st.caption("الأولوية مبنية على المهارات الناقصة في أقرب مسار وعلى تكرارها في إعلانات الوظائف داخل قاعدة JobPulse؛ وليست درجة نجاح مضمونة." if is_ar else "Priorities use missing skills in the closest role profile and their frequency in JobPulse job ads; they are not a guaranteed hiring score.")
         if not role_results.empty:
-            gap_plan = build_skill_gap_plan(set(skills), role_results, jobs)
+            gap_plan = build_skill_gap_plan(set(skills), role_results, jobs, profiles)
             if gap_plan.empty:
                 st.success("ممتاز! لم تظهر فجوات مهارية في المهارات المسجلة لهذا المسار." if is_ar else "Great! No skill gaps were identified in the recorded profile for this role.")
             else:
