@@ -70,6 +70,47 @@ def extract_skills(text: str, vocabulary: Mapping[str, str] | Iterable[str]) -> 
     return sorted(found, key=str.casefold)
 
 
+# Cross-industry baseline vocabulary. This extends CV extraction beyond the
+# job-ad dataset; it is curated, not exhaustive or a validated ESCO/O*NET import.
+UNIVERSAL_SKILL_ALIASES = {
+    "project management": "Project Management", "agile": "Agile", "scrum": "Scrum",
+    "business analysis": "Business Analysis", "stakeholder management": "Stakeholder Management",
+    "requirements gathering": "Requirements Analysis", "process improvement": "Process Improvement",
+    "financial analysis": "Financial Analysis", "accounting": "Accounting", "auditing": "Auditing",
+    "budgeting": "Budgeting", "forecasting": "Forecasting", "taxation": "Taxation",
+    "sales": "Sales", "customer service": "Customer Service", "negotiation": "Negotiation",
+    "digital marketing": "Digital Marketing", "content marketing": "Content Marketing",
+    "social media marketing": "Social Media Marketing", "seo": "SEO", "market research": "Market Research",
+    "human resources": "Human Resources", "recruitment": "Recruitment", "talent acquisition": "Talent Acquisition",
+    "payroll": "Payroll", "employee relations": "Employee Relations",
+    "supply chain management": "Supply Chain Management", "procurement": "Procurement",
+    "inventory management": "Inventory Management", "logistics": "Logistics",
+    "autocad": "AutoCAD", "solidworks": "SOLIDWORKS", "revit": "Revit",
+    "civil engineering": "Civil Engineering", "structural analysis": "Structural Analysis",
+    "mechanical design": "Mechanical Design", "electrical engineering": "Electrical Engineering",
+    "patient care": "Patient Care", "clinical research": "Clinical Research",
+    "medical terminology": "Medical Terminology", "teaching": "Teaching",
+    "curriculum development": "Curriculum Development", "lesson planning": "Lesson Planning",
+    "legal research": "Legal Research", "contract drafting": "Contract Drafting", "compliance": "Compliance",
+    "communication": "Communication", "leadership": "Leadership", "teamwork": "Teamwork",
+    "problem solving": "Problem Solving", "critical thinking": "Critical Thinking",
+    "time management": "Time Management", "conflict resolution": "Conflict Resolution",
+    "decision making": "Decision Making", "microsoft office": "Microsoft Office",
+    "microsoft excel": "Microsoft Excel", "powerpoint": "PowerPoint", "python": "Python",
+    "sql": "SQL", "javascript": "JavaScript", "java": "Java", "html": "HTML", "css": "CSS",
+    "cloud computing": "Cloud Computing", "cybersecurity": "Cybersecurity",
+    "network administration": "Network Administration", "technical support": "Technical Support",
+    "quality assurance": "Quality Assurance", "quality control": "Quality Control",
+    "six sigma": "Six Sigma", "lean manufacturing": "Lean Manufacturing",
+}
+
+def merge_cv_vocabulary(project_vocabulary: Mapping[str, str]) -> dict[str, str]:
+    """Combine a cross-industry baseline with JobPulse aliases for CV parsing."""
+    merged = dict(UNIVERSAL_SKILL_ALIASES)
+    # Prefer the dataset's canonical spelling where an alias overlaps.
+    merged.update({str(alias): str(skill) for alias, skill in project_vocabulary.items()})
+    return merged
+
 def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 5) -> pd.DataFrame:
     required = {"role", "skill", "share_%"}
     if not required.issubset(profiles.columns):
@@ -255,6 +296,8 @@ def render_cv_analyzer(data_dir, language="en"):
 
     try:
         vocabulary, idf, profiles, jobs = load_data(data_dir)
+        project_vocabulary = vocabulary
+        cv_vocabulary = merge_cv_vocabulary(project_vocabulary)
     except Exception as exc:
         st.error(f"Could not load JobPulse reference data: {exc}")
         st.stop()
@@ -277,7 +320,9 @@ def render_cv_analyzer(data_dir, language="en"):
 
     try:
         cv_text, file_type = extract_cv_text(uploaded)
-        skills = extract_skills(cv_text, vocabulary)
+        skills = extract_skills(cv_text, cv_vocabulary)
+        project_skills = extract_skills(cv_text, project_vocabulary)
+        outside_dataset = sorted(set(skills) - set(project_skills), key=str.casefold)
         st.success(f"{t['read']}: {file_type} · {len(cv_text):,} {t['text']}")
         st.markdown(
             "<div style='display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 20px'>"
@@ -295,8 +340,13 @@ def render_cv_analyzer(data_dir, language="en"):
         )
         if not skills:
             st.warning(t["no_skills"])
-        if not skills:
             return
+        st.caption(("قاموس الاستخراج أوسع من Dataset ويشمل مهارات من تخصصات متعددة. " if is_ar else "CV extraction uses a broader cross-industry vocabulary, beyond the job-ad dataset. "))
+        if outside_dataset:
+            st.markdown("**" + ("مهارات مكتشفة خارج قاموس Dataset" if is_ar else "Skills detected beyond the dataset vocabulary") + "**")
+            st.write(", ".join(outside_dataset))
+        if not project_skills:
+            st.info("تم استخراج مهارات عامة، لكن لا توجد مطابقة كافية مع الوظائف الموجودة حاليًا في JobPulse." if is_ar else "General skills were detected, but they do not currently map to the jobs in the JobPulse dataset. The extracted skill profile is still shown above.")
 
         # Mr. Mido adds a light, supportive comment without changing any score.
         mido_lines = (
@@ -319,7 +369,7 @@ def render_cv_analyzer(data_dir, language="en"):
 
         st.divider()
         st.subheader(t["role"])
-        role_results = recommend_roles(set(skills), profiles)
+        role_results = recommend_roles(set(project_skills), profiles)
         if not role_results.empty:
             chart_data = role_results[["Role", "Profile coverage"]].set_index("Role")
             st.bar_chart(chart_data, horizontal=True, height=250)
@@ -328,7 +378,7 @@ def render_cv_analyzer(data_dir, language="en"):
         if not role_results.empty:
             best_role = role_results.iloc[0]
             best_coverage = float(best_role["Profile coverage"])
-            gap_count = len(build_skill_gap_plan(set(skills), role_results, jobs, profiles))
+            gap_count = len(build_skill_gap_plan(set(project_skills), role_results, jobs, profiles))
             k1, k2, k3 = st.columns(3)
             k1.metric("توافق المهارات" if is_ar else "Profile coverage", f"{best_coverage:.1f}%")
             k2.metric("المهارات المكتشفة" if is_ar else "Skills found", len(skills))
@@ -363,7 +413,7 @@ def render_cv_analyzer(data_dir, language="en"):
         st.subheader(t["jobs"])
         exp = st.number_input(t["experience"], min_value=0.0, max_value=50.0, value=0.0, step=1.0, key="cv_experience")
         apply_exp = st.checkbox(t["filter"], value=False, key="cv_exp_filter")
-        job_results = recommend_jobs(set(skills), jobs, idf, exp if apply_exp else None)
+        job_results = recommend_jobs(set(project_skills), jobs, idf, exp if apply_exp else None)
         if job_results.empty:
             st.info(t["empty_jobs"])
         else:
