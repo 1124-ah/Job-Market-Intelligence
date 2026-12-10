@@ -108,7 +108,7 @@ def main() -> None:
 
     pipeline = Pipeline([
         ("features", features),
-        ("classifier", LinearSVC(class_weight="balanced", random_state=42)),
+        ("classifier", LinearSVC(class_weight="balanced", random_state=42, max_iter=20000)),
     ])
 
     min_class_count = int(y_train.value_counts().min())
@@ -172,7 +172,7 @@ def main() -> None:
             "temporal_train_rows": int(temporal_train.sum()),
             "temporal_cv_folds": int(temporal_folds),
             "temporal_test_rows": int(temporal_test.sum()),
-            "temporal_best_params": temporal_search.best_params_,
+            "temporal_best_params": {k: (type(v).__name__ if k == "classifier" else v) for k, v in temporal_search.best_params_.items()},
             "temporal_cv_macro_f1": float(temporal_search.best_score_),
             "temporal_accuracy": float(accuracy_score(y.loc[temporal_test], temporal_pred)),
             "temporal_macro_f1": float(f1_score(y.loc[temporal_test], temporal_pred, average="macro")),
@@ -188,7 +188,7 @@ def main() -> None:
         "train_rows": int(len(X_train)),
         "test_rows": int(len(X_test)),
         "classes": sorted(y.unique().tolist()),
-        "best_params": search.best_params_,
+        "best_params": {k: (type(v).__name__ if k == "classifier" else v) for k, v in search.best_params_.items()},
         "cv_folds": int(n_splits),
         "best_cv_macro_f1": float(search.best_score_),
         "best_model": type(search.best_estimator_.named_steps["classifier"]).__name__,
