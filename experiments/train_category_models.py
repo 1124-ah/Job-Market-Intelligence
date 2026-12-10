@@ -130,12 +130,25 @@ def main() -> None:
     temporal_test = df["year"].eq(2016)
     temporal_metrics = {}
     if temporal_train.sum() and temporal_test.sum() and df.loc[temporal_test, "job_category1"].nunique() == len(CLASSES):
-        temporal_model = search.best_estimator_
-        temporal_model.fit(X.loc[temporal_train], y.loc[temporal_train])
-        temporal_pred = temporal_model.predict(X.loc[temporal_test])
+        # Tune again using only pre-2016 records. The 2016 holdout is not used
+        # during either vectorizer fitting or hyperparameter selection.
+        temporal_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+        temporal_search = GridSearchCV(
+            pipeline,
+            param_grid=param_grid,
+            scoring="f1_macro",
+            refit=True,
+            cv=temporal_cv,
+            n_jobs=-1,
+            verbose=0,
+        )
+        temporal_search.fit(X.loc[temporal_train], y.loc[temporal_train])
+        temporal_pred = temporal_search.predict(X.loc[temporal_test])
         temporal_metrics = {
             "temporal_train_rows": int(temporal_train.sum()),
             "temporal_test_rows": int(temporal_test.sum()),
+            "temporal_best_params": temporal_search.best_params_,
+            "temporal_cv_macro_f1": float(temporal_search.best_score_),
             "temporal_accuracy": float(accuracy_score(y.loc[temporal_test], temporal_pred)),
             "temporal_macro_f1": float(f1_score(y.loc[temporal_test], temporal_pred, average="macro")),
         }
