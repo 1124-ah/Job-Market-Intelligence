@@ -1,0 +1,144 @@
+"""Leakage-aware model comparison for JobPulse job-category classification.
+
+Run from repository root:
+    python experiments/train_category_models.py
+
+Uses the committed processed dashboard_jobs.csv and job_skills.csv.
+The holdout split is stratified and kept out of hyperparameter selection.
+This script reports measured scores; it does not promise a target accuracy.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+import json
+
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    accuracy_score, balanced_accuracy_score, classification_report,
+    confusion_matrix, f1_score,
+)
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.svm import LinearSVC
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "processed"
+OUT = ROOT / "experiments" / "outputs"
+OUT.mkdir(parents=True, exist_ok=True)
+
+CLASSES = [
+    "IT/Software Development",
+    "Marketing",
+    "Creative/Design",
+    "Customer Service/Support",
+    "Sales/Retail/Business Development",
+    "Engineering",
+    "Project/Program Management",
+]
+
+
+def load_dataset() -> pd.DataFrame:
+    jobs = pd.read_csv(DATA / "dashboard_jobs.csv")
+    skills = pd.read_csv(DATA / "job_skills.csv")
+    skills = skills.loc[~skills["is_generic"].astype(str).str.lower().isin(["true", "1"])]
+    skills["skill"] = skills["skill"].fillna("").astype(str).str.strip()
+    skill_text = (
+        skills.loc[skills["skill"] != ""]
+        .groupby("job_id")["skill"]
+        .agg(lambda values: " ".join(sorted(set(values))))
+        .rename("skill_text")
+    )
+    df = jobs.merge(skill_text, on="job_id", how="left")
+    df["skill_text"] = df["skill_text"].fillna("")
+    df["job_title"] = df["job_title"].fillna("")
+    df["city"] = df["city"].fillna("Unknown")
+    df["career_level"] = df["career_level"].fillna("Unknown")
+    df["exp_min"] = pd.to_numeric(df["exp_min"], errors="coerce")
+    df = df[df["job_category1"].isin(CLASSES)].copy()
+    # Remove exact duplicate records before splitting. Keep one row per job ID.
+    df = df.drop_duplicates("job_id")
+    df["text"] = (df["job_title"].astype(str) + " " + df["skill_text"]).str.strip()
+    return df.reset_index(drop=True)
+
+
+def main() -> None:
+    df = load_dataset()
+    if df["job_category1"].nunique() != len(CLASSES):
+        raise ValueError("Not all seven target categories are present in the dataset.")
+    X = df[["text", "city", "career_level", "exp_min"]]
+    y = df["job_category1"]
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.20, random_state=42, stratify=y
+    )
+
+    features = ColumnTransformer(
+        transformers=[
+            ("words", TfidfVectorizer(
+                lowercase=True, strip_accents="unicode",
+                ngram_range=(1, 2), min_df=2, max_df=0.98,
+                sublinear_tf=True, max_features=150_000
+            ), "text"),
+            ("city", OneHotEncoder(handle_unknown="ignore"), ["city"]),
+            ("level", OneHotEncoder(handle_unknown="ignore"), ["career_level"]),
+            ("experience", Pipeline([
+                ("impute", SimpleImputer(strategy="median", add_indicator=True)),
+                ("scale", StandardScaler(with_mean=False)),
+            ]), ["exp_min"]),
+        ],
+        remainder="drop",
+    )
+
+    pipeline = Pipeline([
+        ("features", features),
+        ("classifier", LinearSVC(class_weight="balanced", random_state=42)),
+    ])
+
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    search = GridSearchCV(
+        pipeline,
+        param_grid={"classifier__C": [0.1, 0.3, 1.0, 3.0]},
+        scoring={"macro_f1": "f1_macro", "accuracy": "accuracy"},
+        refit="macro_f1",
+        cv=cv,
+        n_jobs=-1,
+        verbose=1,
+        return_train_score=False,
+    )
+    search.fit(X_train, y_train)
+    predictions = search.predict(X_test)
+
+    metrics = {
+        "rows": int(len(df)),
+        "train_rows": int(len(X_train)),
+        "test_rows": int(len(X_test)),
+        "classes": sorted(y.unique().tolist()),
+        "best_params": search.best_params_,
+        "best_cv_macro_f1": float(search.best_score_),
+        "holdout_accuracy": float(accuracy_score(y_test, predictions)),
+        "holdout_macro_f1": float(f1_score(y_test, predictions, average="macro")),
+        "holdout_weighted_f1": float(f1_score(y_test, predictions, average="weighted")),
+        "holdout_balanced_accuracy": float(balanced_accuracy_score(y_test, predictions)),
+    }
+    print(json.dumps(metrics, indent=2))
+    print("\nPer-class report:\n", classification_report(y_test, predictions, zero_division=0))
+    pd.DataFrame(
+        confusion_matrix(y_test, predictions, labels=CLASSES),
+        index=CLASSES, columns=CLASSES
+    ).to_csv(OUT / "confusion_matrix.csv")
+    (OUT / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    pd.DataFrame({
+        "job_id": df.loc[X_test.index, "job_id"],
+        "actual": y_test,
+        "predicted": predictions,
+    }).to_csv(OUT / "holdout_predictions.csv", index=False)
+
+
+if __name__ == "__main__":
+    main()
