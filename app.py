@@ -2209,19 +2209,24 @@ elif st.session_state.page == "method":
             "Test": [
                 "Job category classifier · stratified holdout (n=2,146)",
                 "Job category classifier · temporal holdout (n=2,514)",
+                "Job category classifier · stratified balanced accuracy",
+                "Job category classifier · stratified weighted F1",
                 "Role recommender · simulated offline Top-1 (n=1,601)",
                 "Role recommender · simulated offline Top-3 (n=1,601)",
             ],
             "Result": [
                 "87.79% accuracy · 78.26% macro F1",
                 "88.50% accuracy · 76.07% macro F1",
+                "79.82%",
+                "88.02%",
                 "38.66% Top-1 role accuracy",
                 "68.02% Top-3 role accuracy",
             ],
         })
         st.dataframe(evaluation, hide_index=True, use_container_width=True)
         st.caption(
-            "Evaluation run: 10 Dec 2026. Classifier trained on 10,728 labeled job ads "
+            "Model selected by 5-fold CV: LinearSVC (C=0.1). Evaluation run: 10 Dec 2026. " 
+            "Classifier trained on 10,728 labeled job ads "
             "(8,582 train / 2,146 test; 7 categories). Temporal evaluation trained on "
             "8,214 historical ads and tested on 2,514 later-period ads. "
             "Role recommendations use simulated skill masking, not real-user outcomes. "
