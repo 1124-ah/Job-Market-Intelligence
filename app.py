@@ -2207,14 +2207,28 @@ elif st.session_state.page == "method":
         st.markdown(f"### {tr('quality')}")
         evaluation = pd.DataFrame({
             "Test": [
-                "Job category classification (7 classes)",
-                "Classifier: train 2014–15, test 2016",
-                "Job recommender: same role in top 10",
-                "Role recommender: right role in top 1 / top 3",
+                "Job category classifier · stratified holdout (n=2,146)",
+                "Job category classifier · temporal holdout (n=2,514)",
+                "Role recommender · simulated offline Top-1 (n=1,601)",
+                "Role recommender · simulated offline Top-3 (n=1,601)",
             ],
-            "Result": ["72% accuracy (46% baseline), macro F1 0.58", "72% accuracy", "42% (5% random)", "38% / 64%"],
+            "Result": [
+                "87.79% accuracy · 78.26% macro F1",
+                "88.50% accuracy · 76.07% macro F1",
+                "38.66% Top-1 role accuracy",
+                "68.02% Top-3 role accuracy",
+            ],
         })
         st.dataframe(evaluation, hide_index=True, use_container_width=True)
+        st.caption(
+            "Evaluation run: 10 Dec 2026. Classifier trained on 10,728 labeled job ads "
+            "(8,582 train / 2,146 test; 7 categories). Temporal evaluation trained on "
+            "8,214 historical ads and tested on 2,514 later-period ads. "
+            "Role recommendations use simulated skill masking, not real-user outcomes. "
+            "Job retrieval Top-10 is not displayed until re-evaluated with the source job "
+            "excluded from its candidate list. CV skill-extraction accuracy is not measured "
+            "because no manually labeled CV benchmark is available."
+        )
 
         st.markdown(f"### {tr('limitations')}")
         st.markdown(
