@@ -10,6 +10,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
+from cv_analyzer import render_cv_analyzer
 
 # ---------------------------------------------------------------------
 # Egypt Digital Jobs Intelligence — redesigned Streamlit application
@@ -878,6 +879,7 @@ with st.sidebar:
         ("overview", "◈", tr("overview")),
         ("market", "⌕", tr("market")),
         ("trends", "↗", tr("trends")),
+        ("cv", "▤", "CV Analyzer" if not is_ar else "محلل السيرة الذاتية"),
         ("advisor", "◉", "Career Intelligence" if not is_ar else "تحليل المسار المهني"),
         ("tutor", "✦", "AI Career Tutor" if not is_ar else "المستشار التعليمي الذكي"),
         ("method", "ⓘ", tr("method")),
@@ -1448,6 +1450,13 @@ elif st.session_state.page == "trends":
         fig.update_xaxes(autorange="reversed", title="Rank (lower is better)")
         fig.update_yaxes(title="")
         show_chart(style_chart(fig, max(360, 35 * len(show))), "rank_comparison")
+
+# ---------------------------------------------------------------------
+# CV Analyzer — integrated into JobPulse navigation
+# ---------------------------------------------------------------------
+
+elif st.session_state.page == "cv":
+    render_cv_analyzer(DATA_DIR or "data/processed", st.session_state.language)
 
 # ---------------------------------------------------------------------
 # Career advisor
