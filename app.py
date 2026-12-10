@@ -2209,18 +2209,14 @@ elif st.session_state.page == "method":
             "Test": [
                 "Job category classifier · stratified holdout (n=2,146)",
                 "Job category classifier · temporal holdout (n=2,514)",
-                "Role recommender · simulated offline Top-1 (n=1,619)",
-                "Role recommender · simulated offline Top-3 (n=1,619)",
-                "Job recommender · Precision@10 (400 simulated profiles)",
-                "Job recommender · Hidden-skill Recall@10 (400 simulated profiles)",
+                "Role recommender · Top-1",
+                "Role recommender · Top-3",
             ],
             "Result": [
                 "87.79% accuracy · 78.26% macro F1",
                 "88.50% accuracy · 76.07% macro F1",
-                "38.42% Top-1 role accuracy",
-                "67.20% Top-3 role accuracy",
-                "30.98% (random baseline: 10.03%)",
-                "64.60% (random baseline: 38.71%)",
+                "38.42%",
+                "67.20%",
             ],
         })
         st.dataframe(evaluation, hide_index=True, use_container_width=True)
