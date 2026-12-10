@@ -735,9 +735,10 @@ def learning_path(skills):
 
 def recommend_jobs(user, exp_years, top_n=5):
     idf = ENGINE["idf"]
-    user_weights = {skill: idf.get(skill, 0.0) for skill in user}
-    user_norm_sq = sum(weight ** 2 for weight in user_weights.values())
+    user_weights = {skill: max(float(idf.get(skill, 0.0)), 0.0) for skill in user}
+    user_norm = math.sqrt(sum(weight ** 2 for weight in user_weights.values()))
     rows = []
+    seen_jobs = set()
     for _, row in ENGINE["pool"].iterrows():
         skill_set = set(row["skill_list"])
         matched = skill_set & user
@@ -745,14 +746,20 @@ def recommend_jobs(user, exp_years, top_n=5):
             continue
         if pd.notna(row["exp_min"]) and row["exp_min"] > exp_years + 1:
             continue
-        weights = {skill: idf.get(skill, 0.0) for skill in skill_set}
-        total = sum(weights.values())
-        if total <= 0 or user_norm_sq <= 0:
+        weights = {skill: max(float(idf.get(skill, 0.0)), 0.0) for skill in skill_set}
+        job_norm = math.sqrt(sum(weight ** 2 for weight in weights.values()))
+        if job_norm <= 0 or user_norm <= 0:
             continue
-        coverage = sum(weights[skill] for skill in matched) / total
-        cosine = sum(weights[skill] ** 2 for skill in matched) / (
-            math.sqrt(sum(weight ** 2 for weight in weights.values())) * math.sqrt(user_norm_sq) + 1e-9
-        )
+        dot = sum(user_weights[skill] * weights.get(skill, 0.0) for skill in matched)
+        cosine = dot / (job_norm * user_norm + 1e-12)
+        total = sum(weights.values())
+        coverage = sum(weights[skill] for skill in matched) / total if total > 0 else 0.0
+        title = str(row["job_title"]).strip()
+        company = str(row["company"]).strip()
+        dedupe_key = (title.casefold(), company.casefold())
+        if dedupe_key in seen_jobs:
+            continue
+        seen_jobs.add(dedupe_key)
         rows.append({
             "job_title": row["job_title"],
             "company": row["company"],
@@ -761,11 +768,17 @@ def recommend_jobs(user, exp_years, top_n=5):
             "min_exp": row["exp_min"],
             "match_%": round(coverage * 100),
             "missing": ", ".join(sorted(skill_set - user)),
-            "_score": 0.5 * coverage + 0.5 * cosine,
+            "_score": cosine,
+            "_coverage": coverage,
         })
     if not rows:
         return pd.DataFrame()
-    return pd.DataFrame(rows).sort_values("_score", ascending=False).head(top_n).drop(columns="_score")
+    return (
+        pd.DataFrame(rows)
+        .sort_values(["_score", "_coverage", "job_title"], ascending=[False, False, True])
+        .head(top_n)
+        .drop(columns=["_score", "_coverage"])
+    )
 
 
 # ---------------------------------------------------------------------
