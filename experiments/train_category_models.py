@@ -63,7 +63,7 @@ def load_dataset() -> pd.DataFrame:
     df = df[df["job_category1"].isin(CLASSES)].copy()
     # Remove exact duplicate records before splitting. Keep one row per job ID.
     df = df.drop_duplicates("job_id")
-    df["text"] = df["skill_text"].astype(str).str.strip()
+    df["job_title"] = df["job_title"].astype(str).str.strip()
     return df.reset_index(drop=True)
 
 
@@ -71,7 +71,7 @@ def main() -> None:
     df = load_dataset()
     if df["job_category1"].nunique() != len(CLASSES):
         raise ValueError("Not all seven target categories are present in the dataset.")
-    X = df[["text", "city", "career_level", "exp_min"]]
+    X = df[["job_title", "skill_text", "city", "career_level", "exp_min"]]
     y = df["job_category1"]
 
     X_train, X_test, y_train, y_test = train_test_split(
@@ -80,11 +80,22 @@ def main() -> None:
 
     features = ColumnTransformer(
         transformers=[
-            ("words", TfidfVectorizer(
-                lowercase=True, strip_accents="unicode",
-                ngram_range=(1, 2), min_df=2, max_df=0.98,
-                sublinear_tf=True, max_features=150_000
-            ), "text"),
+            ("title_word", TfidfVectorizer(
+                lowercase=True, strip_accents="unicode", ngram_range=(1, 2),
+                min_df=2, sublinear_tf=True, max_features=60_000
+            ), "job_title"),
+            ("title_char", TfidfVectorizer(
+                analyzer="char_wb", lowercase=True, ngram_range=(3, 5),
+                min_df=2, sublinear_tf=True, max_features=80_000
+            ), "job_title"),
+            ("skills_word", TfidfVectorizer(
+                lowercase=True, strip_accents="unicode", ngram_range=(1, 2),
+                min_df=2, sublinear_tf=True, max_features=120_000
+            ), "skill_text"),
+            ("skills_char", TfidfVectorizer(
+                analyzer="char_wb", lowercase=True, ngram_range=(3, 5),
+                min_df=2, sublinear_tf=True, max_features=80_000
+            ), "skill_text"),
             ("city", OneHotEncoder(handle_unknown="ignore"), ["city"]),
             ("level", OneHotEncoder(handle_unknown="ignore"), ["career_level"]),
             ("experience", Pipeline([
@@ -100,15 +111,19 @@ def main() -> None:
         ("classifier", LinearSVC(class_weight="balanced", random_state=42)),
     ])
 
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    min_class_count = int(y_train.value_counts().min())
+    n_splits = min(5, min_class_count)
+    if n_splits < 2:
+        raise ValueError("At least two training examples per class are required for stratified CV.")
+    cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
     param_grid = [
         {
             "classifier": [LinearSVC(class_weight="balanced", random_state=42)],
-            "classifier__C": [0.1, 0.3, 1.0, 3.0],
+            "classifier__C": [0.03, 0.1, 0.3, 1.0, 3.0, 10.0],
         },
         {
-            "classifier": [LogisticRegression(class_weight="balanced", max_iter=3000, solver="lbfgs")],
-            "classifier__C": [0.1, 0.3, 1.0, 3.0],
+            "classifier": [LogisticRegression(class_weight="balanced", max_iter=4000, solver="lbfgs")],
+            "classifier__C": [0.03, 0.1, 0.3, 1.0, 3.0, 10.0],
         },
     ]
     search = GridSearchCV(
@@ -159,7 +174,9 @@ def main() -> None:
         "test_rows": int(len(X_test)),
         "classes": sorted(y.unique().tolist()),
         "best_params": search.best_params_,
+        "cv_folds": int(n_splits),
         "best_cv_macro_f1": float(search.best_score_),
+        "best_model": type(search.best_estimator_.named_steps["classifier"]).__name__,
         "holdout_accuracy": float(accuracy_score(y_test, predictions)),
         "holdout_macro_f1": float(f1_score(y_test, predictions, average="macro")),
         "holdout_weighted_f1": float(f1_score(y_test, predictions, average="weighted")),
