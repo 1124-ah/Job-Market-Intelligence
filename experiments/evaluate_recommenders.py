@@ -83,13 +83,21 @@ def main():
     role_df = jobs.drop_duplicates("job_id").copy()
     role_df["skills_list"] = role_df["job_id"].map(by_job).apply(lambda x: x if isinstance(x, list) else [])
     role_df = role_df[role_df["role"].notna() & (role_df["role"].astype(str) != "Other")]
-    train_ids, test_ids = [], []
+    # Three-way, per-role split: fit on train, choose method on validation,
+    # and report once on an untouched test set.
+    train_ids, val_ids, test_ids = [], [], []
     for _, group in role_df.groupby("role"):
         indices = rng.permutation(group.index.to_numpy())
-        cut = max(1, int(round(len(indices) * 0.8)))
-        train_ids.extend(indices[:cut])
-        test_ids.extend(indices[cut:])
-    train, test = role_df.loc[train_ids], role_df.loc[test_ids]
+        n_group = len(indices)
+        n_train = max(1, int(round(n_group * 0.60)))
+        n_val = max(1, int(round(n_group * 0.20))) if n_group >= 5 else 0
+        if n_train + n_val >= n_group:
+            n_val = max(0, n_group - n_train - 1)
+        train_ids.extend(indices[:n_train])
+        val_ids.extend(indices[n_train:n_train + n_val])
+        test_ids.extend(indices[n_train + n_val:])
+    train, validation, test = role_df.loc[train_ids], role_df.loc[val_ids], role_df.loc[test_ids]
+
     profiles = {}
     for role, group in train.groupby("role"):
         counts = {}
@@ -97,21 +105,67 @@ def main():
             for skill in set(row_skills):
                 counts[skill] = counts.get(skill, 0) + 1
         profiles[str(role)] = {s: count / max(len(group), 1) for s, count in counts.items()}
-    top1 = top3 = evaluated = 0
-    for _, row in test.iterrows():
-        row_skills = row["skills_list"]
-        if len(row_skills) < 3:
-            continue
-        hide_n = max(1, int(round(len(row_skills) * 0.4)))
-        query = set(rng.permutation(row_skills)[:max(1, len(row_skills) - hide_n)])
-        ranked = sorted(profiles, key=lambda role: (-sum(profiles[role].get(s, 0.0) for s in query), role))
-        actual = str(row["role"])
-        evaluated += 1
-        top1 += int(bool(ranked) and ranked[0] == actual)
-        top3 += int(actual in ranked[:3])
+    role_count = max(len(profiles), 1)
+    skill_role_counts = {
+        skill: sum(skill in profile for profile in profiles.values())
+        for profile in profiles.values() for skill in profile
+    }
+
+    def role_weights(role, method):
+        profile = profiles[role]
+        if method == "baseline":
+            return profile
+        return {
+            skill: weight * np.log1p(role_count / max(skill_role_counts.get(skill, 1), 1))
+            for skill, weight in profile.items()
+        }
+
+    def score_row(row, method):
+        query = set(row["query_skills"])
+        scores = {}
+        for role in profiles:
+            weights = role_weights(role, method)
+            denom = sum(weights.values())
+            scores[role] = sum(weights.get(skill, 0.0) for skill in query) / max(denom, 1e-12)
+        return sorted(scores, key=lambda role: (-scores[role], role))
+
+    def masked_rows(frame):
+        prepared = []
+        for _, row in frame.iterrows():
+            row_skills = list(row["skills_list"])
+            if len(row_skills) < 3:
+                continue
+            hide_n = max(1, int(round(len(row_skills) * 0.4)))
+            query = set(rng.permutation(row_skills)[:max(1, len(row_skills) - hide_n)])
+            prepared.append({"query_skills": query, "actual": str(row["role"])})
+        return prepared
+
+    validation_rows = masked_rows(validation)
+    test_rows = masked_rows(test)
+
+    def evaluate_role(rows, method):
+        if not rows:
+            return {"top1": None, "top3": None, "evaluated": 0}
+        top1 = top3 = 0
+        for row in rows:
+            ranked = score_row(row, method)
+            actual = row["actual"]
+            top1 += int(bool(ranked) and ranked[0] == actual)
+            top3 += int(actual in ranked[:3])
+        return {"top1": top1 / len(rows), "top3": top3 / len(rows), "evaluated": len(rows)}
+
+    # Hyperparameter/method choice is validation-only; final figures use test only.
+    validation_baseline = evaluate_role(validation_rows, "baseline")
+    validation_distinctive = evaluate_role(validation_rows, "distinctive")
+    selected_method = "distinctive" if (
+        (validation_distinctive["top1"] or 0) > (validation_baseline["top1"] or 0)
+        or ((validation_distinctive["top1"] or 0) == (validation_baseline["top1"] or 0)
+            and (validation_distinctive["top3"] or 0) >= (validation_baseline["top3"] or 0))
+    ) else "baseline"
+    test_metrics = evaluate_role(test_rows, selected_method)
 
     result = {
-        "protocol": "seed=42; source job excluded; retrieval relevance = candidate contains a held-out target skill; hide 40% of target skills; historical role holdout",
+        "protocol": "seed=42; source job excluded; retrieval relevance = candidate contains a held-out target skill; hide 40% of target skills; role split 60/20/20 by role; fit on train, choose baseline vs role-distinctive weighting on validation, report untouched test",
         "job_recommender": {
             "eligible_jobs": int(len(pool)), "sampled_queries": int(n),
             "precision_at_10": float(np.mean(precision_at_10)) if precision_at_10 else None,
@@ -121,9 +175,11 @@ def main():
             "random_hidden_skill_recall_at_10": float(np.mean(random_hidden_skill_recall_at_10)) if random_hidden_skill_recall_at_10 else None,
         },
         "role_recommender": {
-            "training_jobs": int(len(train)), "heldout_jobs_evaluated": int(evaluated),
-            "top1_role_accuracy": float(top1 / evaluated) if evaluated else None,
-            "top3_role_accuracy": float(top3 / evaluated) if evaluated else None,
+            "training_jobs": int(len(train)), "validation_jobs": int(len(validation)), "test_jobs_evaluated": int(test_metrics["evaluated"]),
+            "selected_method": selected_method,
+            "validation_baseline_top1": validation_baseline["top1"], "validation_baseline_top3": validation_baseline["top3"],
+            "validation_distinctive_top1": validation_distinctive["top1"], "validation_distinctive_top3": validation_distinctive["top3"],
+            "top1_role_accuracy": test_metrics["top1"], "top3_role_accuracy": test_metrics["top3"],
             "role_count": int(len(profiles)),
         },
         "caution": "Simulated offline evaluation; not a real-user success or hiring probability."
