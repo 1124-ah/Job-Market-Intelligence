@@ -212,8 +212,7 @@ def render_cv_analyzer(data_dir, language="en"):
     t = {
         "title": "محلل السيرة الذاتية" if is_ar else "CV Analyzer",
         "subtitle": "حوّل سيرتك الذاتية إلى ملف مهارات وترشيحات مهنية مرتبطة ببيانات JobPulse." if is_ar else "Turn your CV into a skills profile and opportunities connected to JobPulse.",
-        "privacy": "يُعالج الملف داخل جلسة التطبيق ولا يُحفظ في مجلدات المشروع. ملفات PDF المصوّرة تحتاج OCR، وهو غير متاح في هذه النسخة." if is_ar else "The uploaded file is processed in the app session and is not saved to project folders. Scanned PDFs require OCR, which is not included in this version.",
-        "upload": "ارفع السيرة الذاتية (PDF أو DOCX)" if is_ar else "Upload your CV (PDF or DOCX)",
+        "upload": "ارفع سيرتك الذاتية" if is_ar else "Upload your CV",
         "skills": "المهارات المكتشفة" if is_ar else "Detected skills",
         "count": "عدد المهارات" if is_ar else "Skills detected",
         "role": "مدى التوافق مع المسارات المهنية" if is_ar else "Role fit against JobPulse profiles",
@@ -232,7 +231,6 @@ def render_cv_analyzer(data_dir, language="en"):
     # Privacy guidance is intentionally secondary, not a prominent alert.
     st.title("📄 " + t["title"])
     st.caption(t["subtitle"])
-    st.caption("🔒 " + t["privacy"])
 
     data_dir = Path(data_dir)
     @st.cache_data
@@ -263,24 +261,40 @@ def render_cv_analyzer(data_dir, language="en"):
 
     uploaded = st.file_uploader(t["upload"], type=["pdf", "docx"], accept_multiple_files=False, key="jobpulse_cv_upload")
     if not uploaded:
-        st.markdown("### " + ("كيف يعمل المحلل؟" if is_ar else "How the analyzer works"))
-        st.markdown("- " + ("استخراج النص من PDF أو DOCX." if is_ar else "Extract text from PDF or DOCX."))
-        st.markdown("- " + ("اكتشاف المهارات باستخدام قاموس المهارات والمرادفات." if is_ar else "Detect skills using the skill dictionary and aliases."))
-        st.markdown("- " + ("مقارنة المهارات بالمسارات المهنية والوظائف الموجودة." if is_ar else "Compare skills with existing role profiles and job ads."))
+        st.markdown(
+            "<div style='border:1px solid rgba(120,140,180,.22);border-radius:18px;padding:28px;"
+            "background:linear-gradient(125deg,rgba(54,91,160,.12),rgba(125,75,190,.10));"
+            "text-align:center;margin-top:18px'>"
+            "<div style='font-size:46px'>✦　📄　✦</div>"
+            "<div style='font-size:22px;font-weight:700;margin:10px 0'>"
+            + ("ملفك المهني يبدأ من هنا" if is_ar else "Your next career move starts here")
+            + "</div><div style='opacity:.75'>"
+            + ("ارفع سيرتك لعرض المهارات والمسارات والوظائف المناسبة." if is_ar else "Upload your CV to reveal skills, role matches, and relevant jobs.")
+            + "</div></div>",
+            unsafe_allow_html=True,
+        )
         return
 
     try:
         cv_text, file_type = extract_cv_text(uploaded)
         skills = extract_skills(cv_text, vocabulary)
         st.success(f"{t['read']}: {file_type} · {len(cv_text):,} {t['text']}")
-        c1, c2 = st.columns([1, 2])
-        c1.metric(t["count"], len(skills))
-        with c2:
-            st.subheader(t["skills"])
-            if skills:
-                st.write(" · ".join(skills))
-            else:
-                st.warning(t["no_skills"])
+        st.markdown(
+            "<div style='display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 20px'>"
+            "<div style='flex:1;min-width:150px;padding:18px;border-radius:16px;"
+            "background:linear-gradient(135deg,#183B68,#315B91);color:white'>"
+            "<div style='font-size:13px;opacity:.8'>" + ("المهارات المكتشفة" if is_ar else "SKILLS DETECTED")
+            + "</div><div style='font-size:32px;font-weight:800'>" + str(len(skills)) + "</div></div>"
+            "<div style='flex:2;min-width:220px;padding:18px;border-radius:16px;"
+            "background:linear-gradient(135deg,rgba(111,76,180,.16),rgba(40,160,190,.13));"
+            "border:1px solid rgba(120,140,180,.22)'>"
+            "<div style='font-weight:700;margin-bottom:8px'>" + ("بصمتك المهارية" if is_ar else "YOUR SKILL SIGNATURE")
+            + "</div><div style='line-height:2'>" + "　✦　".join(skills[:12])
+            + ("　…" if len(skills) > 12 else "") + "</div></div></div>",
+            unsafe_allow_html=True,
+        )
+        if not skills:
+            st.warning(t["no_skills"])
         if not skills:
             return
 
@@ -306,6 +320,9 @@ def render_cv_analyzer(data_dir, language="en"):
         st.divider()
         st.subheader(t["role"])
         role_results = recommend_roles(set(skills), profiles)
+        if not role_results.empty:
+            chart_data = role_results[["Role", "Profile coverage"]].set_index("Role")
+            st.bar_chart(chart_data, horizontal=True, height=250)
         st.dataframe(role_results, use_container_width=True, hide_index=True)
         st.caption(t["coverage_note"])
         if not role_results.empty:
