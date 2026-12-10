@@ -60,7 +60,8 @@ def main():
             recommended_hidden.update(set(pool.iloc[int(idx)]["skills_list"]) & hidden)
         precision_at_10.append(len(ranked_relevant) / 10.0)
         hidden_skill_recall_at_10.append(len(recommended_hidden) / max(len(hidden), 1))
-        reciprocal_ranks.append(1.0 / (ranked_relevant[0] + 1) if ranked_relevant else 0.0)
+        first_relevant_rank = next((rank + 1 for rank, idx in enumerate(ranked) if relevant[int(idx)]), None)
+        reciprocal_ranks.append(1.0 / first_relevant_rank if first_relevant_rank else 0.0)
 
         random_candidates = rng.choice([i for i in range(len(pool)) if i != target],
                                        size=min(10, max(len(pool) - 1, 1)), replace=False)
