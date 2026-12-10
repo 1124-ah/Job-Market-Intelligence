@@ -2224,16 +2224,6 @@ elif st.session_state.page == "method":
             ],
         })
         st.dataframe(evaluation, hide_index=True, use_container_width=True)
-        st.caption(
-            "Model selected by 5-fold CV: LinearSVC (C=0.1). Evaluation run: 10 Dec 2026. " 
-            "Classifier trained on 10,728 labeled job ads "
-            "(8,582 train / 2,146 test; 7 categories). Temporal evaluation trained on "
-            "8,214 historical ads and tested on 2,514 later-period ads. "
-            "Role recommendations use simulated skill masking, not real-user outcomes. "
-            "Job retrieval Top-10 is not displayed until re-evaluated with the source job "
-            "excluded from its candidate list. CV skill-extraction accuracy is not measured "
-            "because no manually labeled CV benchmark is available."
-        )
 
         st.markdown(f"### {tr('limitations')}")
         st.markdown(
