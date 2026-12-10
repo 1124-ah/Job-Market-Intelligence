@@ -229,7 +229,7 @@ def render_cv_analyzer(data_dir, language="en"):
     }
     # Keep this page visually consistent with the other JobPulse modules.
     # Privacy guidance is intentionally secondary, not a prominent alert.
-    st.title("📄 " + t["title"])
+    st.title("🪄 " + t["title"])
     st.caption(t["subtitle"])
 
     data_dir = Path(data_dir)
@@ -265,7 +265,7 @@ def render_cv_analyzer(data_dir, language="en"):
             "<div style='border:1px solid rgba(120,140,180,.22);border-radius:18px;padding:28px;"
             "background:linear-gradient(125deg,rgba(54,91,160,.12),rgba(125,75,190,.10));"
             "text-align:center;margin-top:18px'>"
-            "<div style='font-size:46px'>✦　📄　✦</div>"
+            "<div style='font-size:46px'>✨　🧩　✨</div>"
             "<div style='font-size:22px;font-weight:700;margin:10px 0'>"
             + ("ملفك المهني يبدأ من هنا" if is_ar else "Your next career move starts here")
             + "</div><div style='opacity:.75'>"
