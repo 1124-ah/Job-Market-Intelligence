@@ -294,28 +294,6 @@ st.markdown(
 # Theme and layout styles
 # ---------------------------------------------------------------------
 
-st.set_page_config(
-    page_title="JobPulse | Egypt Digital Jobs Intelligence",
-    page_icon="✦",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-DATA_DIR = "data/processed/" if os.path.exists("data/processed/job_pool.csv") else ""
-N_RECENT = 1390
-
-CATEGORIES = [
-    "IT/Software Development",
-    "Marketing",
-    "Creative/Design",
-    "Customer Service/Support",
-    "Sales/Retail/Business Development",
-    "Engineering",
-    "Project/Program Management",
-]
-
-LEVEL_RANK = {"Beginner": 0, "Mixed": 1, "Intermediate": 2, "Advanced": 3}
-
 # ---------------------------------------------------------------------
 # Theme and language
 # ---------------------------------------------------------------------
