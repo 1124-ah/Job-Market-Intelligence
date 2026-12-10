@@ -23,54 +23,88 @@ def main():
     idf = dict(zip(idf_frame["skill"].astype(str), pd.to_numeric(idf_frame["idf"], errors="coerce").fillna(0.0)))
     n = min(400, len(pool))
     targets = rng.choice(len(pool), size=n, replace=False)
-    precision_at_10 = []
-    hidden_skill_recall_at_10 = []
-    random_precision_at_10 = []
-    random_hidden_skill_recall_at_10 = []
-    reciprocal_ranks = []
+    methods = ("hybrid", "cosine", "weighted_jaccard", "coverage")
+    query_rows = []
     for target in targets:
         skills = set(pool.iloc[target]["skills_list"])
         shuffled = rng.permutation(sorted(skills))
         hide_n = max(1, int(round(len(skills) * 0.4)))
         hidden = set(shuffled[:hide_n])
         query = skills - hidden
-        qnorm = np.sqrt(sum(idf.get(s, 0.0) ** 2 for s in query))
-        scores = []
-        relevant = []
+        query_rows.append({"target": int(target), "query": query, "hidden": hidden})
+    # Select the retrieval scoring rule on validation queries; report only on held-out queries.
+    split_at = max(1, int(round(len(query_rows) * 0.5)))
+    validation_queries, test_queries = query_rows[:split_at], query_rows[split_at:]
+
+    def rank_jobs(query, target, method):
+        qnorm = np.sqrt(sum(max(0.0, idf.get(s, 0.0)) ** 2 for s in query))
+        scored = []
         for candidate_index, candidate in enumerate(pool["skills_list"]):
-            # Never recommend the source record as its own result.
             if candidate_index == target:
-                scores.append(float("-inf"))
-                relevant.append(False)
                 continue
             cset = set(candidate)
             matched = cset & query
             weights = {s: max(0.0, idf.get(s, 0.0)) for s in cset}
+            total = sum(weights.values())
             cnorm = np.sqrt(sum(w*w for w in weights.values()))
-            coverage = sum(weights[s] for s in matched) / max(sum(weights.values()), 1e-12)
-            cosine = sum(weights[s] ** 2 for s in matched) / (cnorm*qnorm + 1e-12) if cnorm > 0 and qnorm > 0 else 0.0
-            scores.append(0.5 * coverage + 0.5 * cosine)
-            # A relevant result contains at least one skill hidden from the profile.
-            relevant.append(bool(cset & hidden))
+            matched_weight = sum(weights[s] for s in matched)
+            coverage = matched_weight / max(total, 1e-12)
+            cosine = matched_weight / (cnorm*qnorm + 1e-12) if cnorm > 0 and qnorm > 0 else 0.0
+            union_weight = sum(max(0.0, idf.get(s, 0.0)) for s in (cset | query))
+            weighted_jaccard = matched_weight / max(union_weight, 1e-12)
+            if method == "cosine":
+                score = cosine
+            elif method == "weighted_jaccard":
+                score = weighted_jaccard
+            elif method == "coverage":
+                score = coverage
+            else:
+                score = 0.5 * cosine + 0.5 * weighted_jaccard
+            scored.append((score, candidate_index))
+        scored.sort(key=lambda item: (-item[0], item[1]))
+        return [idx for _, idx in scored[:10]]
 
-        ranked = np.argsort(-np.asarray(scores))[:10]
-        ranked_relevant = [int(i) for i in ranked if relevant[int(i)]]
-        recommended_hidden = set()
-        for idx in ranked:
-            recommended_hidden.update(set(pool.iloc[int(idx)]["skills_list"]) & hidden)
-        precision_at_10.append(len(ranked_relevant) / 10.0)
-        hidden_skill_recall_at_10.append(len(recommended_hidden) / max(len(hidden), 1))
-        first_relevant_rank = next((rank + 1 for rank, idx in enumerate(ranked) if relevant[int(idx)]), None)
-        reciprocal_ranks.append(1.0 / first_relevant_rank if first_relevant_rank else 0.0)
+    def score_retrieval(queries, method):
+        precisions, recalls, reciprocal = [], [], []
+        for item in queries:
+            ranked = rank_jobs(item["query"], item["target"], method)
+            hidden = item["hidden"]
+            relevant = [idx for idx in ranked if set(pool.iloc[idx]["skills_list"]) & hidden]
+            found_hidden = set()
+            for idx in ranked:
+                found_hidden.update(set(pool.iloc[idx]["skills_list"]) & hidden)
+            precisions.append(len(relevant) / 10.0)
+            recalls.append(len(found_hidden) / max(len(hidden), 1))
+            reciprocal.append(1.0 / (ranked.index(relevant[0]) + 1) if relevant else 0.0)
+        return {
+            "precision_at_10": float(np.mean(precisions)) if precisions else None,
+            "hidden_skill_recall_at_10": float(np.mean(recalls)) if recalls else None,
+            "mean_reciprocal_rank": float(np.mean(reciprocal)) if reciprocal else None,
+            "queries": len(queries),
+        }
 
-        random_candidates = rng.choice([i for i in range(len(pool)) if i != target],
-                                       size=min(10, max(len(pool) - 1, 1)), replace=False)
-        random_relevant = [int(i) for i in random_candidates if relevant[int(i)]]
-        random_hidden = set()
-        for idx in random_candidates:
-            random_hidden.update(set(pool.iloc[int(idx)]["skills_list"]) & hidden)
-        random_precision_at_10.append(len(random_relevant) / 10.0)
-        random_hidden_skill_recall_at_10.append(len(random_hidden) / max(len(hidden), 1))
+    validation_retrieval = {method: score_retrieval(validation_queries, method) for method in methods}
+    selected_job_method = max(
+        methods,
+        key=lambda method: (
+            validation_retrieval[method]["precision_at_10"] or 0,
+            validation_retrieval[method]["hidden_skill_recall_at_10"] or 0,
+            validation_retrieval[method]["mean_reciprocal_rank"] or 0,
+        ),
+    )
+    job_test_metrics = score_retrieval(test_queries, selected_job_method)
+    random_precision, random_recall = [], []
+    for item in test_queries:
+        candidates = rng.choice([i for i in range(len(pool)) if i != item["target"]],
+                                size=min(10, max(len(pool)-1, 1)), replace=False)
+        relevant = [int(i) for i in candidates if set(pool.iloc[int(i)]["skills_list"]) & item["hidden"]]
+        found = set()
+        for idx in candidates:
+            found.update(set(pool.iloc[int(idx)]["skills_list"]) & item["hidden"])
+        random_precision.append(len(relevant) / 10.0)
+        random_recall.append(len(found) / max(len(item["hidden"]), 1))
+    job_test_metrics["random_precision_at_10"] = float(np.mean(random_precision)) if random_precision else None
+    job_test_metrics["random_hidden_skill_recall_at_10"] = float(np.mean(random_recall)) if random_recall else None
 
     # Role fit is evaluated on historical ads with a per-role 80/20 holdout.
     jobs = pd.read_csv(DATA / "dashboard_jobs.csv")
@@ -182,14 +216,12 @@ def main():
     test_metrics = evaluate_role(test_rows, selected_method)
 
     result = {
-        "protocol": "seed=42; source job excluded; retrieval relevance = candidate contains a held-out target skill; hide 40% of target skills; role split 60/20/20 by role; fit on train, choose among baseline, role-distinctive, cosine, and hybrid on validation, report untouched test",
+        "protocol": "seed=42; source job excluded; retrieval relevance = candidate contains a held-out target skill; hide 40% of target skills; select job retrieval scoring on first half validation queries and report on second half test queries; role split 60/20/20 by role; fit on train, choose among baseline, role-distinctive, cosine, and hybrid on validation, report untouched test",
         "job_recommender": {
             "eligible_jobs": int(len(pool)), "sampled_queries": int(n),
-            "precision_at_10": float(np.mean(precision_at_10)) if precision_at_10 else None,
-            "hidden_skill_recall_at_10": float(np.mean(hidden_skill_recall_at_10)) if hidden_skill_recall_at_10 else None,
-            "mean_reciprocal_rank": float(np.mean(reciprocal_ranks)) if reciprocal_ranks else None,
-            "random_precision_at_10": float(np.mean(random_precision_at_10)) if random_precision_at_10 else None,
-            "random_hidden_skill_recall_at_10": float(np.mean(random_hidden_skill_recall_at_10)) if random_hidden_skill_recall_at_10 else None,
+            "validation_methods": validation_retrieval,
+            "selected_method": selected_job_method,
+            **job_test_metrics,
         },
         "role_recommender": {
             "training_jobs": int(len(train)), "validation_jobs": int(len(validation)), "test_jobs_evaluated": int(test_metrics["evaluated"]),
