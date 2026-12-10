@@ -125,20 +125,20 @@ def main():
         scores = {}
         for role in profiles:
             weights = role_weights(role, method)
-            denom = sum(weights.values())
-            scores[role] = sum(weights.get(skill, 0.0) for skill in query) / max(denom, 1e-12)
+            matched_weight = sum(weights.get(skill, 0.0) for skill in query)
+            total_weight = sum(weights.values())
+            coverage = matched_weight / max(total_weight, 1e-12)
+            role_norm = np.sqrt(sum(value * value for value in weights.values()))
+            query_norm = np.sqrt(max(len(query), 1))
+            cosine = matched_weight / max(role_norm * query_norm, 1e-12)
+            if method == "hybrid":
+                score = 0.5 * coverage + 0.5 * cosine
+            elif method == "cosine":
+                score = cosine
+            else:
+                score = coverage
+            scores[role] = score
         return sorted(scores, key=lambda role: (-scores[role], role))
-
-    def masked_rows(frame):
-        prepared = []
-        for _, row in frame.iterrows():
-            row_skills = list(row["skills_list"])
-            if len(row_skills) < 3:
-                continue
-            hide_n = max(1, int(round(len(row_skills) * 0.4)))
-            query = set(rng.permutation(row_skills)[:max(1, len(row_skills) - hide_n)])
-            prepared.append({"query_skills": query, "actual": str(row["role"])})
-        return prepared
 
     validation_rows = masked_rows(validation)
     test_rows = masked_rows(test)
@@ -155,17 +155,21 @@ def main():
         return {"top1": top1 / len(rows), "top3": top3 / len(rows), "evaluated": len(rows)}
 
     # Hyperparameter/method choice is validation-only; final figures use test only.
-    validation_baseline = evaluate_role(validation_rows, "baseline")
-    validation_distinctive = evaluate_role(validation_rows, "distinctive")
-    selected_method = "distinctive" if (
-        (validation_distinctive["top1"] or 0) > (validation_baseline["top1"] or 0)
-        or ((validation_distinctive["top1"] or 0) == (validation_baseline["top1"] or 0)
-            and (validation_distinctive["top3"] or 0) >= (validation_baseline["top3"] or 0))
-    ) else "baseline"
+    validation_results = {
+        method: evaluate_role(validation_rows, method)
+        for method in ("baseline", "distinctive", "cosine", "hybrid")
+    }
+    selected_method = max(
+        validation_results,
+        key=lambda method: (
+            validation_results[method]["top1"] or 0,
+            validation_results[method]["top3"] or 0,
+        ),
+    )
     test_metrics = evaluate_role(test_rows, selected_method)
 
     result = {
-        "protocol": "seed=42; source job excluded; retrieval relevance = candidate contains a held-out target skill; hide 40% of target skills; role split 60/20/20 by role; fit on train, choose baseline vs role-distinctive weighting on validation, report untouched test",
+        "protocol": "seed=42; source job excluded; retrieval relevance = candidate contains a held-out target skill; hide 40% of target skills; role split 60/20/20 by role; fit on train, choose among baseline, role-distinctive, cosine, and hybrid on validation, report untouched test",
         "job_recommender": {
             "eligible_jobs": int(len(pool)), "sampled_queries": int(n),
             "precision_at_10": float(np.mean(precision_at_10)) if precision_at_10 else None,
@@ -177,8 +181,7 @@ def main():
         "role_recommender": {
             "training_jobs": int(len(train)), "validation_jobs": int(len(validation)), "test_jobs_evaluated": int(test_metrics["evaluated"]),
             "selected_method": selected_method,
-            "validation_baseline_top1": validation_baseline["top1"], "validation_baseline_top3": validation_baseline["top3"],
-            "validation_distinctive_top1": validation_distinctive["top1"], "validation_distinctive_top3": validation_distinctive["top3"],
+            "validation_methods": validation_results,
             "top1_role_accuracy": test_metrics["top1"], "top3_role_accuracy": test_metrics["top3"],
             "role_count": int(len(profiles)),
         },
