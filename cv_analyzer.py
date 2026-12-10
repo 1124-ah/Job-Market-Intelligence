@@ -61,6 +61,10 @@ def extract_skills(text: str, vocabulary: Mapping[str, str] | Iterable[str]) -> 
     for alias in sorted(alias_map, key=lambda value: len(str(value)), reverse=True):
         canonical = str(alias_map[alias]).strip()
         alias = str(alias).strip()
+        # Very short tokens (e.g. C, R, BI, UI) create excessive false positives.
+        # They are only matched when expressed as a longer, unambiguous alias.
+        if len(alias) <= 2 and alias.casefold() not in {"c#", "c++"}:
+            continue
         if alias and canonical and _skill_pattern(alias).search(text):
             found.add(canonical)
     return sorted(found, key=str.casefold)
