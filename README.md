@@ -27,6 +27,22 @@ JobPulse is a data science project that analyzes digital-economy job advertiseme
 
 The repository includes the processed CSV files required by the dashboard under data/processed/. The original source datasets are not redistributed in full; refer to their source pages and licenses for access and usage terms.
 
+## Universal CV Analyzer
+
+The **CV Analyzer** is designed as a broader, cross-industry CV skills reader—not only a search box for skills already present in the JobPulse job-ad dataset.
+
+It currently:
+
+- Accepts selectable-text **PDF** and **DOCX** resumes and extracts their text locally in the Streamlit session.
+- Detects skills using both the project's skill aliases and an additional curated cross-industry baseline vocabulary spanning technology, business, finance, marketing, HR, engineering, healthcare, education, legal, operations, and transferable skills.
+- Shows detected skills even when they do not appear in the JobPulse job-ad vocabulary.
+- Keeps dataset-based recommendations separate: role-profile comparisons, skill-gap priorities, and matching vacancies use only skills that map to the project's processed reference data.
+- Provides practical learning actions for identified skill gaps and labels profile coverage as a comparison indicator—not a hiring probability or model-accuracy score.
+
+**Important scope distinction:** the wider vocabulary improves CV skill recognition, but it does not create external vacancies, validate every profession, or make JobPulse a live job-search service. If a detected skill has no match in the project dataset, it can still appear in the CV skill profile, while dataset-based job and role recommendations may be unavailable. The current cross-industry vocabulary is a curated baseline, not a complete occupational taxonomy or a validated import of ESCO/O*NET.
+
+**File and privacy notes:** scanned/image-only PDFs are not OCR-processed and may not yield text. The analyzer reads the uploaded document for the current analysis; avoid uploading sensitive information you do not want processed in the app environment.
+
 ## Data and modeling workflow
 
 The analysis notebooks are intended to be followed in this order:
