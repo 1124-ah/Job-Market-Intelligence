@@ -101,9 +101,19 @@ def main() -> None:
     ])
 
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    param_grid = [
+        {
+            "classifier": [LinearSVC(class_weight="balanced", random_state=42)],
+            "classifier__C": [0.1, 0.3, 1.0, 3.0],
+        },
+        {
+            "classifier": [LogisticRegression(class_weight="balanced", max_iter=3000, solver="lbfgs")],
+            "classifier__C": [0.1, 0.3, 1.0, 3.0],
+        },
+    ]
     search = GridSearchCV(
         pipeline,
-        param_grid={"classifier__C": [0.1, 0.3, 1.0, 3.0]},
+        param_grid=param_grid,
         scoring={"macro_f1": "f1_macro", "accuracy": "accuracy"},
         refit="macro_f1",
         cv=cv,
