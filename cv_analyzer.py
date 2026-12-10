@@ -266,11 +266,39 @@ def render_cv_analyzer(data_dir, language="en"):
         if not skills:
             return
 
+        # Mr. Mido adds a light, supportive comment without changing any score.
+        mido_lines = (
+            [
+                "مستر ميدو: السيرة الذاتية مش CV بس… دي تريلر لفيلم نجاحك. بس خلّينا نزبط التريلر! 🎬",
+                "مستر ميدو: كل مهارة جديدة بتفتح باب. مش لازم تفتحهم كلهم في يوم واحد يا بطل. 🚪",
+                "مستر ميدو: مفيش CV كامل، فيه CV بيتحسن كل مرة. يلا ناخد خطوة صغيرة! 🛠️",
+                "مستر ميدو: أنا مش هديك درجات من عندي… أنا هقولك إيه اللي محتاج يتظبط بوضوح. 😄",
+            ]
+            if is_ar else
+            [
+                "Mr. Mido: Your CV is the trailer for your career. Let's make the next cut stronger! 🎬",
+                "Mr. Mido: Every new skill opens a door. No need to open them all today. 🚪",
+                "Mr. Mido: No CV is perfect; a CV gets better one focused edit at a time. 🛠️",
+                "Mr. Mido: No made-up grades here. Just honest feedback and a practical next step. 😄",
+            ]
+        )
+        mido_line = mido_lines[len(skills) % len(mido_lines)]
+        st.info("🎩 **" + ("مستر ميدو بيقولك:" if is_ar else "Mr. Mido says:") + "** " + mido_line)
+
         st.divider()
         st.subheader(t["role"])
         role_results = recommend_roles(set(skills), profiles)
         st.dataframe(role_results, use_container_width=True, hide_index=True)
         st.caption(t["coverage_note"])
+        if not role_results.empty:
+            best_role = role_results.iloc[0]
+            best_coverage = float(best_role["Profile coverage"])
+            gap_count = len(build_skill_gap_plan(set(skills), role_results, jobs, profiles))
+            k1, k2, k3 = st.columns(3)
+            k1.metric("توافق المهارات" if is_ar else "Profile coverage", f"{best_coverage:.1f}%")
+            k2.metric("المهارات المكتشفة" if is_ar else "Skills found", len(skills))
+            k3.metric("فجوات ذات أولوية" if is_ar else "Priority gaps", gap_count)
+            st.caption("نسبة التوافق تقارن مهاراتك بملف الدور الأقرب داخل بيانات المشروع؛ ليست Accuracy للموديل ولا احتمال قبول." if is_ar else "Coverage compares your detected skills with the closest role profile in this dataset; it is not model accuracy or a hiring probability.")
 
         st.divider()
         st.subheader("🧭 " + ("خطة تطوير المهارات" if is_ar else "Skill Development Plan"))
