@@ -75,12 +75,22 @@ def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 
     if not required.issubset(profiles.columns):
         raise ValueError(f"Role profiles must contain columns: {', '.join(sorted(required))}")
     rows = []
+    # Skills that distinguish one role from many others carry more ranking weight.
+    role_count = max(int(profiles["role"].nunique()), 1)
+    skill_role_counts = profiles.groupby("skill")["role"].nunique().to_dict()
     for role, frame in profiles.groupby("role"):
-        weights = pd.to_numeric(frame["share_%"], errors="coerce").fillna(0).clip(lower=0)
+        base_weights = pd.to_numeric(frame["share_%"], errors="coerce").fillna(0).clip(lower=0)
+        distinctive = frame["skill"].map(
+            lambda skill: math.log1p(role_count / max(int(skill_role_counts.get(skill, 1)), 1))
+        )
+        weights = base_weights * distinctive
         total = float(weights.sum())
         matched = frame[frame["skill"].isin(user_skills)]
-        coverage = float(pd.to_numeric(matched["share_%"], errors="coerce").fillna(0).clip(lower=0).sum())
-        missing = frame.loc[~frame["skill"].isin(user_skills), "skill"].astype(str).head(8)
+        matched_weights = weights.loc[matched.index]
+        coverage = float(matched_weights.sum())
+        missing = frame.loc[~frame["skill"].isin(user_skills)].sort_values(
+            "share_%", ascending=False
+        )["skill"].astype(str).head(8)
         rows.append({
             "Role": role,
             "Profile coverage": round(100 * coverage / total, 1) if total else 0.0,
