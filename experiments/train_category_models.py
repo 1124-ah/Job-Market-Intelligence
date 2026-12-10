@@ -63,7 +63,7 @@ def load_dataset() -> pd.DataFrame:
     df = df[df["job_category1"].isin(CLASSES)].copy()
     # Remove exact duplicate records before splitting. Keep one row per job ID.
     df = df.drop_duplicates("job_id")
-    df["text"] = (df["job_title"].astype(str) + " " + df["skill_text"]).str.strip()
+    df["text"] = df["skill_text"].astype(str).str.strip()
     return df.reset_index(drop=True)
 
 
@@ -124,6 +124,22 @@ def main() -> None:
     search.fit(X_train, y_train)
     predictions = search.predict(X_test)
 
+    # A separate temporal holdout mirrors the historical evaluation:
+    # train on 2014–2015 and evaluate on 2016. Do not use it for tuning.
+    temporal_train = df["year"].between(2014, 2015)
+    temporal_test = df["year"].eq(2016)
+    temporal_metrics = {}
+    if temporal_train.sum() and temporal_test.sum() and df.loc[temporal_test, "job_category1"].nunique() == len(CLASSES):
+        temporal_model = search.best_estimator_
+        temporal_model.fit(X.loc[temporal_train], y.loc[temporal_train])
+        temporal_pred = temporal_model.predict(X.loc[temporal_test])
+        temporal_metrics = {
+            "temporal_train_rows": int(temporal_train.sum()),
+            "temporal_test_rows": int(temporal_test.sum()),
+            "temporal_accuracy": float(accuracy_score(y.loc[temporal_test], temporal_pred)),
+            "temporal_macro_f1": float(f1_score(y.loc[temporal_test], temporal_pred, average="macro")),
+        }
+
     metrics = {
         "rows": int(len(df)),
         "train_rows": int(len(X_train)),
@@ -135,6 +151,7 @@ def main() -> None:
         "holdout_macro_f1": float(f1_score(y_test, predictions, average="macro")),
         "holdout_weighted_f1": float(f1_score(y_test, predictions, average="weighted")),
         "holdout_balanced_accuracy": float(balanced_accuracy_score(y_test, predictions)),
+        "temporal_evaluation": temporal_metrics,
     }
     print(json.dumps(metrics, indent=2))
     print("\nPer-class report:\n", classification_report(y_test, predictions, zero_division=0))
