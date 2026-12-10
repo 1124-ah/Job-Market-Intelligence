@@ -140,6 +140,18 @@ def main():
             scores[role] = score
         return sorted(scores, key=lambda role: (-scores[role], role))
 
+    def masked_rows(frame):
+        prepared = []
+        for _, row in frame.iterrows():
+            row_skills = list(row["skills_list"])
+            if len(row_skills) < 3:
+                continue
+            hide_n = max(1, int(round(len(row_skills) * 0.4)))
+            keep_n = max(1, len(row_skills) - hide_n)
+            query = set(rng.permutation(row_skills)[:keep_n])
+            prepared.append({"query_skills": query, "actual": str(row["role"])})
+        return prepared
+
     validation_rows = masked_rows(validation)
     test_rows = masked_rows(test)
 
