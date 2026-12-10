@@ -23,30 +23,53 @@ def main():
     idf = dict(zip(idf_frame["skill"].astype(str), pd.to_numeric(idf_frame["idf"], errors="coerce").fillna(0.0)))
     n = min(400, len(pool))
     targets = rng.choice(len(pool), size=n, replace=False)
-    hits = []
+    precision_at_10 = []
+    hidden_skill_recall_at_10 = []
+    random_precision_at_10 = []
+    random_hidden_skill_recall_at_10 = []
+    reciprocal_ranks = []
     for target in targets:
-        skills = pool.iloc[target]["skills_list"]
+        skills = set(pool.iloc[target]["skills_list"])
+        shuffled = rng.permutation(sorted(skills))
         hide_n = max(1, int(round(len(skills) * 0.4)))
-        query = set(rng.permutation(skills)[:max(1, len(skills) - hide_n)])
+        hidden = set(shuffled[:hide_n])
+        query = skills - hidden
         qnorm = np.sqrt(sum(idf.get(s, 0.0) ** 2 for s in query))
         scores = []
+        relevant = []
         for candidate_index, candidate in enumerate(pool["skills_list"]):
-            # Exclude the source job itself: otherwise retrieval is inflated by
-            # allowing the exact target record to recommend itself.
+            # Never recommend the source record as its own result.
             if candidate_index == target:
                 scores.append(float("-inf"))
+                relevant.append(False)
                 continue
             cset = set(candidate)
             matched = cset & query
-            if not matched or qnorm <= 0:
-                scores.append(0.0)
-                continue
-            weights = [max(0.0, idf.get(s, 0.0)) for s in cset]
-            cnorm = np.sqrt(sum(w*w for w in weights))
-            coverage = sum(max(0.0, idf.get(s, 0.0)) for s in matched) / max(sum(weights), 1e-12)
-            cosine = sum(max(0.0, idf.get(s, 0.0))**2 for s in matched) / (cnorm*qnorm + 1e-12)
-            scores.append(0.5*coverage + 0.5*cosine)
-        hits.append(bool(target in np.argsort(-np.asarray(scores))[:10]))
+            weights = {s: max(0.0, idf.get(s, 0.0)) for s in cset}
+            cnorm = np.sqrt(sum(w*w for w in weights.values()))
+            coverage = sum(weights[s] for s in matched) / max(sum(weights.values()), 1e-12)
+            cosine = sum(weights[s] ** 2 for s in matched) / (cnorm*qnorm + 1e-12) if cnorm > 0 and qnorm > 0 else 0.0
+            scores.append(0.5 * coverage + 0.5 * cosine)
+            # A relevant result contains at least one skill hidden from the profile.
+            relevant.append(bool(cset & hidden))
+
+        ranked = np.argsort(-np.asarray(scores))[:10]
+        ranked_relevant = [int(i) for i in ranked if relevant[int(i)]]
+        recommended_hidden = set()
+        for idx in ranked:
+            recommended_hidden.update(set(pool.iloc[int(idx)]["skills_list"]) & hidden)
+        precision_at_10.append(len(ranked_relevant) / 10.0)
+        hidden_skill_recall_at_10.append(len(recommended_hidden) / max(len(hidden), 1))
+        reciprocal_ranks.append(1.0 / (ranked_relevant[0] + 1) if ranked_relevant else 0.0)
+
+        random_candidates = rng.choice([i for i in range(len(pool)) if i != target],
+                                       size=min(10, max(len(pool) - 1, 1)), replace=False)
+        random_relevant = [int(i) for i in random_candidates if relevant[int(i)]]
+        random_hidden = set()
+        for idx in random_candidates:
+            random_hidden.update(set(pool.iloc[int(idx)]["skills_list"]) & hidden)
+        random_precision_at_10.append(len(random_relevant) / 10.0)
+        random_hidden_skill_recall_at_10.append(len(random_hidden) / max(len(hidden), 1))
 
     # Role fit is evaluated on historical ads with a per-role 80/20 holdout.
     jobs = pd.read_csv(DATA / "dashboard_jobs.csv")
@@ -88,11 +111,14 @@ def main():
         top3 += int(actual in ranked[:3])
 
     result = {
-        "protocol": "seed=42; source job excluded from retrieval candidates; historical role holdout; hide 40% of known skills",
+        "protocol": "seed=42; source job excluded; retrieval relevance = candidate contains a held-out target skill; hide 40% of target skills; historical role holdout",
         "job_recommender": {
             "eligible_jobs": int(len(pool)), "sampled_queries": int(n),
-            "top10_job_retrieval_accuracy_excluding_source": float(np.mean(hits)) if hits else None,
-            "random_top10_reference": float(min(10 / max(len(pool), 1), 1.0)),
+            "precision_at_10": float(np.mean(precision_at_10)) if precision_at_10 else None,
+            "hidden_skill_recall_at_10": float(np.mean(hidden_skill_recall_at_10)) if hidden_skill_recall_at_10 else None,
+            "mean_reciprocal_rank": float(np.mean(reciprocal_ranks)) if reciprocal_ranks else None,
+            "random_precision_at_10": float(np.mean(random_precision_at_10)) if random_precision_at_10 else None,
+            "random_hidden_skill_recall_at_10": float(np.mean(random_hidden_skill_recall_at_10)) if random_hidden_skill_recall_at_10 else None,
         },
         "role_recommender": {
             "training_jobs": int(len(train)), "heldout_jobs_evaluated": int(evaluated),
