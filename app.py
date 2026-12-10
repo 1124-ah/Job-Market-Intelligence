@@ -2215,8 +2215,8 @@ elif st.session_state.page == "method":
             "Result": [
                 "87.79% accuracy · 78.26% macro F1",
                 "88.50% accuracy · 76.07% macro F1",
-                "38.42%",
-                "67.20%",
+                "40.98%",
+                "68.67%",
             ],
         })
         st.dataframe(evaluation, hide_index=True, use_container_width=True)
