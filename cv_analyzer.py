@@ -112,6 +112,8 @@ def merge_cv_vocabulary(project_vocabulary: Mapping[str, str]) -> dict[str, str]
     return merged
 
 def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 5) -> pd.DataFrame:
+    if not user_skills:
+        return pd.DataFrame(columns=["Role", "Profile coverage", "Matched skills", "Missing skills"])
     required = {"role", "skill", "share_%"}
     if not required.issubset(profiles.columns):
         raise ValueError(f"Role profiles must contain columns: {', '.join(sorted(required))}")
