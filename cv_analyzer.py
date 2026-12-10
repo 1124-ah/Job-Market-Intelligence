@@ -157,9 +157,11 @@ def render_cv_analyzer(data_dir, language="en"):
         "text": "حرف مستخرج" if is_ar else "characters extracted",
         "read": "تمت قراءة الملف" if is_ar else "File read successfully",
     }
+    # Keep this page visually consistent with the other JobPulse modules.
+    # Privacy guidance is intentionally secondary, not a prominent alert.
     st.title("📄 " + t["title"])
     st.caption(t["subtitle"])
-    st.info(t["privacy"])
+    st.caption("🔒 " + t["privacy"])
 
     data_dir = Path(data_dir)
     @st.cache_data
