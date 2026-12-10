@@ -144,10 +144,19 @@ def main() -> None:
     temporal_train = df["year"].between(2014, 2015)
     temporal_test = df["year"].eq(2016)
     temporal_metrics = {}
-    if temporal_train.sum() and temporal_test.sum() and df.loc[temporal_test, "job_category1"].nunique() == len(CLASSES):
+    temporal_train_class_counts = y.loc[temporal_train].value_counts()
+    temporal_test_classes = set(y.loc[temporal_test].unique())
+    if (
+        temporal_train.sum()
+        and temporal_test.sum()
+        and set(temporal_train_class_counts.index) == set(CLASSES)
+        and temporal_test_classes == set(CLASSES)
+        and int(temporal_train_class_counts.min()) >= 2
+    ):
         # Tune again using only pre-2016 records. The 2016 holdout is not used
         # during either vectorizer fitting or hyperparameter selection.
-        temporal_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+        temporal_folds = min(5, int(temporal_train_class_counts.min()))
+        temporal_cv = StratifiedKFold(n_splits=temporal_folds, shuffle=True, random_state=42)
         temporal_search = GridSearchCV(
             pipeline,
             param_grid=param_grid,
@@ -161,11 +170,17 @@ def main() -> None:
         temporal_pred = temporal_search.predict(X.loc[temporal_test])
         temporal_metrics = {
             "temporal_train_rows": int(temporal_train.sum()),
+            "temporal_cv_folds": int(temporal_folds),
             "temporal_test_rows": int(temporal_test.sum()),
             "temporal_best_params": temporal_search.best_params_,
             "temporal_cv_macro_f1": float(temporal_search.best_score_),
             "temporal_accuracy": float(accuracy_score(y.loc[temporal_test], temporal_pred)),
             "temporal_macro_f1": float(f1_score(y.loc[temporal_test], temporal_pred, average="macro")),
+        }
+
+    elif temporal_train.sum() and temporal_test.sum():
+        temporal_metrics = {
+            "status": "Not computed: one or more target classes are missing or too rare in the temporal split."
         }
 
     metrics = {
