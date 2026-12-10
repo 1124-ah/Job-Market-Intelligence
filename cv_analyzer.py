@@ -74,10 +74,12 @@ def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 
     required = {"role", "skill", "share_%"}
     if not required.issubset(profiles.columns):
         raise ValueError(f"Role profiles must contain columns: {', '.join(sorted(required))}")
-    rows = []
-    # Skills that distinguish one role from many others carry more ranking weight.
+    if profiles.empty:
+        return pd.DataFrame(columns=["Role", "Profile coverage", "Matched skills", "Missing skills"])
+
     role_count = max(int(profiles["role"].nunique()), 1)
     skill_role_counts = profiles.groupby("skill")["role"].nunique().to_dict()
+    rows = []
     for role, frame in profiles.groupby("role"):
         base_weights = pd.to_numeric(frame["share_%"], errors="coerce").fillna(0).clip(lower=0)
         distinctive = frame["skill"].map(
@@ -85,21 +87,27 @@ def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 
         )
         weights = base_weights * distinctive
         total = float(weights.sum())
-        matched = frame[frame["skill"].isin(user_skills)]
-        matched_weights = weights.loc[matched.index]
-        coverage = float(matched_weights.sum())
-        missing = frame.loc[~frame["skill"].isin(user_skills)].sort_values(
-            "share_%", ascending=False
+        matched_mask = frame["skill"].isin(user_skills)
+        matched = frame.loc[matched_mask]
+        matched_weight = float(weights.loc[matched_mask].sum())
+        coverage = matched_weight / total if total else 0.0
+        role_norm = math.sqrt(float((weights ** 2).sum()))
+        query_norm = math.sqrt(max(len(user_skills), 1))
+        cosine = matched_weight / max(role_norm * query_norm, 1e-12)
+        hybrid_score = 0.5 * coverage + 0.5 * cosine
+        missing = frame.loc[~matched_mask].assign(_weight=weights.loc[~matched_mask]).sort_values(
+            ["_weight", "share_%"], ascending=False
         )["skill"].astype(str).head(8)
         rows.append({
             "Role": role,
-            "Profile coverage": round(100 * coverage / total, 1) if total else 0.0,
+            "Profile coverage": round(100 * coverage, 1),
             "Matched skills": ", ".join(matched["skill"].astype(str).tolist()),
             "Missing skills": ", ".join(missing.tolist()),
+            "_rank_score": hybrid_score,
         })
-    if not rows:
-        return pd.DataFrame(columns=["Role", "Profile coverage", "Matched skills", "Missing skills"])
-    return pd.DataFrame(rows).sort_values(["Profile coverage", "Role"], ascending=[False, True]).head(top_n)
+    return pd.DataFrame(rows).sort_values(
+        ["_rank_score", "Profile coverage", "Role"], ascending=[False, False, True]
+    ).head(top_n).drop(columns="_rank_score")
 
 
 def build_skill_gap_plan(user_skills: set[str], role_results: pd.DataFrame,
