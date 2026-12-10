@@ -857,7 +857,7 @@ with st.sidebar:
         ("overview", "◈", tr("overview")),
         ("market", "⌕", tr("market")),
         ("trends", "↗", tr("trends")),
-        ("cv", "▤", "CV Analyzer" if not is_ar else "محلل السيرة الذاتية"),
+        ("cv", "", "CV Analyzer" if not is_ar else "محلل السيرة الذاتية"),
         ("advisor", "◉", "Career Intelligence" if not is_ar else "تحليل المسار المهني"),
         ("tutor", "✦", "AI Career Tutor" if not is_ar else "المستشار التعليمي الذكي"),
         ("method", "ⓘ", tr("method")),
