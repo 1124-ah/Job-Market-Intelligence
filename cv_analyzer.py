@@ -140,12 +140,11 @@ def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 
         hybrid_score = 0.5 * coverage + 0.5 * cosine
         rows.append({
             "Role": role,
-            "Profile coverage": round(100 * coverage, 1),
             "Matched skills": ", ".join(matched["skill"].astype(str).tolist()),
             "_rank_score": hybrid_score,
         })
     return pd.DataFrame(rows).sort_values(
-        ["_rank_score", "Profile coverage", "Role"], ascending=[False, False, True]
+        ["_rank_score", "Role"], ascending=[False, True]
     ).head(top_n).drop(columns="_rank_score")
 
 
@@ -206,7 +205,6 @@ def render_cv_analyzer(data_dir, language="en"):
         "filter": "استبعاد الوظائف التي تتطلب خبرة أعلى بوضوح" if is_ar else "Filter out jobs requiring substantially more experience",
         "preview": "معاينة النص المستخرج" if is_ar else "Preview extracted CV text",
         "no_skills": "لم نعثر على مهارات من قاموس JobPulse. تأكد من وضوح النص واستخدام أسماء أو مرادفات معروفة." if is_ar else "No skills from the JobPulse vocabulary were detected. Check the extracted text and recognizable skill names or aliases.",
-        "coverage_note": "نسبة تغطية المهارات مؤشر مقارنة مع ملف المهارات للدور، وليست احتمال قبول أو توظيف." if is_ar else "Profile coverage compares your detected skills with the role profile; it is not a hiring probability.",
         "empty_jobs": "لم نعثر على وظائف مطابقة وفق المهارات وفلتر الخبرة الحالي." if is_ar else "No jobs matched the detected skills and current experience filter.",
         "download": "تنزيل تحليل المسارات (CSV)" if is_ar else "Download role analysis (CSV)",
         "text": "حرف مستخرج" if is_ar else "characters extracted",
@@ -314,26 +312,8 @@ def render_cv_analyzer(data_dir, language="en"):
         st.divider()
         st.subheader(t["role"])
         role_results = recommend_roles(set(project_skills), profiles)
-        if not role_results.empty:
-            chart_data = role_results[["Role", "Profile coverage"]].set_index("Role")
-            st.bar_chart(chart_data, horizontal=True, height=250)
         st.dataframe(role_results, use_container_width=True, hide_index=True)
-        st.caption(t["coverage_note"])
-        if not role_results.empty:
-            best_role = role_results.iloc[0]
-            best_coverage = float(best_role["Profile coverage"])
-            k1, k2 = st.columns(2)
-            k1.metric("توافق المهارات" if is_ar else "Profile coverage", f"{best_coverage:.1f}%")
-            k2.metric("المهارات المكتشفة" if is_ar else "Skills found", len(skills))
-            st.caption("نسبة التوافق تقارن مهاراتك بملف الدور الأقرب داخل بيانات المشروع؛ ليست Accuracy للموديل ولا احتمال قبول." if is_ar else "Coverage compares your detected skills with the closest role profile in this dataset; it is not model accuracy or a hiring probability.")
 
-        st.divider()
-        st.subheader("📊 " + ("مؤشرات التحليل" if is_ar else "Analysis Metrics"))
-        metric_cols = st.columns(3)
-        metric_cols[0].metric("المهارات الموجودة" if is_ar else "Detected skills", len(skills))
-        metric_cols[1].metric("المسارات المقارنة" if is_ar else "Roles compared", len(profiles["role"].dropna().unique()))
-        metric_cols[2].metric("الوظائف المتاحة" if is_ar else "Jobs in dataset", len(jobs))
-        st.caption("هذه مؤشرات حجم ومطابقة للبيانات، وليست Accuracy لموديل CV؛ لا توجد مجموعة سير ذاتية معنونة تسمح بقياس دقة استخراج المهارات أو التوظيف." if is_ar else "These are dataset and matching indicators, not CV-model accuracy. A labeled CV benchmark is required to measure skill-extraction or hiring accuracy.")
 
         st.divider()
         st.subheader(t["jobs"])
