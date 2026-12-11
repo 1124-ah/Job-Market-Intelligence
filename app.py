@@ -2215,7 +2215,7 @@ elif st.session_state.page == "method":
             - Recognizes a curated baseline of skills across technology, business, finance, marketing, HR, engineering, healthcare, education, legal, operations, and transferable capabilities.
             - Displays detected skills even when they are outside the project's job-ad vocabulary.
             - Keeps universal CV skill extraction separate from dataset-grounded role and vacancy recommendations; recommendations are shown only when a valid match exists in the processed JobPulse data.
-            - Provides skill-gap learning actions. Profile coverage is a comparison indicator, not a hiring probability or CV accuracy score.
+            - Reports detected skills, role-profile coverage, and dataset-backed vacancy matches. It does not prescribe skill-development actions. Profile coverage is a comparison indicator, not a hiring probability or CV accuracy score.
             - Scanned/image-only PDFs are not OCR-processed. The vocabulary is a curated baseline, not an exhaustive occupational taxonomy.
             """
         )
