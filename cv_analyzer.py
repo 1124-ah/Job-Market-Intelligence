@@ -322,7 +322,6 @@ def render_cv_analyzer(data_dir, language="en"):
         if not role_results.empty:
             best_role = role_results.iloc[0]
             best_coverage = float(best_role["Profile coverage"])
-            gap_count = len(build_skill_gap_plan(set(project_skills), role_results, jobs, profiles))
             k1, k2 = st.columns(2)
             k1.metric("توافق المهارات" if is_ar else "Profile coverage", f"{best_coverage:.1f}%")
             k2.metric("المهارات المكتشفة" if is_ar else "Skills found", len(skills))
