@@ -133,6 +133,11 @@ def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 
         matched_mask = frame["skill"].isin(user_skills)
         matched = frame.loc[matched_mask]
         matched_weight = float(weights.loc[matched_mask].sum())
+        missing = frame.loc[~matched_mask].assign(
+            _weight=weights.loc[~matched_mask]
+        ).sort_values(
+            ["_weight", "share_%"], ascending=False
+        )["skill"].astype(str).head(8)
         coverage = matched_weight / total if total else 0.0
         role_norm = math.sqrt(float((weights ** 2).sum()))
         query_norm = math.sqrt(max(len(user_skills), 1))
