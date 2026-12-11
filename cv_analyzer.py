@@ -141,6 +141,7 @@ def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 
         rows.append({
             "Role": role,
             "Matched skills": ", ".join(matched["skill"].astype(str).tolist()),
+            "Missing skills": ", ".join(missing.tolist()),
             "_rank_score": hybrid_score,
         })
     return pd.DataFrame(rows).sort_values(
