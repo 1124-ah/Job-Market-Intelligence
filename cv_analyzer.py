@@ -138,72 +138,15 @@ def recommend_roles(user_skills: set[str], profiles: pd.DataFrame, top_n: int = 
         query_norm = math.sqrt(max(len(user_skills), 1))
         cosine = matched_weight / max(role_norm * query_norm, 1e-12)
         hybrid_score = 0.5 * coverage + 0.5 * cosine
-        missing = frame.loc[~matched_mask].assign(_weight=weights.loc[~matched_mask]).sort_values(
-            ["_weight", "share_%"], ascending=False
-        )["skill"].astype(str).head(8)
         rows.append({
             "Role": role,
             "Profile coverage": round(100 * coverage, 1),
             "Matched skills": ", ".join(matched["skill"].astype(str).tolist()),
-            "Missing skills": ", ".join(missing.tolist()),
             "_rank_score": hybrid_score,
         })
     return pd.DataFrame(rows).sort_values(
         ["_rank_score", "Profile coverage", "Role"], ascending=[False, False, True]
     ).head(top_n).drop(columns="_rank_score")
-
-
-def build_skill_gap_plan(user_skills: set[str], role_results: pd.DataFrame,
-                         jobs: pd.DataFrame, profiles: pd.DataFrame,
-                         top_n: int = 12) -> pd.DataFrame:
-    """Prioritize missing skills by role-profile weight and job-ad frequency."""
-    columns = ["Skill", "Role importance (%)", "Jobs mentioning skill", "Priority"]
-    if role_results.empty:
-        return pd.DataFrame(columns=columns)
-    role = str(role_results.iloc[0]["Role"])
-    role_frame = profiles[profiles["role"].astype(str) == role].copy()
-    if role_frame.empty or not {"skill", "share_%"}.issubset(role_frame.columns):
-        return pd.DataFrame(columns=columns)
-    role_frame["share_%"] = pd.to_numeric(role_frame["share_%"], errors="coerce").fillna(0)
-    role_frame = role_frame[~role_frame["skill"].astype(str).isin(user_skills)]
-    counts = {}
-    for value in jobs.get("skills", pd.Series(dtype=str)).fillna("").astype(str):
-        for skill in set(s.strip() for s in value.split("|") if s.strip()):
-            counts[skill] = counts.get(skill, 0) + 1
-    rows = []
-    for _, item in role_frame.iterrows():
-        skill = str(item["skill"])
-        rows.append({
-            "Skill": skill,
-            "Role importance (%)": round(float(item["share_%"]), 2),
-            "Jobs mentioning skill": int(counts.get(skill, 0)),
-        })
-    if not rows:
-        return pd.DataFrame(columns=columns)
-    result = pd.DataFrame(rows)
-    result["Priority"] = (
-        result["Role importance (%)"].rank(method="dense", ascending=False)
-        + result["Jobs mentioning skill"].rank(method="dense", ascending=False)
-    ).astype(int)
-    return result.sort_values(
-        ["Priority", "Role importance (%)", "Jobs mentioning skill", "Skill"],
-        ascending=[True, False, False, True],
-    ).head(top_n)
-
-
-def learning_actions(skill: str, is_ar: bool) -> list[str]:
-    """Practical, skill-neutral learning actions; avoids fabricating course credentials."""
-    if is_ar:
-        return [
-            f"اتعلم أساسيات {skill} ومفاهيمه الرئيسية من مصدر تعليمي موثوق.",
-            f"طبّق {skill} في تمرين صغير مرتبط بمشروع من المجال الذي تستهدفه.",
-            f"أضف مشروعًا إلى Portfolio يوضح المشكلة ودورك والنتيجة القابلة للقياس باستخدام {skill}.",
-        ]
-    return [
-        f"Learn the core concepts and terminology of {skill} from a reputable learning resource.",
-        f"Practice {skill} in a small exercise related to your target role.",
-        f"Add a portfolio project showing the problem, your contribution, and a measurable outcome using {skill}.",
-    ]
 
 
 def recommend_jobs(user_skills: set[str], jobs: pd.DataFrame, idf: dict[str, float],
@@ -238,7 +181,6 @@ def recommend_jobs(user_skills: set[str], jobs: pd.DataFrame, idf: dict[str, flo
             "Work mode": row.get("work_mode", ""),
             "Skill match": round(100 * coverage, 1),
             "Matched skills": ", ".join(sorted(matched)),
-            "Skills to develop": ", ".join(sorted(job_skills - user_skills)[:8]),
             "_score": 0.5 * coverage + 0.5 * cosine,
         })
     if not rows:
@@ -254,7 +196,7 @@ def render_cv_analyzer(data_dir, language="en"):
     is_ar = language == "ar"
     t = {
         "title": "محلل السيرة الذاتية" if is_ar else "CV Analyzer",
-        "subtitle": "حوّل سيرتك الذاتية إلى ملف مهارات وترشيحات مهنية مرتبطة ببيانات JobPulse." if is_ar else "Turn your CV into a skills profile and opportunities connected to JobPulse.",
+        "subtitle": "استخرج مهارات سيرتك الذاتية واعرض مدى توافقها مع المسارات والوظائف المتاحة في بيانات JobPulse." if is_ar else "Extract skills from your CV and compare them with roles and vacancies in the JobPulse dataset.",
         "upload": "ارفع سيرتك الذاتية" if is_ar else "Upload your CV",
         "skills": "المهارات المكتشفة" if is_ar else "Detected skills",
         "count": "عدد المهارات" if is_ar else "Skills detected",
@@ -314,7 +256,7 @@ def render_cv_analyzer(data_dir, language="en"):
             "<div style='font-size:22px;font-weight:700;margin:10px 0'>"
             + ("ملفك المهني يبدأ من هنا" if is_ar else "Your next career move starts here")
             + "</div><div style='opacity:.75'>"
-            + ("ارفع سيرتك لعرض المهارات والمسارات والوظائف المناسبة." if is_ar else "Upload your CV to reveal skills, role matches, and relevant jobs.")
+            + ("ارفع سيرتك لعرض المهارات ومدى توافقها مع المسارات والوظائف المتاحة." if is_ar else "Upload your CV to view detected skills and matching roles and vacancies.")
             + "</div></div>",
             unsafe_allow_html=True,
         )
@@ -354,16 +296,16 @@ def render_cv_analyzer(data_dir, language="en"):
         mido_lines = (
             [
                 "مستر ميدو: السيرة الذاتية مش CV بس… دي تريلر لفيلم نجاحك. بس خلّينا نزبط التريلر! 🎬",
-                "مستر ميدو: كل مهارة جديدة بتفتح باب. مش لازم تفتحهم كلهم في يوم واحد يا بطل. 🚪",
-                "مستر ميدو: مفيش CV كامل، فيه CV بيتحسن كل مرة. يلا ناخد خطوة صغيرة! 🛠️",
-                "مستر ميدو: أنا مش هديك درجات من عندي… أنا هقولك إيه اللي محتاج يتظبط بوضوح. 😄",
+                "مستر ميدو: خلّينا نقرأ اللي موجود في سيرتك بدقة ومن غير درجات من عندنا. 🔎",
+                "مستر ميدو: كل رقم هنا له معنى، وكل مطابقة ليها مصدر واضح. 📊",
+                "مستر ميدو: دوري أوضحلك بيانات سيرتك والفرص المطابقة، مش أحكم عليك. 😄",
             ]
             if is_ar else
             [
                 "Mr. Mido: Your CV is the trailer for your career. Let's make the next cut stronger! 🎬",
-                "Mr. Mido: Every new skill opens a door. No need to open them all today. 🚪",
-                "Mr. Mido: No CV is perfect; a CV gets better one focused edit at a time. 🛠️",
-                "Mr. Mido: No made-up grades here. Just honest feedback and a practical next step. 😄",
+                "Mr. Mido: Let's review the skills in your CV and show the evidence clearly. 🔎",
+                "Mr. Mido: Every figure here has a meaning, and every match has a source. 📊",
+                "Mr. Mido: My job is to explain your CV data and matching opportunities, not judge you. 😄",
             ]
         )
         mido_line = mido_lines[len(skills) % len(mido_lines)]
@@ -381,27 +323,10 @@ def render_cv_analyzer(data_dir, language="en"):
             best_role = role_results.iloc[0]
             best_coverage = float(best_role["Profile coverage"])
             gap_count = len(build_skill_gap_plan(set(project_skills), role_results, jobs, profiles))
-            k1, k2, k3 = st.columns(3)
+            k1, k2 = st.columns(2)
             k1.metric("توافق المهارات" if is_ar else "Profile coverage", f"{best_coverage:.1f}%")
             k2.metric("المهارات المكتشفة" if is_ar else "Skills found", len(skills))
-            k3.metric("فجوات ذات أولوية" if is_ar else "Priority gaps", gap_count)
             st.caption("نسبة التوافق تقارن مهاراتك بملف الدور الأقرب داخل بيانات المشروع؛ ليست Accuracy للموديل ولا احتمال قبول." if is_ar else "Coverage compares your detected skills with the closest role profile in this dataset; it is not model accuracy or a hiring probability.")
-
-        st.divider()
-        st.subheader("🧭 " + ("خطة تطوير المهارات" if is_ar else "Skill Development Plan"))
-        st.caption("الأولوية مبنية على المهارات الناقصة في أقرب مسار وعلى تكرارها في إعلانات الوظائف داخل قاعدة JobPulse؛ وليست درجة نجاح مضمونة." if is_ar else "Priorities use missing skills in the closest role profile and their frequency in JobPulse job ads; they are not a guaranteed hiring score.")
-        if not role_results.empty:
-            gap_plan = build_skill_gap_plan(set(skills), role_results, jobs, profiles)
-            if gap_plan.empty:
-                st.success("ممتاز! لم تظهر فجوات مهارية في المهارات المسجلة لهذا المسار." if is_ar else "Great! No skill gaps were identified in the recorded profile for this role.")
-            else:
-                st.metric("مهارات مقترحة للتطوير" if is_ar else "Suggested skills to develop", len(gap_plan))
-                for _, gap in gap_plan.iterrows():
-                    with st.expander(f"🎯 {gap['Skill']} · " + (f"{int(gap['Jobs mentioning skill'])} إعلان وظيفة" if is_ar else f"{int(gap['Jobs mentioning skill'])} job ads")):
-                        for action in learning_actions(str(gap["Skill"]), is_ar):
-                            st.markdown("- " + action)
-        else:
-            st.info("لا توجد بيانات كافية لبناء خطة فجوات لهذا المسار." if is_ar else "There is not enough profile data to build a skill-gap plan for this role.")
 
         st.divider()
         st.subheader("📊 " + ("مؤشرات التحليل" if is_ar else "Analysis Metrics"))
