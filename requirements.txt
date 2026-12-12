@@ -5,4 +5,4 @@ altair
 plotly
 pypdf
 python-docx
-google-genai>=1.0.0
+google-genai>=3.8.0
