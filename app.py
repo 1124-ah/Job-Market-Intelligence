@@ -873,6 +873,7 @@ with st.sidebar:
         ("cv", "🧩", "CV Analyzer" if not is_ar else "محلل السيرة الذاتية"),
         ("advisor", "◉", "Career Intelligence" if not is_ar else "تحليل المسار المهني"),
         ("tutor", "✦", "AI Career Tutor" if not is_ar else "المستشار التعليمي الذكي"),
+        ("fun", "😂", "AI Fun Zone" if not is_ar else "منطقة الضحك الذكية"),
         ("method", "ⓘ", tr("method")),
     ]
     for page_id, symbol, label in pages:
@@ -2189,6 +2190,141 @@ elif st.session_state.page == 'tutor':
         """,unsafe_allow_html=True)
         st.markdown(advisor_card,unsafe_allow_html=True)
 
+
+
+
+# ---------------------------------------------------------------------
+# AI Fun Zone — three playful Egyptian personalities
+# Keeps the original Mr. Mido / AI Career Tutor page untouched.
+# ---------------------------------------------------------------------
+elif st.session_state.page == "fun":
+    section_heading(
+        "AI Fun Zone 😂" if not is_ar else "منطقة الضحك الذكية 😂",
+        "Take a break. Pick a personality. Get a smile." if not is_ar else "افصل شوية واختار الشخصية اللي تضحكك",
+        "A light entertainment corner separate from career guidance." if not is_ar else "ركن ترفيهي منفصل تمامًا عن مستشارك المهني مستر ميدو."
+    )
+
+    fun_people = {
+        "مستر مرمور" if is_ar else "Mr. Marmour": {
+            "tag": "Study coach" if not is_ar else "كوتش المذاكرة",
+            "emoji": "📚",
+            "intro": "أنا مرمور.. هفوقك من التسويف، بس من غير محاضرات مملة!" if is_ar else "I'm Marmour. I'll get you moving without a boring lecture!",
+            "replies_ar": [
+                "يا بطل، افتح أول صفحة بس. إحنا مش بنطلب منك تبني الأهرامات النهارده! 📚",
+                "ذاكر 25 دقيقة وخد 5 راحة. الموبايل؟ حطه بعيد قبل ما يذاكرك هو!",
+                "لو المنهج جبل، هنطلعه حتة حتة. محدش بيطلع جبل بنطة واحدة.",
+                "ابدأ بأصعب جزء وإنت لسه صاحي.. متسيبوش لآخر اليوم وتقول أصل الظروف!",
+                "خطة مرمور: هدف صغير، مؤقت شغال، ومفيش تفاوض مع كلمة بعدين."
+            ],
+            "replies_en": [
+                "Start with one page. We're studying, not building the pyramids today! 📚",
+                "Try 25 minutes of focus and a 5-minute break. Put your phone out of reach!",
+                "A big syllabus is climbed one small step at a time.",
+                "Tackle the hardest topic while your energy is fresh. Don't negotiate with 'later'!",
+                "Marmour's plan: one small goal, a timer, and no excuses from the word 'tomorrow'."
+            ]
+        },
+        "ميس لقاء" if is_ar else "Miss Loqaa": {
+            "tag": "Joke master" if not is_ar else "ملكة النكت",
+            "emoji": "🤣",
+            "intro": "أنا لقاء.. جاية أضحكك، ولو النكتة وحشة اعتبرها سؤال Bonus!" if is_ar else "I'm Loqaa. I'm here for laughs. If the joke is bad, call it a bonus question!",
+            "replies_ar": [
+                "مرة Data Scientist راح للدكتور.. قاله عندي Overfitting! الدكتور قاله ابعد عن بيانات التدريب شوية 😂",
+                "مرة SQL دخل خناقة.. عمل JOIN على المشكلة بدل ما يحلها!",
+                "واحد Python اتجوز Java.. خلفوا تطبيق Cross-platform 🤣",
+                "مرة طالب فتح الكتاب لقى Error 404: التركيز مش موجود!",
+                "ليه الـProgrammer بيحب الشتا؟ عشان الـCache بتبرد! 😭"
+            ],
+            "replies_en": [
+                "Why did the data scientist visit the doctor? Too much overfitting and not enough generalisation! 😂",
+                "SQL got into an argument and decided to JOIN the problem instead of solving it.",
+                "A Python developer married a Java developer. Their child became cross-platform! 🤣",
+                "A student opened the textbook and got Error 404: Focus Not Found.",
+                "Why do programmers love winter? Because the cache is cooler! 😭"
+            ]
+        },
+        "ميس حبيبة" if is_ar else "Miss Habiba": {
+            "tag": "Sleep department" if not is_ar else "إدارة النوم والكسل",
+            "emoji": "😴",
+            "intro": "لو سمحت اختصر.. أنا كنت في نص حلم مهم جدًا!" if is_ar else "Please keep it short. I was in the middle of a very important dream!",
+            "replies_ar": [
+                "امشي اسأل حد غيري، أنا نايمة.. ابعت السؤال بعد القيلولة 😴",
+                "السؤال ده شكله محتاج مجهود.. وأنا بصراحة موفرة طاقتي لبكرة.",
+                "ممكن تسأل Google؟ أنا عاملة نفسي Offline عشان أنام.",
+                "أنا مش بتجاهلك.. أنا بس بعمل تحديث للأحلام.",
+                "لو الإجابة مستعجلة، اسأل مرمور. لو مش مستعجلة، سيبني أكمل نوم."
+            ],
+            "replies_en": [
+                "Ask someone else, I'm sleeping. Try again after my nap. 😴",
+                "That question looks like effort. I'm saving my energy for tomorrow.",
+                "Could you ask Google? I'm pretending to be offline so I can nap.",
+                "I'm not ignoring you. I'm updating my dreams.",
+                "If it's urgent, ask Marmour. If not, let me finish my nap."
+            ]
+        }
+    }
+
+    if "fun_chat_history" not in st.session_state:
+        st.session_state.fun_chat_history = []
+    if "fun_selected_persona" not in st.session_state:
+        st.session_state.fun_selected_persona = list(fun_people.keys())[0]
+
+    st.markdown("""
+    <style>
+    .fun-hero{background:linear-gradient(120deg,#292337,#51436B);border-radius:22px;padding:22px 26px;color:#fff;margin:12px 0 20px;box-shadow:0 16px 36px rgba(41,35,55,.16)}
+    .fun-hero h3{color:#fff!important;margin:0 0 6px;font-size:1.45rem}
+    .fun-hero p{color:#E5DFF0;margin:0;line-height:1.8}
+    .fun-chip{display:inline-block;border:1px solid #ffffff35;border-radius:999px;padding:5px 10px;margin:0 5px 7px 0;font-size:11px;color:#F5DDAA}
+    </style>
+    """, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="fun-hero"><h3>😂 A little fun goes a long way</h3><p>Three personalities, three completely different moods. Choose who gets the next message!</p><span class="fun-chip">📚 Study motivation</span><span class="fun-chip">🤣 Jokes</span><span class="fun-chip">😴 Lazy comebacks</span></div>',
+        unsafe_allow_html=True
+    )
+
+    persona_names = list(fun_people.keys())
+    selected_persona = st.radio(
+        "اختار الشخصية" if is_ar else "Choose your character",
+        persona_names,
+        index=persona_names.index(st.session_state.fun_selected_persona) if st.session_state.fun_selected_persona in persona_names else 0,
+        horizontal=True,
+        key="fun_persona_radio"
+    )
+    st.session_state.fun_selected_persona = selected_persona
+    persona = fun_people[selected_persona]
+    st.markdown(
+        f"### {persona['emoji']} {selected_persona} · {persona['tag']}"
+    )
+    st.caption(persona["intro"])
+
+    with st.form("fun_zone_form", clear_on_submit=True):
+        user_message = st.text_input(
+            "اكتب اللي في بالك..." if is_ar else "Say something...",
+            placeholder="زهقان، عندك حاجة تضحكني؟" if is_ar else "I'm bored. Make me smile!",
+            max_chars=240
+        )
+        submitted = st.form_submit_button("يلا بينا 😂" if is_ar else "Let's go 😂", use_container_width=True)
+
+    if submitted:
+        import random as _fun_random
+        pool = persona["replies_ar"] if is_ar else persona["replies_en"]
+        answer = _fun_random.choice(pool)
+        st.session_state.fun_chat_history.append({
+            "persona": selected_persona,
+            "question": user_message.strip(),
+            "answer": answer
+        })
+
+    for item in reversed(st.session_state.fun_chat_history[-8:]):
+        with st.chat_message("assistant", avatar=fun_people[item["persona"]]["emoji"]):
+            st.markdown(f"**{item['persona']}**")
+            if item["question"]:
+                st.write(item["question"])
+            st.info(item["answer"])
+
+    if st.button("امسح المحادثة" if is_ar else "Clear conversation", key="clear_fun_chat"):
+        st.session_state.fun_chat_history = []
+        st.rerun()
 
 
 # Methodology and limitations
