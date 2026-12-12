@@ -2236,27 +2236,27 @@ elif st.session_state.page == "fun":
     .fun-hero h3{color:#fff!important;margin:0 0 7px;font-size:1.5rem}
     .fun-hero p{color:#E5DFF0;margin:0;line-height:1.8}
     .fun-chip{display:inline-block;border:1px solid #ffffff35;border-radius:999px;padding:5px 10px;margin:12px 5px 0 0;font-size:11px;color:#F5DDAA}
-    .fun-persona-card{display:flex;align-items:center;gap:20px;padding:18px 22px;margin:10px 0 16px;border-radius:22px;background:linear-gradient(120deg,var(--persona-tint),rgba(255,255,255,.72));border:1px solid var(--persona-color);box-shadow:0 12px 30px rgba(40,35,60,.07);overflow:hidden}
-    .fun-mascot-wrap{position:relative;flex:0 0 116px;height:132px}
-    .fun-mascot{position:absolute;left:12px;top:22px;width:92px;height:104px;animation:funBob 2.6s ease-in-out infinite;transform-origin:50% 90%}
-    .fun-mascot-face{position:absolute;left:5px;top:5px;width:82px;height:69px;border:3px solid var(--persona-outline);border-radius:29px 29px 24px 24px;background:linear-gradient(145deg,#FFF9EF,#F4CDAF);box-shadow:0 8px 18px #110A1F35;z-index:2}
-    .fun-eye{position:absolute;top:26px;width:8px;height:11px;border-radius:50%;background:#453047;animation:funBlink 4s infinite;transform-origin:center}
-    .fun-eye.left{left:20px}.fun-eye.right{right:20px}
-    .fun-cheek{position:absolute;top:43px;width:12px;height:7px;border-radius:50%;background:#E98E86;opacity:.85}
-    .fun-cheek.left{left:7px}.fun-cheek.right{right:7px}
-    .fun-mouth{position:absolute;left:33px;top:43px;width:15px;height:9px;border-bottom:3px solid #A85F68;border-radius:50%}
-    .fun-mascot-body{position:absolute;left:24px;top:72px;width:50px;height:33px;border-radius:17px 17px 10px 10px;background:var(--persona-color);border:2px solid var(--persona-outline);box-shadow:0 6px 12px #110A1F22}
-    .fun-arm{position:absolute;top:78px;width:24px;height:10px;border-radius:10px;background:#F4CDAF;transform-origin:4px 5px;animation:funWave 1.8s ease-in-out infinite;z-index:1}
+    .fun-persona-card{display:flex;align-items:center;gap:16px;padding:18px 20px;min-height:240px;margin:10px 0 16px;border-radius:22px;background:linear-gradient(120deg,var(--persona-tint),rgba(255,255,255,.72));border:1px solid var(--persona-color);box-shadow:0 12px 30px rgba(40,35,60,.07);overflow:hidden}
+    .fun-mascot-wrap{position:relative;flex:0 0 190px;height:218px}
+    .fun-mascot{position:absolute;left:13px;top:23px;width:164px;height:184px;animation:funBob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+    .fun-mascot-face{position:absolute;left:9px;top:7px;width:146px;height:124px;border:4px solid var(--persona-outline);border-radius:48% 48% 43% 43%;background:linear-gradient(145deg,#FFF9EF,#F4CDAF);box-shadow:0 8px 18px #110A1F35;z-index:2}
+    .fun-eye{position:absolute;top:47px;width:14px;height:20px;border-radius:50%;background:#453047;animation:funBlink 4s infinite;transform-origin:center}
+    .fun-eye.left{left:36px}.fun-eye.right{right:36px}
+    .fun-cheek{position:absolute;top:78px;width:21px;height:12px;border-radius:50%;background:#E98E86;opacity:.85}
+    .fun-cheek.left{left:12px}.fun-cheek.right{right:12px}
+    .fun-mouth{position:absolute;left:62px;top:78px;width:22px;height:13px;border-bottom:4px solid #A85F68;border-radius:50%}
+    .fun-mascot-body{position:absolute;left:44px;top:125px;width:82px;height:58px;border-radius:28px 28px 18px 18px;background:var(--persona-color);border:2px solid var(--persona-outline);box-shadow:0 6px 12px #110A1F22}
+    .fun-arm{position:absolute;top:139px;width:39px;height:16px;border-radius:10px;background:#F4CDAF;transform-origin:4px 5px;animation:funWave 1.8s ease-in-out infinite;z-index:1}
     .fun-arm.left{left:7px;transform:rotate(25deg)}.fun-arm.right{right:1px;transform:rotate(-35deg)}
-    .fun-accessory{position:absolute;z-index:4;left:20px;top:-5px;width:53px;height:20px;border-radius:12px 12px 4px 4px;background:var(--persona-accent);border-bottom:4px solid #FFFFFF65;transform:rotate(-7deg)}
-    .fun-accessory:after{content:"";position:absolute;right:-8px;top:9px;width:22px;height:6px;border-radius:6px;background:var(--persona-accent)}
-    .fun-glasses{position:absolute;z-index:5;left:12px;top:23px;width:58px;height:18px;border-top:2px solid #35445E}
-    .fun-glasses:before,.fun-glasses:after{content:"";position:absolute;top:0;width:19px;height:14px;border:2px solid #35445E;border-radius:7px;background:#FFFFFF25}
+    .fun-accessory{position:absolute;z-index:4;left:39px;top:-8px;width:94px;height:34px;border-radius:12px 12px 4px 4px;background:var(--persona-accent);border-bottom:4px solid #FFFFFF65;transform:rotate(-7deg)}
+    .fun-accessory:after{content:"";position:absolute;right:-13px;top:15px;width:36px;height:9px;border-radius:6px;background:var(--persona-accent)}
+    .fun-glasses{position:absolute;z-index:5;left:22px;top:45px;width:104px;height:30px;border-top:2px solid #35445E}
+    .fun-glasses:before,.fun-glasses:after{content:"";position:absolute;top:0;width:38px;height:27px;border:2px solid #35445E;border-radius:7px;background:#FFFFFF25}
     .fun-glasses:before{left:0}.fun-glasses:after{right:0}
-    .fun-bow{position:absolute;z-index:5;left:34px;top:-8px;width:25px;height:18px;background:var(--persona-accent);clip-path:polygon(50% 50%,0 0,0 100%,50% 58%,100% 100%,100% 0)}
-    .fun-nightcap{position:absolute;z-index:5;left:20px;top:-17px;width:53px;height:32px;background:var(--persona-accent);border-radius:28px 28px 5px 5px;transform:rotate(-12deg);border-bottom:4px solid #FFFFFF70}
-    .fun-nightcap:after{content:"";position:absolute;right:-8px;top:-7px;width:12px;height:12px;border-radius:50%;background:#F7E7A0}
-    .fun-love-pin{position:absolute;z-index:5;right:8px;top:-8px;color:#E94F70;font-size:23px;text-shadow:0 2px 4px #0002;animation:funHeart 1.4s ease-in-out infinite}
+    .fun-bow{position:absolute;z-index:5;left:67px;top:-15px;width:48px;height:34px;background:var(--persona-accent);clip-path:polygon(50% 50%,0 0,0 100%,50% 58%,100% 100%,100% 0)}
+    .fun-nightcap{position:absolute;z-index:5;left:39px;top:-26px;width:94px;height:57px;background:var(--persona-accent);border-radius:28px 28px 5px 5px;transform:rotate(-12deg);border-bottom:4px solid #FFFFFF70}
+    .fun-nightcap:after{content:"";position:absolute;right:-13px;top:-12px;width:22px;height:22px;border-radius:50%;background:#F7E7A0}
+    .fun-love-pin{position:absolute;z-index:5;right:18px;top:-16px;color:#E94F70;font-size:38px;text-shadow:0 2px 4px #0002;animation:funHeart 1.4s ease-in-out infinite}
     @keyframes funBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
     @keyframes funWave{0%,100%{rotate:0deg}50%{rotate:-22deg}}
     @keyframes funBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
@@ -2264,7 +2264,7 @@ elif st.session_state.page == "fun":
     .fun-persona-name{font-size:23px;font-weight:900;line-height:1.35;color:#292536}
     .fun-status{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:750;color:#5D5870;background:#F1EFF8;border-radius:999px;padding:6px 10px;margin-top:9px}
     .fun-status-dot{width:7px;height:7px;border-radius:50%;background:#25A56A;box-shadow:0 0 0 4px #25A56A20}
-    @media(max-width:600px){.fun-persona-card{padding:14px;gap:12px}.fun-mascot-wrap{flex-basis:91px;transform:scale(.85);transform-origin:center;margin:0 -8px}.fun-persona-name{font-size:19px}}
+    @media(max-width:600px){.fun-persona-card{padding:12px;gap:8px}.fun-mascot-wrap{flex-basis:132px;height:174px;transform:scale(.78);transform-origin:center;margin:0 -18px}.fun-persona-name{font-size:19px}}
     @media(prefers-reduced-motion:reduce){.fun-mascot,.fun-eye,.fun-arm,.fun-love-pin{animation:none!important}}
     .fun-persona-name{font-size:22px;font-weight:850;line-height:1.35;color:#292536}
     .fun-persona-tag{font-size:12px;font-weight:800;letter-spacing:.3px;margin:4px 0 6px}
@@ -2311,7 +2311,7 @@ elif st.session_state.page == "fun":
             raise RuntimeError("Gemini returned an empty response.")
         return answer
 
-    persona_names = list(fun_people.keys())
+    persona_names = [next(name for name in fun_people if "مستر ميدو" in name or "Mr. Mido" in name), next(name for name in fun_people if "ميس Lekaa" in name or "Miss Lekaa" in name), next(name for name in fun_people if "ميس حبيبة" in name or "Miss Habiba" in name), next(name for name in fun_people if "مستر مرمور" in name or "Mr. Marmour" in name)]
     persona_tabs = st.tabs([
         f"{fun_people[name]['icon']}  {name}" for name in persona_names
     ])
@@ -2326,10 +2326,10 @@ elif st.session_state.page == "fun":
 
     for tab_index, (tab, persona_name) in enumerate(zip(persona_tabs, persona_names)):
         persona = fun_people[persona_name]
-        persona_id = ["marmour", "lekaa", "habiba", "mido"][tab_index]
+        persona_id = "mido" if ("مستر ميدو" in persona_name or "Mr. Mido" in persona_name) else "lekaa" if ("ميس Lekaa" in persona_name or "Miss Lekaa" in persona_name) else "habiba" if ("ميس حبيبة" in persona_name or "Miss Habiba" in persona_name) else "marmour"
         history_key = f"fun_chat_{persona_id}"
         with tab:
-            mascot_kind = ["marmour", "lekaa", "habiba", "mido"][tab_index]
+            mascot_kind = persona_id
             mascot_accent = {"marmour": "#F0B84B", "lekaa": "#FF86B7", "habiba": "#B8A2F5", "mido": "#FF8292"}[mascot_kind]
             mascot_outline = {"marmour": "#DDA77F", "lekaa": "#DDA0B8", "habiba": "#B7A6D9", "mido": "#DDA0A0"}[mascot_kind]
             if mascot_kind == "marmour":
@@ -2367,13 +2367,15 @@ elif st.session_state.page == "fun":
                     st.markdown(message["content"])
 
             with st.form(f"fun_chat_form_{persona_id}", clear_on_submit=True):
-                prompt = st.text_input(
-                    "اكتب رسالتك..." if is_ar else "Message",
+                prompt = st.text_area(
+                    "اكتب رسالتك..." if is_ar else "Your message",
                     placeholder=(
-                        "احكيلي اللي في بالك..." if is_ar else "Tell me what's on your mind..."
+                        "اكتب براحتك... واضغط إرسال لما تخلص ✨" if is_ar else "Type your message... press Send when you're ready ✨"
                     ),
                     max_chars=2000,
+                    height=120,
                     key=f"fun_prompt_{persona_id}",
+                    label_visibility="collapsed",
                 )
                 submitted = st.form_submit_button(
                     "إرسال ✨" if is_ar else "Send ✨",
