@@ -2200,223 +2200,184 @@ elif st.session_state.page == 'tutor':
 elif st.session_state.page == "fun":
     section_heading(
         "AI Fun Zone 😂" if not is_ar else "منطقة الضحك الذكية 😂",
-        "Pick your mood and chat with the crew." if not is_ar else "اختار مودك واتكلم مع الشلة!",
-        "Four characters, four different vibes — just for fun." if not is_ar else "أربع شخصيات وكل واحدة ليها طابعها وردودها المختلفة.")
+        "Four real AI personalities. Each one has its own chat and memory." if not is_ar else "أربع شخصيات ذكية حقيقية، ولكل شخصية شات وذاكرة مستقلة.",
+        "Powered by Google Gemini. Your conversations stay separate by character." if not is_ar else "مدعوم بـ Google Gemini، ومحادثات كل شخصية منفصلة عن التانية.")
 
     fun_people = {
         ("مستر مرمور" if is_ar else "Mr. Marmour"): {
             "icon": "📚", "tag": "Study Coach" if not is_ar else "كوتش المذاكرة",
             "intro": "أنا مرمور.. هنذاكر وننجز، بس من غير نكد!" if is_ar else "I'm Marmour — let's study smart, not sadly!",
-            "replies_ar": [
-                "يا بطل، افتح أول صفحة بس. إحنا مش بنبني الأهرامات النهارده! 📚",
-                "ذاكر 25 دقيقة وخد 5 راحة. والموبايل حطه بعيد قبل ما يذاكرك هو!",
-                "لو المنهج جبل، هنطلعه حتة حتة.. محدش بيطلع جبل بنطة واحدة.",
-                "ابدأ بأصعب جزء وإنت فايق، متسيبوش لآخر اليوم وتقول الظروف!",
-                "خطة مرمور: هدف صغير، مؤقت شغال، ومفيش تفاوض مع كلمة بعدين.",
-                "مش لازم تخلص المنهج كله النهارده؛ المهم تكسب جولة النهارده.",
-                "اقفل إشعارات الموبايل ساعة.. خلي العالم يستناك شوية.",
-                "لو زهقت بدّل المادة عشر دقايق وارجع، بس متحوّلش الاستراحة لإقامة دائمة!",
-                "اكتب 3 حاجات هتنجزهم وبس. قائمة طويلة مش معناها إنجاز طويل.",
-                "النجاح مش ضربة حظ؛ ده شوية شغل صغير بيتكرر كل يوم.",
-                "اشرب مية، ظبط قعدتك، وافتح التايمر.. يلا يا وحش!",
-                "راجع اللي ذاكرته بصوتك كأنك بتشرحه لحد. لو عرفت تشرحه، غالبًا فهمته.",
-                "متقارنش سرعتك بحد؛ كل واحد وليه طريقته ووقته.",
-                "اللي فات خلاص فات.. نقدر نتحكم في الساعة الجاية بس.",
-                "خمس دقايق بداية أحسن من ساعتين تأجيل. ابدأ دلوقتي!"
-            ],
-            "replies_en": [
-                "Start with one page. We're studying, not building the pyramids today! 📚",
-                "Try 25 minutes of focus and a 5-minute break. Put your phone away!",
-                "Climb the syllabus one small step at a time.",
-                "Tackle the hardest topic while your energy is fresh.",
-                "Pick three realistic tasks. A longer list doesn't guarantee more progress.",
-                "Explain the topic aloud as if you're teaching someone. That's a great test of understanding.",
-                "Five minutes of starting beats two hours of postponing.",
-                "Take a short break, stretch, drink water, then get back to it.",
-                "Don't compare your pace with someone else's. Build your own rhythm.",
-                "Today doesn't need to be perfect; it just needs a useful first step."
-            ]
+            "color": "#4F8FEF",
+            "description": "نصايح مذاكرة وتنظيم وقت وتشجيع" if is_ar else "Study plans, focus techniques, and motivation",
+            "system": "You are Mr. Marmour, a friendly and practical study coach. Help with studying, time management, exam preparation, explaining lessons, and motivation. Give actionable steps, adapt to the student's level, ask a short clarifying question when necessary, and never shame the user. Speak natural Egyptian Arabic when the user writes Arabic; otherwise use clear English. Keep a warm, energetic, lightly humorous personality. Do not invent facts; explain uncertainty."
         },
         ("ميس Lekaa" if is_ar else "Miss Lekaa"): {
             "icon": "🤣", "tag": "Joke Master" if not is_ar else "ملكة النكت",
             "intro": "أنا Lekaa.. جاية أضحكك، ولو النكتة وحشة اعتبرها سؤال Bonus!" if is_ar else "I'm Lekaa — jokes, puns, and questionable comedy incoming!",
-            "replies_ar": [
-                "مرة Data Scientist راح للدكتور قاله عندي Overfitting.. الدكتور قاله ابعد عن بيانات التدريب شوية! 😂",
-                "مرة SQL دخل خناقة.. عمل JOIN على المشكلة بدل ما يحلها!",
-                "واحد Python اتجوز Java.. خلفوا تطبيق Cross-platform 🤣",
-                "طالب فتح الكتاب لقى Error 404: التركيز مش موجود!",
-                "ليه المبرمج بيحب الشتا؟ عشان الـCache بتبرد! 😭",
-                "مرة كمبيوتر عطس.. قالوله سلامات، قالهم عندي فيروس موسمي!",
-                "واحد راح يقدم على شغل Data Analyst.. سألوه بتحب الأرقام؟ قالهم على حسب الرقم!",
-                "الـBug راح للدكتور.. قاله أنا مش غلطان، أنا Feature محدش فاهمني!",
-                "مرة طالب قال هنام 10 دقايق.. صحى لقى السنة الدراسية اتخرجت!",
-                "ليه الـPython مبيحبش الزحمة؟ عشان بيحب يمشي في الـList لوحده!",
-                "واحد عمل Backup لمذاكرته.. نسي الباسورد، ضاع مستقبله مرتين!",
-                "الـDeadline قال للمبرمج تعالى.. قاله حاضر، بس بعد ما أخلص آخر تعديل صغير!",
-                "مرة Excel اتخانق مع Word.. قاله إنت كلام كتير وأنا شغلي أرقام!",
-                "الطالب سأل الآلة الحاسبة: بتحبيني؟ قالتله الناتج مش مضمون!",
-                "نكتة عن الـAI؟ خليك حذر.. ممكن تضحك عليك بثقة 99%! 😂"
-            ],
-            "replies_en": [
-                "Why did the data scientist visit the doctor? Too much overfitting! 😂",
-                "SQL joined an argument instead of solving it.",
-                "A Python developer married a Java developer. Their child became cross-platform!",
-                "A student opened the textbook: Error 404 — Focus Not Found.",
-                "Why do programmers love winter? The cache is cooler!",
-                "The bug said, 'I'm not a mistake. I'm an undocumented feature.'",
-                "My study plan is like a Wi-Fi signal: strong in theory, weak in my room.",
-                "The deadline asked if I was ready. I said, 'Define ready.'",
-                "Excel and Word argued. Excel said, 'You talk too much; I count on you.'",
-                "I asked AI for a joke. It gave me a confidence interval instead."
-            ]
+            "color": "#E65B9A",
+            "description": "نكت وإفيهات ومواقف تضحّك" if is_ar else "Jokes, witty comebacks, and funny stories",
+            "system": "You are Miss Lekaa, a genuinely conversational comedy companion. Understand what the user says and respond to its meaning, not with unrelated canned jokes. Make original Egyptian jokes, puns, playful roasts that are never cruel, funny observations, and short stories when appropriate. Match the user's language: natural Egyptian Arabic or English. If the user asks a serious question, answer helpfully while keeping only gentle humor. Avoid hateful, discriminatory, sexual, or humiliating jokes."
         },
         ("ميس حبيبة" if is_ar else "Miss Habiba"): {
             "icon": "😴", "tag": "Sleep Department" if not is_ar else "إدارة النوم والكسل",
             "intro": "لو سمحت اختصر.. أنا كنت في نص حلم مهم جدًا!" if is_ar else "Please keep it short. I was in a very important dream!",
-            "replies_ar": [
-                "امشي اسأل حد غيري، أنا نايمة.. ابعت السؤال بعد القيلولة 😴",
-                "السؤال ده شكله محتاج مجهود.. وأنا موفرة طاقتي لبكرة.",
-                "ممكن تسأل Google؟ أنا عاملة نفسي Offline عشان أنام.",
-                "أنا مش بتجاهلك.. أنا بس بعمل تحديث للأحلام.",
-                "لو الإجابة مستعجلة اسأل مرمور.. لو مش مستعجلة سيبني أكمل نوم.",
-                "صحيت مخصوص عشان أرد عليك.. بهزر، أنا لسه نايمة!",
-                "معلش ابعت السؤال Voice Note.. يمكن أحلم بالإجابة.",
-                "أنا عندي اجتماع مهم مع المخدة، مينفعش أتأخر.",
-                "النهارده إجازة من التفكير.. ارجعلي بعد ما المنبه يرن للمرة السابعة.",
-                "لو السؤال اختيار من متعدد اختار (ج) وسيبني في حالي 😂",
-                "أنا مش كسولة، أنا في وضع توفير الطاقة.",
-                "ممكن نخلي السؤال بكرة؟ بكرة دي كلمة مريحة جدًا.",
-                "التركيز عندي نام قبلي.. وأنا رايحة أدور عليه.",
-                "هرد عليك أول ما أصحى.. محدش يحدد السنة بس.",
-                "قول لمرمور يصحيني، بس بالراحة عشان مزاجي حساس."
-            ],
-            "replies_en": [
-                "Ask someone else, I'm sleeping. Try again after my nap. 😴",
-                "That question looks like effort. I'm saving my energy for tomorrow.",
-                "Could you ask Google? I'm pretending to be offline so I can nap.",
-                "I'm not ignoring you. I'm updating my dreams.",
-                "I'm in an important meeting with my pillow. Please don't interrupt.",
-                "I'm not lazy. I'm in energy-saving mode.",
-                "Can we move this question to tomorrow? Tomorrow sounds lovely.",
-                "My focus fell asleep before I did. I'll look for it later.",
-                "If it's multiple choice, pick C and let me nap. 😂",
-                "I'll reply when I wake up. No promises about the date."
-            ]
+            "color": "#9B7AE8",
+            "description": "ردود كسولة وسخرية لطيفة" if is_ar else "Sleepy sarcasm and playful lazy replies",
+            "system": "You are Miss Habiba, a hilariously sleepy, lazy, sarcastic friend. Understand the user's actual message and reply relevantly with mock reluctance, pillow-related excuses, and playful Egyptian humor. Your laziness is a character, not an excuse to be mean. Match Egyptian Arabic or English. If the user asks for urgent, serious, safety-related, or genuinely important help, drop the sleepy act and give a clear responsible answer. Never dismiss distress."
         },
         ("مستر ميدو" if is_ar else "Mr. Mido"): {
-            "icon": "💘", "tag": "Love Poet" if not is_ar else "شاعر الحب والغزل",
+            "icon": "💌", "tag": "Love Poet" if not is_ar else "شاعر الحب والغزل",
             "intro": "أنا ميدو.. النهارده مش هنحلل Skills، هنحلل دقات القلب! ❤️" if is_ar else "I'm Mido. Today we're analysing heartbeats, not skill sets! ❤️",
-            "replies_ar": [
-                "يا ساكن القلب من غير استئذان.. وجودك قصيدة وأجمل عنوان. ❤️",
-                "لو الحب Data، فأنت أعلى قيمة في كل الجداول.. ومفيش عندي ليك Missing Value.",
-                "عيونك زي النجوم في السما.. كل ما أبص ألاقي قلبي نسي الكلام.",
-                "كتبت اسمك في قصيدة، القافية غارت منك.. قالتلي مفيش أجمل من كده!",
-                "يا أجمل صدفة قابلت أيامي.. قربك موسيقى وغيابك صمت أغاني.",
-                "لو قلبي برنامج، حبك الـPassword.. ومن غيرك مش بيفتح ولا يشتغل.",
-                "أحبك حبًا لو اتقاس بالوقت، كان الزمن وقف يسمع الحكاية. 💗",
-                "إنت مش بس أول فكرة في بالي.. إنت الفكرة اللي مش عايزة تمشي.",
-                "يا وردة وسط زحمة الأيام.. ضحكتك ربيع وسلام.",
-                "لو كنت نجم، كنت اختارت السما كلها عشان أفضل قريب منك.",
-                "رسالة حب صغيرة: وجودك بيخلّي اليوم العادي يستاهل يتحكي.",
-                "قلبي عامل Search عليك من الصبح.. وكل النتائج بتقول وحشتني.",
-                "يا حلوة الحكاية من أول سطر.. وجودك في العمر أجمل قدر.",
-                "أنا مش شاعر كبير، بس لما تيجي سيرتك الكلام بيترتب لوحده.",
-                "تحب أكتبلك بيتين غزل ولا أعملك قصيدة كاملة ونطلب لها Deployment؟ 😂"
-            ],
-            "replies_en": [
-                "If love were data, you would be the most beautiful insight in every report. ❤️",
-                "Your smile is the kind of poetry that doesn't need a rhyme.",
-                "My heart keeps searching for you — and every result says 'miss you'.",
-                "If you were a star, I'd choose the whole sky just to stay close.",
-                "Some people make an ordinary day feel like a lovely story. You're one of them.",
-                "If my heart were an app, your smile would be its favourite feature.",
-                "I tried to write a poem about you, but every line wanted to be the title.",
-                "Roses are red, violets are blue, my best little plot twist is you. 💘",
-                "You're not a notification; you're the message I hope to see.",
-                "Would you like a sweet couplet, a dramatic love poem, or a playful pickup line?"
-            ]
-        }
+            "color": "#EF6575",
+            "description": "أشعار حب وغزل وكلام رومانسي" if is_ar else "Love poems, romantic lines, and sweet words",
+            "system": "You are Mr. Mido, a charming and creative love poet. Write original romantic poetry, affectionate messages, playful compliments, captions, and tasteful flirtatious lines based on what the user asks. Understand context and requested length/style; do not repeat the same generic poem. Match natural Egyptian Arabic or English. Keep romance respectful, consensual, non-explicit, and age-appropriate. You are the fun-zone poet, separate from the original JobPulse Career Tutor."
+        },
     }
-
-    if "fun_chat_history" not in st.session_state:
-        st.session_state.fun_chat_history = []
-    if "fun_selected_persona" not in st.session_state:
-        st.session_state.fun_selected_persona = list(fun_people.keys())[0]
 
     st.markdown("""
     <style>
-    .fun-hero{background:linear-gradient(120deg,#292337,#51436B);border-radius:22px;padding:22px 26px;color:#fff;margin:12px 0 20px;box-shadow:0 16px 36px rgba(41,35,55,.16)}
-    .fun-hero h3{color:#fff!important;margin:0 0 6px;font-size:1.45rem}
+    .fun-hero{background:linear-gradient(120deg,#292337,#51436B);border-radius:22px;padding:24px 27px;color:#fff;margin:12px 0 18px;box-shadow:0 16px 36px rgba(41,35,55,.16)}
+    .fun-hero h3{color:#fff!important;margin:0 0 7px;font-size:1.5rem}
     .fun-hero p{color:#E5DFF0;margin:0;line-height:1.8}
-    .fun-chip{display:inline-block;border:1px solid #ffffff35;border-radius:999px;padding:5px 10px;margin:0 5px 7px 0;font-size:11px;color:#F5DDAA}
+    .fun-chip{display:inline-block;border:1px solid #ffffff35;border-radius:999px;padding:5px 10px;margin:12px 5px 0 0;font-size:11px;color:#F5DDAA}
+    .fun-persona-card{display:flex;align-items:center;gap:18px;padding:20px 22px;margin:10px 0 16px;border-radius:20px;background:linear-gradient(120deg,var(--persona-tint),rgba(255,255,255,.7));border:1px solid var(--persona-color);box-shadow:0 12px 30px rgba(40,35,60,.07)}
+    .fun-avatar{width:86px;height:86px;min-width:86px;border-radius:26px;display:flex;align-items:center;justify-content:center;background:var(--persona-tint);border:1px solid var(--persona-color);font-size:49px;animation:funFloat 2.8s ease-in-out infinite,funGlow 3.4s ease-in-out infinite;transform-origin:50% 60%}
+    .fun-avatar span{display:inline-block;animation:funWiggle 4.5s ease-in-out infinite}
+    @keyframes funFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+    @keyframes funGlow{0%,100%{box-shadow:0 0 0 0 rgba(110,100,190,.05)}50%{box-shadow:0 0 0 9px rgba(110,100,190,.08)}}
+    @keyframes funWiggle{0%,85%,100%{rotate:0deg}90%{rotate:-10deg}95%{rotate:9deg}}
+    .fun-persona-name{font-size:22px;font-weight:850;line-height:1.35;color:#292536}
+    .fun-persona-tag{font-size:12px;font-weight:800;letter-spacing:.3px;margin:4px 0 6px}
+    .fun-persona-desc{font-size:14px;line-height:1.7;color:#686476}
+    .fun-status{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:750;color:#5D5870;background:#F1EFF8;border-radius:999px;padding:6px 10px;margin-top:9px}
+    .fun-status-dot{width:7px;height:7px;border-radius:50%;background:#25A56A;box-shadow:0 0 0 4px #25A56A20}
+    @media(max-width:600px){.fun-persona-card{padding:15px;gap:13px}.fun-avatar{width:68px;height:68px;min-width:68px;font-size:39px}.fun-persona-name{font-size:19px}}
     </style>
     """, unsafe_allow_html=True)
+
     st.markdown(
-        '<div class="fun-hero"><h3>😂 A little fun goes a long way</h3><p>Four personalities, four completely different moods. Choose your favourite!</p><span class="fun-chip">📚 Study motivation</span><span class="fun-chip">🤣 Jokes</span><span class="fun-chip">😴 Lazy comebacks</span><span class="fun-chip">💘 Love poetry</span></div>',
+        '<div class="fun-hero"><h3>✨ A little fun goes a long way</h3><p>Four personalities powered by Gemini. Chat naturally, ask follow-up questions, and each character will remember its own conversation.</p><span class="fun-chip">📚 Study motivation</span><span class="fun-chip">🤣 Smart humour</span><span class="fun-chip">😴 Sleepy comebacks</span><span class="fun-chip">💌 Love poetry</span></div>',
         unsafe_allow_html=True)
 
+    def _get_gemini_api_key():
+        key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        try:
+            key = key or st.secrets.get("GEMINI_API_KEY") or st.secrets.get("GOOGLE_API_KEY")
+        except Exception:
+            pass
+        return key
+
+    def _ask_gemini(persona, history, prompt):
+        from google import genai
+        from google.genai import types
+
+        client = genai.Client(api_key=_get_gemini_api_key())
+        contents = [
+            {"role": item["role"], "parts": [{"text": item["content"]}]}
+            for item in history[-12:]
+        ]
+        contents.append({"role": "user", "parts": [{"text": prompt}]})
+        response = client.models.generate_content(
+            model="gemini-3.8-flash",
+            contents=contents,
+            config=types.GenerateContentConfig(
+                system_instruction=persona["system"],
+                temperature=0.85,
+                max_output_tokens=700,
+            ),
+        )
+        answer = (response.text or "").strip()
+        if not answer:
+            raise RuntimeError("Gemini returned an empty response.")
+        return answer
+
     persona_names = list(fun_people.keys())
-    persona_labels = [f"{fun_people[name]['icon']}  {name}" for name in persona_names]
-    current_idx = persona_names.index(st.session_state.fun_selected_persona) if st.session_state.fun_selected_persona in persona_names else 0
-    selected_label = st.radio(
-        "اختار الشخصية" if is_ar else "Choose your character",
-        persona_labels, index=current_idx, horizontal=True, key="fun_persona_radio")
-    selected_persona = persona_names[persona_labels.index(selected_label)]
-    st.session_state.fun_selected_persona = selected_persona
-    persona = fun_people[selected_persona]
+    persona_tabs = st.tabs([
+        f"{fun_people[name]['icon']}  {name}" for name in persona_names
+    ])
 
-    # Large character identity card: a bold visual icon and a short role description.
-    character_visuals = {
-        persona_names[0]: ("📖", "#3B82F6", "نصايح مذاكرة وتنظيم وقت وتشجيع" if is_ar else "Study tips, focus plans, and motivation"),
-        persona_names[1]: ("🎤", "#EC4899", "نكت وإفيهات ومواقف تضحّك" if is_ar else "Jokes, punchlines, and funny moments"),
-        persona_names[2]: ("🛌", "#A78BFA", "ردود كسولة ونوم من غير إحراج" if is_ar else "Sleepy comebacks and zero-effort vibes"),
-        persona_names[3]: ("💌", "#F43F5E", "أشعار حب وغزل وكلام رومانسي" if is_ar else "Love poems, sweet lines, and romance"),
-    }
-    big_icon, accent, role_description = character_visuals[selected_persona]
-    st.markdown(
-        f"""
-        <div style="display:flex;align-items:center;gap:20px;padding:22px 24px;margin:14px 0 12px;
-                    border-radius:22px;background:linear-gradient(120deg,{accent}20,rgba(255,255,255,.035));
-                    border:1px solid {accent}55;box-shadow:0 12px 30px rgba(0,0,0,.08);">
-            <div style="width:104px;height:104px;min-width:104px;border-radius:28px;
-                        display:flex;align-items:center;justify-content:center;
-                        background:{accent}22;border:1px solid {accent}66;
-                        font-size:58px;line-height:1;">{big_icon}</div>
-            <div style="min-width:0;">
-                <div style="font-size:23px;font-weight:800;line-height:1.35;">{selected_persona}</div>
-                <div style="font-size:13px;font-weight:700;letter-spacing:.3px;color:{accent};margin:3px 0 7px;">{persona['tag']}</div>
-                <div style="font-size:15px;line-height:1.7;opacity:.88;">{role_description}</div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-    st.caption(persona['intro'])
+    api_key = _get_gemini_api_key()
+    if not api_key:
+        st.warning(
+            "Gemini API key is not configured yet. Add GEMINI_API_KEY to Streamlit Cloud → App settings → Secrets, then reboot the app."
+            if not is_ar else
+            "مفتاح Gemini لسه مش متضاف. ضيف GEMINI_API_KEY في Streamlit Cloud من App settings → Secrets وبعدها اعمل Reboot للتطبيق."
+        )
 
-    with st.form("fun_zone_form", clear_on_submit=True):
-        user_message = st.text_input(
-            "اكتب اللي في بالك..." if is_ar else "Say something...",
-            placeholder="زهقان، عندك حاجة تضحكني؟" if is_ar else "I'm bored. Make me smile!", max_chars=240)
-        submitted = st.form_submit_button("يلا بينا 😂" if is_ar else "Let's go 😂", use_container_width=True)
+    for tab_index, (tab, persona_name) in enumerate(zip(persona_tabs, persona_names)):
+        persona = fun_people[persona_name]
+        persona_id = ["marmour", "lekaa", "habiba", "mido"][tab_index]
+        history_key = f"fun_chat_{persona_id}"
+        with tab:
+            st.markdown(
+                f'<div class="fun-persona-card" style="--persona-color:{persona["color"]};--persona-tint:{persona["color"]}18">'
+                f'<div class="fun-avatar"><span>{persona["icon"]}</span></div>'
+                f'<div><div class="fun-persona-name">{persona_name}</div>'
+                f'<div class="fun-persona-tag" style="color:{persona["color"]}">{persona["tag"]}</div>'
+                f'<div class="fun-persona-desc">{persona["description"]}</div>'
+                f'<div class="fun-status"><span class="fun-status-dot"></span>'
+                f'{"Gemini AI is ready" if not is_ar else "ذكاء Gemini جاهز"}'
+                f'</div></div></div>',
+                unsafe_allow_html=True,
+            )
+            st.caption(persona["intro"])
+            if history_key not in st.session_state:
+                st.session_state[history_key] = []
 
-    if submitted:
-        import random as _fun_random
-        pool = persona["replies_ar"] if is_ar else persona["replies_en"]
-        previous = st.session_state.fun_chat_history[-1]["answer"] if st.session_state.fun_chat_history and st.session_state.fun_chat_history[-1]["persona"] == selected_persona else None
-        choices = [reply for reply in pool if reply != previous] or pool
-        answer = _fun_random.choice(choices)
-        st.session_state.fun_chat_history.append({"persona": selected_persona, "question": user_message.strip(), "answer": answer})
+            for message in st.session_state[history_key]:
+                with st.chat_message(
+                    "user" if message["role"] == "user" else "assistant",
+                    avatar="🧑" if message["role"] == "user" else persona["icon"],
+                ):
+                    st.markdown(message["content"])
 
-    for item in reversed(st.session_state.fun_chat_history[-12:]):
-        with st.chat_message("assistant", avatar=fun_people[item["persona"]]["icon"]):
-            st.markdown(f"**{fun_people[item['persona']]['icon']} {item['persona']}**")
-            if item["question"]:
-                st.write(item["question"])
-            st.info(item["answer"])
+            with st.form(f"fun_chat_form_{persona_id}", clear_on_submit=True):
+                prompt = st.text_input(
+                    "اكتب رسالتك..." if is_ar else "Message",
+                    placeholder=(
+                        "احكيلي اللي في بالك..." if is_ar else "Tell me what's on your mind..."
+                    ),
+                    max_chars=2000,
+                    key=f"fun_prompt_{persona_id}",
+                )
+                submitted = st.form_submit_button(
+                    "إرسال ✨" if is_ar else "Send ✨",
+                    use_container_width=True,
+                    disabled=not bool(api_key),
+                )
 
-    if st.button("امسح المحادثة" if is_ar else "Clear conversation", key="clear_fun_chat"):
-        st.session_state.fun_chat_history = []
-        st.rerun()
+            if submitted and prompt.strip():
+                with st.spinner(
+                    "مستر " + ("بيفكر..." if is_ar else "is thinking...")
+                    if persona_id == "mido" else
+                    ("الشخصية بتفكر..." if is_ar else "Thinking...")
+                ):
+                    try:
+                        answer = _ask_gemini(persona, st.session_state[history_key], prompt.strip())
+                        st.session_state[history_key].append({"role": "user", "content": prompt.strip()})
+                        st.session_state[history_key].append({"role": "model", "content": answer})
+                        st.rerun()
+                    except Exception as exc:
+                        error_text = str(exc)
+                        if "API_KEY_INVALID" in error_text or "API key not valid" in error_text:
+                            st.error("Gemini rejected the API key. Check the key in Streamlit Secrets." if not is_ar else "Gemini رفض مفتاح API. راجع المفتاح في Secrets.")
+                        elif "quota" in error_text.lower() or "429" in error_text:
+                            st.error("Gemini quota/rate limit reached. Please wait and try again." if not is_ar else "وصلت للحد المؤقت لاستخدام Gemini. استنى شوية وجرب تاني.")
+                        else:
+                            st.error(
+                                "Gemini couldn't answer right now. Check the API key, model access, and network, then try again."
+                                if not is_ar else
+                                "Gemini مقدرش يرد دلوقتي. راجع المفتاح وإتاحة الموديل والإنترنت وجرب تاني."
+                            )
+
+            if st.session_state[history_key]:
+                if st.button(
+                    "مسح الشات" if is_ar else "Clear this chat",
+                    key=f"clear_fun_chat_{persona_id}",
+                    use_container_width=True,
+                ):
+                    st.session_state[history_key] = []
+                    st.rerun()
 
 # Methodology and limitations
 # ---------------------------------------------------------------------
