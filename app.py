@@ -2253,6 +2253,10 @@ elif st.session_state.page == "fun":
     .fun-glasses{position:absolute;z-index:5;left:22px;top:45px;width:104px;height:30px;border-top:2px solid #35445E}
     .fun-glasses:before,.fun-glasses:after{content:"";position:absolute;top:0;width:38px;height:27px;border:2px solid #35445E;border-radius:7px;background:#FFFFFF25}
     .fun-glasses:before{left:0}.fun-glasses:after{right:0}
+    .fun-coffee-cup{position:absolute;z-index:9;right:-27px;bottom:9px;width:43px;height:39px;display:flex;align-items:center;justify-content:center;transform:rotate(-9deg);animation:funCoffeeSip 2.8s ease-in-out infinite}
+    .fun-coffee-cup span{font-size:35px;filter:drop-shadow(0 3px 2px #14263735)}
+    .fun-coffee-cup:after{content:"";position:absolute;right:-2px;top:11px;width:11px;height:14px;border:3px solid #A96F45;border-left:0;border-radius:0 10px 10px 0}
+    @keyframes funCoffeeSip{0%,100%{transform:translateY(2px) rotate(-9deg)}50%{transform:translateY(-5px) rotate(2deg)}}
     .fun-mido-cap{position:absolute;z-index:6;left:31px;top:-18px;width:105px;height:47px;background:linear-gradient(145deg,#263B50,#142637);border-radius:58px 58px 12px 12px;transform:rotate(-5deg);box-shadow:0 7px 12px #15263840;border-bottom:4px solid #527184}
     .fun-mido-cap:before{content:"";position:absolute;left:9px;top:31px;width:112px;height:10px;border-radius:10px;background:#20364A;transform:rotate(3deg);box-shadow:0 3px 5px #14263740}
     .fun-mido-cap:after{content:"";position:absolute;left:43px;top:8px;width:17px;height:17px;border-radius:50%;background:#6FA7B5;box-shadow:inset 0 2px 3px #FFFFFF70}
@@ -2354,7 +2358,7 @@ elif st.session_state.page == "fun":
                 accessory = '<div class="fun-nightcap"></div>'
                 face_extra = ""
             else:
-                accessory = '<div class="fun-mido-cap"></div>'
+                accessory = '<div class="fun-mido-cap"></div><div class="fun-coffee-cup"><span>☕</span></div>'
                 face_extra = '<div class="fun-sunglasses"><span></span><span></span><i></i></div>'
             st.markdown(
                 f'<div class="fun-persona-card" style="--persona-color:{persona["color"]};--persona-tint:{persona["color"]}18;--persona-accent:{mascot_accent};--persona-outline:{mascot_outline}">'
