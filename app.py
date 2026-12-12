@@ -2210,13 +2210,13 @@ elif st.session_state.page == "fun":
             "color": "#4F8FEF",
             "system": "You are Mr. Marmour, a friendly and practical study coach. Help with studying, time management, exam preparation, explaining lessons, and motivation. Give actionable steps, adapt to the student's level, ask a short clarifying question when necessary, and never shame the user. Speak natural Egyptian Arabic when the user writes Arabic; otherwise use clear English. Keep a warm, energetic, lightly humorous personality. Do not invent facts; explain uncertainty."
         },
-        ("ميس Lekaa" if is_ar else "Miss Lekaa"): {
+        ("لولي" if is_ar else "Loly"): {
             "icon": "🤣", "tag": "Joke Master" if not is_ar else "ملكة النكت",
             "intro": "أنا Lekaa.. جاية أضحكك، ولو النكتة وحشة اعتبرها سؤال Bonus!" if is_ar else "I'm Lekaa — jokes, puns, and questionable comedy incoming!",
             "color": "#E65B9A",
             "system": "You are Miss Lekaa, a genuinely conversational comedy companion. Understand what the user says and respond to its meaning, not with unrelated canned jokes. Make original Egyptian jokes, puns, playful roasts that are never cruel, funny observations, and short stories when appropriate. Match the user's language: natural Egyptian Arabic or English. If the user asks a serious question, answer helpfully while keeping only gentle humor. Avoid hateful, discriminatory, sexual, or humiliating jokes."
         },
-        ("ميس حبيبة" if is_ar else "Miss Habiba"): {
+        ("حبوبة" if is_ar else "Haboba"): {
             "icon": "😴", "tag": "Sleep Department" if not is_ar else "إدارة النوم والكسل",
             "intro": "لو سمحت اختصر.. أنا كنت في نص حلم مهم جدًا!" if is_ar else "Please keep it short. I was in a very important dream!",
             "color": "#9B7AE8",
@@ -2256,7 +2256,7 @@ elif st.session_state.page == "fun":
     .fun-bow{position:absolute;z-index:5;left:67px;top:-15px;width:48px;height:34px;background:var(--persona-accent);clip-path:polygon(50% 50%,0 0,0 100%,50% 58%,100% 100%,100% 0)}
     .fun-nightcap{position:absolute;z-index:5;left:39px;top:-26px;width:94px;height:57px;background:var(--persona-accent);border-radius:28px 28px 5px 5px;transform:rotate(-12deg);border-bottom:4px solid #FFFFFF70}
     .fun-nightcap:after{content:"";position:absolute;right:-13px;top:-12px;width:22px;height:22px;border-radius:50%;background:#F7E7A0}
-    .fun-love-pin{position:absolute;z-index:5;right:18px;top:-16px;color:#E94F70;font-size:38px;text-shadow:0 2px 4px #0002;animation:funHeart 1.4s ease-in-out infinite}
+    .fun-love-pin{display:none!important}
     @keyframes funBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
     @keyframes funWave{0%,100%{rotate:0deg}50%{rotate:-22deg}}
     @keyframes funBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
@@ -2265,7 +2265,7 @@ elif st.session_state.page == "fun":
     .fun-status{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:750;color:#5D5870;background:#F1EFF8;border-radius:999px;padding:6px 10px;margin-top:9px}
     .fun-status-dot{width:7px;height:7px;border-radius:50%;background:#25A56A;box-shadow:0 0 0 4px #25A56A20}
     @media(max-width:600px){.fun-persona-card{padding:12px;gap:8px}.fun-mascot-wrap{flex-basis:132px;height:174px;transform:scale(.78);transform-origin:center;margin:0 -18px}.fun-persona-name{font-size:19px}}
-    @media(prefers-reduced-motion:reduce){.fun-mascot,.fun-eye,.fun-arm,.fun-love-pin{animation:none!important}}
+    @media(prefers-reduced-motion:reduce){.fun-mascot,.fun-eye,.fun-arm{animation:none!important}}
     .fun-persona-name{font-size:22px;font-weight:850;line-height:1.35;color:#292536}
     .fun-persona-tag{font-size:12px;font-weight:800;letter-spacing:.3px;margin:4px 0 6px}
     .fun-persona-desc{font-size:14px;line-height:1.7;color:#686476}
@@ -2317,7 +2317,7 @@ elif st.session_state.page == "fun":
             raise RuntimeError("Groq returned an empty response.")
         return answer
 
-    persona_names = [next(name for name in fun_people if "مستر ميدو" in name or "Mr. Mido" in name), next(name for name in fun_people if "ميس Lekaa" in name or "Miss Lekaa" in name), next(name for name in fun_people if "ميس حبيبة" in name or "Miss Habiba" in name), next(name for name in fun_people if "مستر مرمور" in name or "Mr. Marmour" in name)]
+    persona_names = [next(name for name in fun_people if "مستر ميدو" in name or "Mr. Mido" in name), next(name for name in fun_people if "لولي" in name or "Loly" in name), next(name for name in fun_people if "حبوبة" in name or "Haboba" in name), next(name for name in fun_people if "مستر مرمور" in name or "Mr. Marmour" in name)]
     persona_tabs = st.tabs([
         f"{fun_people[name]['icon']}  {name}" for name in persona_names
     ])
@@ -2332,12 +2332,12 @@ elif st.session_state.page == "fun":
 
     for tab_index, (tab, persona_name) in enumerate(zip(persona_tabs, persona_names)):
         persona = fun_people[persona_name]
-        persona_id = "mido" if ("مستر ميدو" in persona_name or "Mr. Mido" in persona_name) else "lekaa" if ("ميس Lekaa" in persona_name or "Miss Lekaa" in persona_name) else "habiba" if ("ميس حبيبة" in persona_name or "Miss Habiba" in persona_name) else "marmour"
+        persona_id = "mido" if ("مستر ميدو" in persona_name or "Mr. Mido" in persona_name) else "lekaa" if ("لولي" in persona_name or "Loly" in persona_name) else "habiba" if ("حبوبة" in persona_name or "Haboba" in persona_name) else "marmour"
         history_key = f"fun_chat_{persona_id}"
         with tab:
             mascot_kind = persona_id
-            mascot_accent = {"marmour": "#F0B84B", "lekaa": "#FF86B7", "habiba": "#B8A2F5", "mido": "#FF8292"}[mascot_kind]
-            mascot_outline = {"marmour": "#DDA77F", "lekaa": "#DDA0B8", "habiba": "#B7A6D9", "mido": "#DDA0A0"}[mascot_kind]
+            mascot_accent = {"marmour": "#F0B84B", "lekaa": "#FF86B7", "habiba": "#B8A2F5", "mido": "#347F91"}[mascot_kind]
+            mascot_outline = {"marmour": "#DDA77F", "lekaa": "#DDA0B8", "habiba": "#B7A6D9", "mido": "#8AB8C1"}[mascot_kind]
             if mascot_kind == "marmour":
                 accessory = '<div class="fun-accessory"></div><div class="fun-glasses"></div>'
                 face_extra = ""
@@ -2348,7 +2348,7 @@ elif st.session_state.page == "fun":
                 accessory = '<div class="fun-nightcap"></div>'
                 face_extra = ""
             else:
-                accessory = '<div class="fun-love-pin">♥</div>'
+                accessory = '<div class="fun-bow"></div>'
                 face_extra = ""
             st.markdown(
                 f'<div class="fun-persona-card" style="--persona-color:{persona["color"]};--persona-tint:{persona["color"]}18;--persona-accent:{mascot_accent};--persona-outline:{mascot_outline}">'
