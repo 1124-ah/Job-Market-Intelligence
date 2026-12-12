@@ -2364,7 +2364,33 @@ elif st.session_state.page == "fun":
     selected_persona = persona_names[persona_labels.index(selected_label)]
     st.session_state.fun_selected_persona = selected_persona
     persona = fun_people[selected_persona]
-    st.markdown(f"### {persona['icon']} {selected_persona} · {persona['tag']}")
+
+    # Large character identity card: a bold visual icon and a short role description.
+    character_visuals = {
+        persona_names[0]: ("📖", "#3B82F6", "نصايح مذاكرة وتنظيم وقت وتشجيع" if is_ar else "Study tips, focus plans, and motivation"),
+        persona_names[1]: ("🎤", "#EC4899", "نكت وإفيهات ومواقف تضحّك" if is_ar else "Jokes, punchlines, and funny moments"),
+        persona_names[2]: ("🛌", "#A78BFA", "ردود كسولة ونوم من غير إحراج" if is_ar else "Sleepy comebacks and zero-effort vibes"),
+        persona_names[3]: ("💌", "#F43F5E", "أشعار حب وغزل وكلام رومانسي" if is_ar else "Love poems, sweet lines, and romance"),
+    }
+    big_icon, accent, role_description = character_visuals[selected_persona]
+    st.markdown(
+        f"""
+        <div style="display:flex;align-items:center;gap:20px;padding:22px 24px;margin:14px 0 12px;
+                    border-radius:22px;background:linear-gradient(120deg,{accent}20,rgba(255,255,255,.035));
+                    border:1px solid {accent}55;box-shadow:0 12px 30px rgba(0,0,0,.08);">
+            <div style="width:104px;height:104px;min-width:104px;border-radius:28px;
+                        display:flex;align-items:center;justify-content:center;
+                        background:{accent}22;border:1px solid {accent}66;
+                        font-size:58px;line-height:1;">{big_icon}</div>
+            <div style="min-width:0;">
+                <div style="font-size:23px;font-weight:800;line-height:1.35;">{selected_persona}</div>
+                <div style="font-size:13px;font-weight:700;letter-spacing:.3px;color:{accent};margin:3px 0 7px;">{persona['tag']}</div>
+                <div style="font-size:15px;line-height:1.7;opacity:.88;">{role_description}</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
     st.caption(persona['intro'])
 
     with st.form("fun_zone_form", clear_on_submit=True):
