@@ -2285,6 +2285,16 @@ elif st.session_state.page == "fun":
             key = key or st.secrets.get("GEMINI_API_KEY") or st.secrets.get("GOOGLE_API_KEY")
         except Exception:
             pass
+        if key is None:
+            return None
+        key = str(key).strip()
+        # Google API keys are ASCII. Catch Arabic placeholders or accidental pasted text early.
+        if not key.isascii():
+            raise ValueError(
+                "GEMINI_API_KEY contains non-ASCII characters. Replace the placeholder with the actual API key copied from Google AI Studio."
+            )
+        if not key or key in {"ضع_المفتاح_هنا", "YOUR_API_KEY", "PASTE_API_KEY_HERE"}:
+            return None
         return key
 
     def _ask_gemini(persona, history, prompt):
