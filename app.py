@@ -2253,6 +2253,12 @@ elif st.session_state.page == "fun":
     .fun-glasses{position:absolute;z-index:5;left:22px;top:45px;width:104px;height:30px;border-top:2px solid #35445E}
     .fun-glasses:before,.fun-glasses:after{content:"";position:absolute;top:0;width:38px;height:27px;border:2px solid #35445E;border-radius:7px;background:#FFFFFF25}
     .fun-glasses:before{left:0}.fun-glasses:after{right:0}
+    .fun-mido-cap{position:absolute;z-index:6;left:31px;top:-18px;width:105px;height:47px;background:linear-gradient(145deg,#263B50,#142637);border-radius:58px 58px 12px 12px;transform:rotate(-5deg);box-shadow:0 7px 12px #15263840;border-bottom:4px solid #527184}
+    .fun-mido-cap:before{content:"";position:absolute;left:9px;top:31px;width:112px;height:10px;border-radius:10px;background:#20364A;transform:rotate(3deg);box-shadow:0 3px 5px #14263740}
+    .fun-mido-cap:after{content:"";position:absolute;left:43px;top:8px;width:17px;height:17px;border-radius:50%;background:#6FA7B5;box-shadow:inset 0 2px 3px #FFFFFF70}
+    .fun-sunglasses{position:absolute;z-index:8;left:19px;top:44px;width:108px;height:29px;display:flex;align-items:center;justify-content:space-between}
+    .fun-sunglasses span{display:block;width:43px;height:27px;border:4px solid #172A3A;border-radius:8px 8px 15px 15px;background:linear-gradient(145deg,#31495C,#101B29);box-shadow:inset 0 2px 4px #FFFFFF35,0 2px 3px #172A3A40}
+    .fun-sunglasses i{position:absolute;left:43px;top:9px;width:21px;height:4px;background:#172A3A;border-radius:5px}
     .fun-bow{position:absolute;z-index:5;left:67px;top:-15px;width:48px;height:34px;background:var(--persona-accent);clip-path:polygon(50% 50%,0 0,0 100%,50% 58%,100% 100%,100% 0)}
     .fun-nightcap{position:absolute;z-index:5;left:39px;top:-26px;width:94px;height:57px;background:var(--persona-accent);border-radius:28px 28px 5px 5px;transform:rotate(-12deg);border-bottom:4px solid #FFFFFF70}
     .fun-nightcap:after{content:"";position:absolute;right:-13px;top:-12px;width:22px;height:22px;border-radius:50%;background:#F7E7A0}
@@ -2348,8 +2354,8 @@ elif st.session_state.page == "fun":
                 accessory = '<div class="fun-nightcap"></div>'
                 face_extra = ""
             else:
-                accessory = ""
-                face_extra = ""
+                accessory = '<div class="fun-mido-cap"></div>'
+                face_extra = '<div class="fun-sunglasses"><span></span><span></span><i></i></div>'
             st.markdown(
                 f'<div class="fun-persona-card" style="--persona-color:{persona["color"]};--persona-tint:{persona["color"]}18;--persona-accent:{mascot_accent};--persona-outline:{mascot_outline}">'
                 f'<div class="fun-mascot-wrap"><div class="fun-mascot">{accessory}'
