@@ -2401,10 +2401,19 @@ elif st.session_state.page == "fun":
                         elif "quota" in error_text.lower() or "429" in error_text:
                             st.error("Gemini quota/rate limit reached. Please wait and try again." if not is_ar else "وصلت للحد المؤقت لاستخدام Gemini. استنى شوية وجرب تاني.")
                         else:
+                            # Show the actual provider error so configuration problems can be diagnosed.
+                            # Redact any credential-like text before displaying it in the public app.
+                            safe_error = error_text.replace(str(api_key), "[REDACTED]") if api_key else error_text
+                            safe_error = safe_error[:700]
                             st.error(
-                                "Gemini couldn't answer right now. Check the API key, model access, and network, then try again."
+                                ("Gemini request failed (" + type(exc).__name__ + "): " + safe_error)
                                 if not is_ar else
-                                "Gemini مقدرش يرد دلوقتي. راجع المفتاح وإتاحة الموديل والإنترنت وجرب تاني."
+                                ("فشل طلب Gemini (" + type(exc).__name__ + "): " + safe_error)
+                            )
+                            st.caption(
+                                "Share this error text (never your API key) if you need help diagnosing the issue."
+                                if not is_ar else
+                                "تقدر تبعت نص الخطأ ده للتشخيص، لكن ممنوع تبعت مفتاح API."
                             )
 
             if st.session_state[history_key]:
