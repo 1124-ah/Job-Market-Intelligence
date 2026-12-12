@@ -2278,7 +2278,7 @@ elif st.session_state.page == "fun":
         ]
         contents.append({"role": "user", "parts": [{"text": prompt}]})
         response = client.models.generate_content(
-            model=(os.environ.get("GEMINI_MODEL") or st.secrets.get("GEMINI_MODEL", "gemini-4-hydrogen") if hasattr(st, "secrets") else os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")),
+            model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
             contents=contents,
             config=types.GenerateContentConfig(
                 system_instruction=persona["system"],
