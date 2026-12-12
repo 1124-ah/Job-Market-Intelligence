@@ -2322,7 +2322,7 @@ elif st.session_state.page == "fun":
         f"{fun_people[name]['icon']}  {name}" for name in persona_names
     ])
 
-    api_key = _get_gemini_api_key()
+    api_key = _get_groq_api_key()
     if not api_key:
         st.warning(
             "Groq API key is not configured yet. Add GROQ_API_KEY to Streamlit Cloud → App settings → Secrets, then reboot the app."
