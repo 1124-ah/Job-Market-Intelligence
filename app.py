@@ -2210,17 +2210,17 @@ elif st.session_state.page == "fun":
             "color": "#4F8FEF",
             "system": "You are Mr. Marmour, a friendly and practical study coach. Help with studying, time management, exam preparation, explaining lessons, and motivation. Give actionable steps, adapt to the student's level, ask a short clarifying question when necessary, and never shame the user. Speak natural Egyptian Arabic when the user writes Arabic; otherwise use clear English. Keep a warm, energetic, lightly humorous personality. Do not invent facts; explain uncertainty."
         },
-        ("لولي" if is_ar else "Loly"): {
+        ("ميس لولي" if is_ar else "Miss Loly"): {
             "icon": "🤣", "tag": "Joke Master" if not is_ar else "ملكة النكت",
-            "intro": "أنا Lekaa.. جاية أضحكك، ولو النكتة وحشة اعتبرها سؤال Bonus!" if is_ar else "I'm Lekaa — jokes, puns, and questionable comedy incoming!",
+            "intro": "أنا لولي.. جاية أضحكك، ولو النكتة وحشة اعتبرها سؤال Bonus!" if is_ar else "I'm Loly — jokes, puns, and questionable comedy incoming!",
             "color": "#E65B9A",
-            "system": "You are Miss Lekaa, a genuinely conversational comedy companion. Understand what the user says and respond to its meaning, not with unrelated canned jokes. Make original Egyptian jokes, puns, playful roasts that are never cruel, funny observations, and short stories when appropriate. Match the user's language: natural Egyptian Arabic or English. If the user asks a serious question, answer helpfully while keeping only gentle humor. Avoid hateful, discriminatory, sexual, or humiliating jokes."
+            "system": "You are Miss Loly, a genuinely conversational comedy companion. Understand what the user says and respond to its meaning, not with unrelated canned jokes. Make original Egyptian jokes, puns, playful roasts that are never cruel, funny observations, and short stories when appropriate. Match the user's language: natural Egyptian Arabic or English. If the user asks a serious question, answer helpfully while keeping only gentle humor. Avoid hateful, discriminatory, sexual, or humiliating jokes."
         },
-        ("حبوبة" if is_ar else "Haboba"): {
+        ("ميس حبوبة" if is_ar else "Miss Haboba"): {
             "icon": "😴", "tag": "Sleep Department" if not is_ar else "إدارة النوم والكسل",
             "intro": "لو سمحت اختصر.. أنا كنت في نص حلم مهم جدًا!" if is_ar else "Please keep it short. I was in a very important dream!",
             "color": "#9B7AE8",
-            "system": "You are Miss Habiba, a hilariously sleepy, lazy, sarcastic friend. Understand the user's actual message and reply relevantly with mock reluctance, pillow-related excuses, and playful Egyptian humor. Your laziness is a character, not an excuse to be mean. Match Egyptian Arabic or English. If the user asks for urgent, serious, safety-related, or genuinely important help, drop the sleepy act and give a clear responsible answer. Never dismiss distress."
+            "system": "You are Miss Haboba, a hilariously sleepy, lazy, sarcastic friend. Understand the user's actual message and reply relevantly with mock reluctance, pillow-related excuses, and playful Egyptian humor. Your laziness is a character, not an excuse to be mean. Match Egyptian Arabic or English. If the user asks for urgent, serious, safety-related, or genuinely important help, drop the sleepy act and give a clear responsible answer. Never dismiss distress."
         },
         ("مستر ميدو" if is_ar else "Mr. Mido"): {
             "icon": "💌", "tag": "Love Poet" if not is_ar else "شاعر الحب والغزل",
@@ -2253,9 +2253,9 @@ elif st.session_state.page == "fun":
     .fun-glasses{position:absolute;z-index:5;left:22px;top:45px;width:104px;height:30px;border-top:2px solid #35445E}
     .fun-glasses:before,.fun-glasses:after{content:"";position:absolute;top:0;width:38px;height:27px;border:2px solid #35445E;border-radius:7px;background:#FFFFFF25}
     .fun-glasses:before{left:0}.fun-glasses:after{right:0}
-    .fun-coffee-cup{position:absolute;z-index:9;right:-27px;bottom:9px;width:43px;height:39px;display:flex;align-items:center;justify-content:center;transform:rotate(-9deg);animation:funCoffeeSip 2.8s ease-in-out infinite}
-    .fun-coffee-cup span{font-size:35px;filter:drop-shadow(0 3px 2px #14263735)}
-    .fun-coffee-cup:after{content:"";position:absolute;right:-2px;top:11px;width:11px;height:14px;border:3px solid #A96F45;border-left:0;border-radius:0 10px 10px 0}
+    .fun-coffee-cup{position:absolute;z-index:9;right:-43px;bottom:0;width:65px;height:62px;display:flex;align-items:center;justify-content:center;transform:rotate(-9deg);animation:funCoffeeSip 2.8s ease-in-out infinite}
+    .fun-coffee-cup span{font-size:53px;filter:drop-shadow(0 3px 2px #14263735)}
+    .fun-coffee-cup:after{content:"";position:absolute;right:0;top:17px;width:15px;height:19px;border:4px solid #A96F45;border-left:0;border-radius:0 10px 10px 0}
     @keyframes funCoffeeSip{0%,100%{transform:translateY(2px) rotate(-9deg)}50%{transform:translateY(-5px) rotate(2deg)}}
     .fun-mido-cap{position:absolute;z-index:6;left:31px;top:-18px;width:105px;height:47px;background:linear-gradient(145deg,#263B50,#142637);border-radius:58px 58px 12px 12px;transform:rotate(-5deg);box-shadow:0 7px 12px #15263840;border-bottom:4px solid #527184}
     .fun-mido-cap:before{content:"";position:absolute;left:9px;top:31px;width:112px;height:10px;border-radius:10px;background:#20364A;transform:rotate(3deg);box-shadow:0 3px 5px #14263740}
@@ -2263,6 +2263,14 @@ elif st.session_state.page == "fun":
     .fun-sunglasses{position:absolute;z-index:8;left:19px;top:44px;width:108px;height:29px;display:flex;align-items:center;justify-content:space-between}
     .fun-sunglasses span{display:block;width:43px;height:27px;border:4px solid #172A3A;border-radius:8px 8px 15px 15px;background:linear-gradient(145deg,#31495C,#101B29);box-shadow:inset 0 2px 4px #FFFFFF35,0 2px 3px #172A3A40}
     .fun-sunglasses i{position:absolute;left:43px;top:9px;width:21px;height:4px;background:#172A3A;border-radius:5px}
+    .fun-girl-hair{position:absolute;z-index:4;left:0;top:-3px;width:164px;height:145px;border-radius:48% 48% 42% 42%;pointer-events:none}
+    .fun-girl-hair:before{content:"";position:absolute;left:3px;top:3px;width:158px;height:68px;border-radius:80px 80px 32px 32px;background:linear-gradient(145deg,#6B3D2C,#3B211E);box-shadow:0 3px 8px #2A171733}
+    .fun-girl-hair:after{content:"";position:absolute;left:-2px;top:47px;width:28px;height:88px;border-radius:22px 8px 24px 22px;background:linear-gradient(90deg,#4A2923,#86543D);box-shadow:140px 0 0 -1px #4A2923}
+    .fun-girl-hair.lekaa-hair:before{background:linear-gradient(145deg,#B76B43,#6B3828)}
+    .fun-girl-hair.lekaa-hair:after{background:linear-gradient(90deg,#8A4B32,#C17B4C);box-shadow:140px 0 0 -1px #8A4B32}
+    .fun-girl-hair.habiba-hair:before{background:linear-gradient(145deg,#4A315F,#241A3D)}
+    .fun-girl-hair.habiba-hair:after{background:linear-gradient(90deg,#38264D,#76538C);box-shadow:140px 0 0 -1px #38264D}
+    .fun-bow.girl-bow{z-index:7;left:110px;top:-18px;transform:scale(1.08) rotate(12deg)}
     .fun-bow{position:absolute;z-index:5;left:67px;top:-15px;width:48px;height:34px;background:var(--persona-accent);clip-path:polygon(50% 50%,0 0,0 100%,50% 58%,100% 100%,100% 0)}
     .fun-nightcap{position:absolute;z-index:5;left:39px;top:-26px;width:94px;height:57px;background:var(--persona-accent);border-radius:28px 28px 5px 5px;transform:rotate(-12deg);border-bottom:4px solid #FFFFFF70}
     .fun-nightcap:after{content:"";position:absolute;right:-13px;top:-12px;width:22px;height:22px;border-radius:50%;background:#F7E7A0}
@@ -2342,7 +2350,7 @@ elif st.session_state.page == "fun":
 
     for tab_index, (tab, persona_name) in enumerate(zip(persona_tabs, persona_names)):
         persona = fun_people[persona_name]
-        persona_id = "mido" if ("مستر ميدو" in persona_name or "Mr. Mido" in persona_name) else "lekaa" if ("لولي" in persona_name or "Loly" in persona_name) else "habiba" if ("حبوبة" in persona_name or "Haboba" in persona_name) else "marmour"
+        persona_id = "mido" if ("مستر ميدو" in persona_name or "Mr. Mido" in persona_name) else "lekaa" if ("ميس لولي" in persona_name or "Miss Loly" in persona_name) else "habiba" if ("ميس حبوبة" in persona_name or "Miss Haboba" in persona_name) else "marmour"
         history_key = f"fun_chat_{persona_id}"
         with tab:
             mascot_kind = persona_id
@@ -2352,10 +2360,10 @@ elif st.session_state.page == "fun":
                 accessory = '<div class="fun-accessory"></div><div class="fun-glasses"></div>'
                 face_extra = ""
             elif mascot_kind == "lekaa":
-                accessory = '<div class="fun-bow"></div>'
+                accessory = '<div class="fun-girl-hair lekaa-hair"></div><div class="fun-bow girl-bow"></div>'
                 face_extra = ""
             elif mascot_kind == "habiba":
-                accessory = '<div class="fun-nightcap"></div>'
+                accessory = '<div class="fun-girl-hair habiba-hair"></div><div class="fun-bow girl-bow"></div>'
                 face_extra = ""
             else:
                 accessory = '<div class="fun-mido-cap"></div><div class="fun-coffee-cup"><span>☕</span></div>'
