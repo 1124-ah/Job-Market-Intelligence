@@ -2276,49 +2276,45 @@ elif st.session_state.page == "fun":
     """, unsafe_allow_html=True)
 
     st.markdown(
-        '<div class="fun-hero"><h3>✨ A little fun goes a long way</h3><p>Four personalities powered by Gemini. Chat naturally, ask follow-up questions, and each character will remember its own conversation.</p><span class="fun-chip">📚 Study motivation</span><span class="fun-chip">🤣 Smart humour</span><span class="fun-chip">😴 Sleepy comebacks</span><span class="fun-chip">💌 Love poetry</span></div>',
+        '<div class="fun-hero"><h3>✨ A little fun goes a long way</h3><p>Four personalities powered by Groq. Chat naturally, ask follow-up questions, and each character will remember its own conversation.</p><span class="fun-chip">📚 Study motivation</span><span class="fun-chip">🤣 Smart humour</span><span class="fun-chip">😴 Sleepy comebacks</span><span class="fun-chip">💌 Love poetry</span></div>',
         unsafe_allow_html=True)
 
-    def _get_gemini_api_key():
-        key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    def _get_groq_api_key():
+        key = os.environ.get("GROQ_API_KEY")
         try:
-            key = key or st.secrets.get("GEMINI_API_KEY") or st.secrets.get("GOOGLE_API_KEY")
+            key = key or st.secrets.get("GROQ_API_KEY")
         except Exception:
             pass
         if key is None:
             return None
         key = str(key).strip()
-        # Google API keys are ASCII. Catch Arabic placeholders or accidental pasted text early.
         if not key.isascii():
-            raise ValueError(
-                "GEMINI_API_KEY contains non-ASCII characters. Replace the placeholder with the actual API key copied from Google AI Studio."
-            )
-        if not key or key in {"ضع_المفتاح_هنا", "YOUR_API_KEY", "PASTE_API_KEY_HERE"}:
-            return None
-        return key
+            raise ValueError("GROQ_API_KEY must contain only ASCII characters. Copy it directly from Groq Console.")
+        return key or None
 
     def _ask_gemini(persona, history, prompt):
-        from google import genai
-        from google.genai import types
+        # Existing function name is retained so the current chat UI needs no changes.
+        from openai import OpenAI
 
-        client = genai.Client(api_key=_get_gemini_api_key())
-        contents = [
-            {"role": item["role"], "parts": [{"text": item["content"]}]}
-            for item in history[-12:]
-        ]
-        contents.append({"role": "user", "parts": [{"text": prompt}]})
-        response = client.models.generate_content(
-            model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
-            contents=contents,
-            config=types.GenerateContentConfig(
-                system_instruction=persona["system"],
-                temperature=0.85,
-                max_output_tokens=700,
-            ),
+        api_key = _get_groq_api_key()
+        if not api_key:
+            raise ValueError("GROQ_API_KEY is missing. Add it to Streamlit Cloud → App settings → Secrets, then reboot.")
+        client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
+        messages = [{"role": "system", "content": persona["system"]}]
+        for item in history[-12:]:
+            role = item.get("role")
+            if role in ("user", "assistant"):
+                messages.append({"role": role, "content": item.get("content", "")})
+        messages.append({"role": "user", "content": prompt})
+        response = client.chat.completions.create(
+            model=os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+            messages=messages,
+            temperature=0.85,
+            max_tokens=700,
         )
-        answer = (response.text or "").strip()
+        answer = (response.choices[0].message.content or "").strip()
         if not answer:
-            raise RuntimeError("Gemini returned an empty response.")
+            raise RuntimeError("Groq returned an empty response.")
         return answer
 
     persona_names = [next(name for name in fun_people if "مستر ميدو" in name or "Mr. Mido" in name), next(name for name in fun_people if "ميس Lekaa" in name or "Miss Lekaa" in name), next(name for name in fun_people if "ميس حبيبة" in name or "Miss Habiba" in name), next(name for name in fun_people if "مستر مرمور" in name or "Mr. Marmour" in name)]
@@ -2329,9 +2325,9 @@ elif st.session_state.page == "fun":
     api_key = _get_gemini_api_key()
     if not api_key:
         st.warning(
-            "Gemini API key is not configured yet. Add GEMINI_API_KEY to Streamlit Cloud → App settings → Secrets, then reboot the app."
+            "Groq API key is not configured yet. Add GROQ_API_KEY to Streamlit Cloud → App settings → Secrets, then reboot the app."
             if not is_ar else
-            "مفتاح Gemini لسه مش متضاف. ضيف GEMINI_API_KEY في Streamlit Cloud من App settings → Secrets وبعدها اعمل Reboot للتطبيق."
+            "مفتاح Groq لسه مش متضاف. ضيف GROQ_API_KEY في Streamlit Cloud من App settings → Secrets وبعدها اعمل Reboot للتطبيق."
         )
 
     for tab_index, (tab, persona_name) in enumerate(zip(persona_tabs, persona_names)):
@@ -2362,7 +2358,7 @@ elif st.session_state.page == "fun":
                 f'<div class="fun-arm left"></div><div class="fun-arm right"></div><div class="fun-mascot-body"></div></div></div>'
                 f'<div><div class="fun-persona-name">{persona_name}</div>'
                 f'<div class="fun-status"><span class="fun-status-dot"></span>'
-                f'{"Gemini AI is ready" if not is_ar else "ذكاء Gemini جاهز"}'
+                f'{"Groq AI is ready" if not is_ar else "ذكاء Groq جاهز"}'
                 f'</div></div></div>',
                 unsafe_allow_html=True,
             )
@@ -2407,7 +2403,7 @@ elif st.session_state.page == "fun":
                     except Exception as exc:
                         error_text = str(exc)
                         if "API_KEY_INVALID" in error_text or "API key not valid" in error_text:
-                            st.error("Gemini rejected the API key. Check the key in Streamlit Secrets." if not is_ar else "Gemini رفض مفتاح API. راجع المفتاح في Secrets.")
+                            st.error("Groq rejected the API key. Check GROQ_API_KEY in Streamlit Secrets." if not is_ar else "Groq رفض مفتاح API. راجع GROQ_API_KEY في Secrets.")
                         elif "quota" in error_text.lower() or "429" in error_text:
                             st.error("Gemini quota/rate limit reached. Please wait and try again." if not is_ar else "وصلت للحد المؤقت لاستخدام Gemini. استنى شوية وجرب تاني.")
                         else:
