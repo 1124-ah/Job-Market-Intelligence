@@ -2348,7 +2348,7 @@ elif st.session_state.page == "fun":
                 accessory = '<div class="fun-nightcap"></div>'
                 face_extra = ""
             else:
-                accessory = '<div class="fun-bow"></div>'
+                accessory = ""
                 face_extra = ""
             st.markdown(
                 f'<div class="fun-persona-card" style="--persona-color:{persona["color"]};--persona-tint:{persona["color"]}18;--persona-accent:{mascot_accent};--persona-outline:{mascot_outline}">'
