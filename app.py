@@ -2307,7 +2307,7 @@ elif st.session_state.page == "fun":
                 messages.append({"role": role, "content": item.get("content", "")})
         messages.append({"role": "user", "content": prompt})
         response = client.chat.completions.create(
-            model=os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+            model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b"),
             messages=messages,
             temperature=0.85,
             max_tokens=700,
